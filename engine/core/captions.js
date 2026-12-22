@@ -10,7 +10,7 @@ export function makeCaptions({ layer, words, S, W, scenes, lay, face, off }) {
   const list = phrases(words, face ? 18 : 27, face ? 3 : 5).filter((p) => !off(p[0].scene)).map((ws) => {
     const box = h('div.abs', { style: { left: 0, top: 0, width: 0, height: 0, visibility: 'hidden' } }), P = scenes[ws[0].scene].P, capY = scenes[ws[0].scene].lay.cap; layer.append(box);
     const sl = scenes[ws[0].scene], onVideo = face && !sl.lay.round && !sl.lay.cardFace && sl.s.layout !== 'split', ink = onVideo ? '#ffffff' : P.ink, mute = onVideo ? '#ffffff' : P.mute;
-    const plate = c.plate && !face ? h('div.abs', { style: { background: P.ink, borderRadius: 10 } }) : null; if (plate) box.append(plate);
+    if (S.back) box.style.setProperty('--bg', P.bg); const plate = c.plate && !face ? h('div.abs', { style: { background: P.ink, borderRadius: 10 } }) : null; if (plate) box.append(plate);
     const items = ws.map((w, i) => {
       const txt = c.upper || (face && S.caption.upper) ? w.w.toUpperCase() : w.w, serif = w.em && c.emph === 'serif' && !face;
       const el = h('span.capw', { style: { fontSize: serif && !c.serif ? size * 1.16 : size, fontFamily: `${serif || c.serif ? 'var(--f-accent)' : c.brush ? 'var(--f-accent)' : c.mono ? 'var(--f-body)' : S.id === 'kinetic' ? 'var(--f-display)' : 'var(--f-body)'},'Noto Sans Kannada','Noto Sans Devanagari',sans-serif`, fontStyle: serif ? 'italic' : 'normal', fontWeight: serif ? 400 : face ? 850 : w.em ? Math.max(c.weight, 700) : c.weight, letterSpacing: c.mono ? '-.03em' : '-.025em', lineHeight: 1.12, color: plate ? P.bg : ink } }, txt);

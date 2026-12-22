@@ -21,7 +21,7 @@
 
 | Field | Meaning |
 |---|---|
-| `style` | one of 19, see `rf styles` |
+| `style` | one of 29, see `rf styles` |
 | `mode` | `faceless`, `presenter`, `face`, `silent` |
 | `format` | `9x16`, `4x5`, `1x1`, `16x9` |
 | `presenter` | maya, arjun, leela, tom, noor, chef, bolt, miso |

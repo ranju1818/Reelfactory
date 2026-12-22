@@ -1,7 +1,7 @@
 {
   "name": "reelfactory-studio",
   "version": "1.0.0",
-  "description": "Local-first reel factory: idea to finished, checked, captioned vertical video. 19 styles, faceless, presenter and face modes.",
+  "description": "Local-first reel factory: idea to finished, checked, captioned vertical video. 29 styles, faceless, presenter and face modes.",
   "type": "module",
   "private": true,
   "engines": {

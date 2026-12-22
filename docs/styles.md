@@ -1,6 +1,6 @@
-# Where the 19 styles come from
+# Where the 29 styles come from
 
-reelfactory.dev names four styles on its public pages: Minimalistic, Blueprint, Bouncy and Tech. I found no public list of 19, so this set was put together from several places. All of it is drawn by code written for this repository. No code, art, footage or audio was taken from that site.
+reelfactory.dev names four styles on its public pages: Minimalistic, Blueprint, Bouncy and Tech. I found no public list of 19, so this set was put together from several places. Nearly all of it is drawn by code written for this repository; the exception is the MIT code named under the table. No code, art, footage or audio was taken from that site.
 
 | Styles | Source of the idea |
 |---|---|
@@ -9,5 +9,9 @@ reelfactory.dev names four styles on its public pages: Minimalistic, Blueprint, 
 | Kinetic Type, Liquid Glass, Editorial Grain, Pop Bold | the motion graphics guide supplied with the brief |
 | Launch Film, Tile Wall, Neon Tunnel | the three reference films supplied with the brief |
 | Swiss Grid, Terminal, Clay, Paper Collage | made for this factory |
+| Clockwork Macro, Claymation, Tiny World, Pop-Up Book, Blown Glass, Knitted World | the six Blender styles of [code-animation-skill](https://github.com/krisuuu2/code-animation-skill) (MIT) |
+| Folk Art, Living Oil Paint, Light Painting, Living Woodblock | its four browser styles |
+
+The last ten play a short looping film behind the scenes. The films are new scenes, not copies of that project's examples: `films/backdrops/*.py` for Blender, `films/backdrops/web/` for the browser. Folk Art and Living Oil Paint use its brush code from `films/kit`, which carries its licence. The Blender ones really were rendered in Blender, ahead of time, so you don't need Blender to use them. `node scripts/backdrops.mjs <style>` makes a loop again.
 
 "ReelFactory" is another company's product name. This software is fine as a private tool, but pick a different name before offering it to anyone else.

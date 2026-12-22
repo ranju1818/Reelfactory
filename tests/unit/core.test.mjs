@@ -2,8 +2,8 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 const S = await import('../../lib/store.js'), { validateReel } = await import('../../lib/schema.js'), { STYLES } = await import('../../lib/styles.js'), { KINDS } = await import('../../lib/catalog.js'), { sampleReel } = await import('../../lib/samples.js'), { alignWords, parseSay } = await import('../../engine/core/cues.js'), { buildClock } = await import('../../engine/core/timing.js'), { scriptChecks } = await import('../../lib/qa.js'), { layoutScript, whyOf } = await import('../../lib/brain.js'), { contrast, rgb } = await import('../../engine/core/brand.js');
 const pr = S.createProject({ name: 'Acme Cafe', colors: { accent: '#e93725' } });
 
-test('19 different styles, each with a valid sample', () => {
-  assert.equal(new Set(STYLES.map((s) => s.id)).size, 19);
+test('29 different styles, each with a valid sample', () => {
+  assert.equal(new Set(STYLES.map((s) => s.id)).size, 29);
   for (const s of STYLES) { assert.deepEqual(validateReel(sampleReel(s.id)).errors, [], s.id); for (const k of ['main', 'invert']) { const p = s.palettes[k]; assert.ok(contrast(rgb(p.ink), rgb(p.bg)) >= 4.5, `${s.id} ${k} ink on background`); } }
 });
 test('every scene kind has a valid example', () => { for (const [k, v] of Object.entries(KINDS)) if (!v.hidden) assert.deepEqual(validateReel(reel({ scenes: [{ say: 'Say it.', kind: k, data: structuredClone(v.ex) }] })).errors, [], k); });

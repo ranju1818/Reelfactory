@@ -17,3 +17,5 @@ preview/projects/**/takes/
 preview/projects/**/stills/
 preview/projects/**/*.wav
 .vercel
+/.blender/
+__pycache__/

@@ -27,6 +27,11 @@ Make
   rf image "<what>" [--style]               make a picture into media/
   rf add <file> [--name]                    copy a photo, clip or song into media/
 
+Films made of code (see the code-animation skill)
+  rf film new <name> [--starter 2d|3d|folk|oil|woodblock|light|blender]
+  rf film still <name> [--at 0,1.2,4 --quality 0.3]   pictures and a sheet, to look at
+  rf film make <name> [--seconds 5 --fps 30]          a video in media/, for a clip scene
+
 Grow
   rf ideas [--make 8 --theme "..."] | rf ideas --add "<idea>"
   rf reverse <video> [--views --usual]      take a reference apart
@@ -40,7 +45,7 @@ See
 
 Add --project <id> (or -p <id>) to any command.`;
 const [, , cmd, ...argv] = process.argv, O = (n) => ({ type: 'string', ...n }), B = { type: 'boolean' };
-let o, a; try { ({ values: o, positionals: a } = parseArgs({ args: argv, allowPositionals: true, options: { project: O({ short: 'p' }), ...Object.fromEntries('id name url accent handle audience offer description style styles mode length format language reference face script title at theme add rule source views reach likes comments saved shares avgWatch skipRate follows usual port host workers presenter make quality'.split(' ').map((k) => [k, O()])), draft: B, force: B, pull: B, really: B, json: B, 'no-words': B, 'no-qa': B, help: { ...B, short: 'h' } } })); } catch (e) { console.error(`${e.message.split('. ')[0]}. Run: rf help`); process.exit(1); }
+let o, a; try { ({ values: o, positionals: a } = parseArgs({ args: argv, allowPositionals: true, options: { project: O({ short: 'p' }), ...Object.fromEntries('id name url accent handle audience offer description style styles mode length format language reference face script title at theme add rule source views reach likes comments saved shares avgWatch skipRate follows usual port host workers presenter make quality starter seconds fps samples'.split(' ').map((k) => [k, O()])), draft: B, force: B, pull: B, really: B, json: B, 'no-words': B, 'no-qa': B, help: { ...B, short: 'h' } } })); } catch (e) { console.error(`${e.message.split('. ')[0]}. Run: rf help`); process.exit(1); }
 const tty = process.stdout.isTTY, c = (n, s) => (tty ? `\x1b[${n}m${s}\x1b[0m` : s), log = (s) => console.log(s), dim = (s) => c(2, s);
 if (!cmd || cmd === 'help' || o.help) { log(HELP); process.exit(0); }
 const U = await import('../lib/util.js'), S = await import('../lib/store.js'), statef = path.join(U.HOME, '.current');
@@ -72,6 +77,15 @@ const C = {
   async learn() { const p = proj(), L = await import('../lib/learn.js'); if (o.rule) { L.addRule(p.id, o.rule); return log('Added to the playbook.'); } L.learn(p.id); log(L.playbook(p.id)); },
   schedule() { const p = proj(), id = reelId(p, a[0]), t = new Date(a[1]); if (!a[1] || Number.isNaN(+t)) throw new U.UserError('Give a time like 2026-12-24T18:30:00+05:30'); S.saveReel(p.id, { ...S.getReel(p.id, id), schedule: { at: t.toISOString() } }); log(`On the calendar for ${t.toString()}. It posts by itself only while rf studio runs with RF_AUTOPUBLISH=1.`); },
   async publish() { const p = proj(), { publish } = await import('../lib/publish.js'), r = await publish(p.id, reelId(p, a[0]), { really: o.really, log: (t) => log(`  ${t}`) }); if (!r.dryRun) return log(`Posted. ${r.link || r.id}`); log(`Dry run. Nothing was sent.\n  file ${path.relative(process.cwd(), r.file)} (${r.seconds.toFixed(1)} s, ${r.mb.toFixed(1)} MB)\n  account ${r.account || 'none'}\n\n${r.caption}\n`); log(r.ok ? 'It would go out. Add --really to post it.' : `It would not go out:\n- ${r.problems.join('\n- ')}`); },
+  async film() {
+    const F = await import('../lib/film.js'), p = proj(), [verb, name] = a, q = o.quality ? +o.quality : undefined, num = (k) => (o[k] ? { [k]: +o[k] } : {}), say = (t) => log(`  ${t}`);
+    if (!verb || verb === 'list') { const l = F.listFilms(p.id); return log(l.length ? l.join('\n') : 'No films yet. Start one with: rf film new <name>'); }
+    if (verb === 'new') { const d = F.newFilm(p.id, a.slice(1).join(' '), o.starter); return log(`Created ${path.relative(process.cwd(), d)}\nWrite STORYBOARD.md, change the scene, then: rf film still ${path.basename(d)}`); }
+    if (!name) throw new U.UserError(`Which film? ${F.listFilms(p.id).join(', ') || 'None yet.'}`);
+    if (verb === 'still') { const at = o.at?.split(',').map(Number); if (at?.some((t) => !(t >= 0))) throw new U.UserError('--at takes seconds, like 0,1.2,4'); const r = await F.filmStills(p.id, name, at, { ...(q && { q }), ...num('samples'), log: say }); return log(path.relative(process.cwd(), r.sheet)); }
+    if (verb === 'make') { const r = await F.makeFilm(p.id, name, { ...(q && { q }), ...num('seconds'), ...num('fps'), ...num('samples'), log: say, onProgress: progress }); return log(`media/${r.src}: ${r.w}x${r.h}, ${r.seconds} s\nUse it in a reel: { "kind": "clip", "data": { "src": "${r.src}" } }`); }
+    throw new U.UserError(`"rf film ${verb}" is not a command. Use new, still, make or list.`);
+  },
   async styles() { const { styleCards } = await import('../lib/styles.js'); log(styleCards().map((s, i) => `${String(i + 1).padStart(2)}  ${s.id.padEnd(11)} ${s.name.padEnd(16)} ${s.line}\n    ${dim(`Good for: ${s.good}. From: ${s.from}.`)}`).join('\n')); },
   async kinds() { const { KINDS } = await import('../lib/catalog.js'); log(Object.entries(KINDS).filter(([, k]) => !k.hidden).map(([n, k]) => `${n.padEnd(10)} ${k.for}\n           ${dim(JSON.stringify(k.ex))}`).join('\n')); },
   async studio() { const { startStudio } = await import('../studio/server.js'); await startStudio({ port: +(o.port || process.env.PORT || 4600), host: o.host || process.env.RF_HOST || '127.0.0.1' }); await new Promise(() => {}); },
