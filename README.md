@@ -52,6 +52,10 @@ Nothing is ever posted unless you ask. `rf publish <reel>` is a dry run; `--real
 
 `docker compose up -d --build` with `RF_PASSWORD` set, behind HTTPS. Projects live in the `projects` volume. Plan on 4 cores and 8 GB of memory. The writer inside the container needs `OPENAI_API_KEY`, because your Claude Code sign-in stays on your own machine.
 
+## The dashboard
+
+The Styles page plays one story in every style at the same second. Pause or drag the player and all of them follow. `node scripts/style-videos.mjs [style ...]` renders those videos again after you change a style (about a minute each). The rules the interface follows are in [DESIGN.md](DESIGN.md).
+
 ## Hosted preview
 
 `node scripts/preview.mjs` builds `dist/`, a static copy of the dashboard and player with an invented cafe, which is what Vercel deploys (`vercel.json`). It has no server, keys or real projects in it, and edits stay in the visitor's tab. It can't render, record voice or post: that needs Chromium, ffmpeg and a disk, so run the factory on your computer or with Docker.

@@ -14,7 +14,7 @@ description: Pick, compare, adjust or add a visual style for the reel factory. U
 **Adding one:** a style is an entry in `engine/styles/index.js`: fonts, two palettes (`main`, `invert`), caption behaviour, motion, transition, background, `css`, music and effects. Copy the nearest one and change at least palette, type, entrance and music, or it's a recolour. Then:
 
 1. add a sample in `lib/samples.js`
-2. `node scripts/style-thumbs.mjs <id>`
+2. `node scripts/style-thumbs.mjs <id>` for a quick still while you work. When the style is finished, `node scripts/style-videos.mjs <id>` renders the shared cafe story in it: the Styles page and every style picker play those videos, and the wall only stays in step if every style has one.
 3. update the count in `lib/doctor.js` and the tests, then `npm test`
 
 Text needs 4.5:1 contrast on its own background in both palettes. Don't copy another creator's identity: take pace and structure from a reference, then make your own look.
