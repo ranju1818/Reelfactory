@@ -1,0 +1,44 @@
+{
+  "name": "Corner Cafe",
+  "handle": "@cornercafe.sample",
+  "url": "",
+  "description": "",
+  "audience": "people who make coffee at home",
+  "offer": "a made-up cafe, used to show the factory",
+  "tone": "plain, direct, friendly",
+  "language": "en",
+  "colors": {
+    "accent": "#c2410c"
+  },
+  "logo": "",
+  "voice": {
+    "provider": "auto",
+    "voice": "marin",
+    "speed": 1.08,
+    "instructions": ""
+  },
+  "defaultStyle": "minimal",
+  "defaultMode": "faceless",
+  "presenter": "maya",
+  "cta": {
+    "verb": "Follow",
+    "keyword": "",
+    "text": ""
+  },
+  "facts": [
+    {
+      "text": "Bitter coffee is usually over-extracted: ground too fine, brewed too long, or both",
+      "source": "general coffee brewing knowledge"
+    },
+    {
+      "text": "Grinding coarser or brewing for less time makes coffee less bitter",
+      "source": "general coffee brewing knowledge"
+    },
+    {
+      "text": "Ground coffee goes stale faster than whole beans",
+      "source": "general coffee brewing knowledge"
+    }
+  ],
+  "instagram": {},
+  "created": "2026-12-22"
+}

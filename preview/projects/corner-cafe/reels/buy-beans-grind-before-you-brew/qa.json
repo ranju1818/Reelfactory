@@ -1,0 +1,16 @@
+{
+  "file": "reel.mp4",
+  "checked": "2026-12-22T16:36:05.267Z",
+  "ready": true,
+  "fails": 0,
+  "warns": 0,
+  "measured": {
+    "size": "1080x1920",
+    "fps": 30,
+    "seconds": 18.13,
+    "mb": 3.9,
+    "lufs": -14.02,
+    "truePeak": -1.61
+  },
+  "issues": []
+}

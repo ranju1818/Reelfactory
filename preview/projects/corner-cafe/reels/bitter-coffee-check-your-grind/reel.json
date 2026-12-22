@@ -1,0 +1,153 @@
+{
+  "title": "Bitter Coffee? Check Your Grind",
+  "topic": "Your coffee is bitter because of the grind, not the beans. Fix it in one move",
+  "style": "storybook",
+  "mode": "faceless",
+  "format": "9x16",
+  "fps": 30,
+  "language": "en",
+  "status": "draft",
+  "created": "2026-12-22T16:33:47.299Z",
+  "scenes": [
+    {
+      "id": "s1",
+      "say": "Bitter coffee? Blame the *grind*, not the beans.",
+      "kind": "story",
+      "data": {
+        "place": "desk",
+        "people": 1,
+        "say": "Not again!",
+        "mood": "sad"
+      }
+    },
+    {
+      "id": "s2",
+      "say": "Usually it's ground too *fine*, so water pulls out too much.",
+      "kind": "flow",
+      "data": {
+        "nodes": [
+          {
+            "icon": "coffee",
+            "label": "Fine grounds"
+          },
+          {
+            "icon": "trending-up",
+            "label": "Over-extracted"
+          },
+          {
+            "icon": "x",
+            "label": "Bitter cup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "say": "Buy new beans, grind them the same, and it can *still* be bitter.",
+      "kind": "stamp",
+      "data": {
+        "title": "New beans",
+        "icon": "shopping-bag",
+        "items": [
+          "Fresh bag",
+          "Same fine setting"
+        ],
+        "text": "Not fixed",
+        "tone": "bad",
+        "on": "still"
+      }
+    },
+    {
+      "id": "s4",
+      "say": "So make one move. Set your grinder a step *coarser*.",
+      "kind": "versus",
+      "data": {
+        "left": {
+          "title": "Today",
+          "value": "Too fine",
+          "icon": "x"
+        },
+        "right": {
+          "title": "Next cup",
+          "value": "Coarser",
+          "icon": "check"
+        },
+        "on": "coarser"
+      },
+      "chip": "The one move",
+      "invert": true
+    },
+    {
+      "id": "s5",
+      "say": "Still bitter? Keep the coarser grind, then try a *shorter* brew.",
+      "kind": "list",
+      "data": {
+        "title": "Backup plan",
+        "items": [
+          "Coarser grind",
+          "Shorter brew"
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "say": "Follow for more simple home coffee *fixes*.",
+      "kind": "cta",
+      "data": {
+        "verb": "Follow",
+        "text": "Better coffee at home",
+        "icon": "coffee"
+      }
+    }
+  ],
+  "cover": {
+    "text": "Blame the *grind*",
+    "scene": 1
+  },
+  "caption": "Bitter coffee? Check the grind before you buy new beans.\n\nToo fine, and the water usually pulls out too much.\nGo one step coarser and taste again.\nStill bitter? Brew for a little less time.\n\nFollow for more simple home coffee fixes.",
+  "hashtags": [
+    "#coffeetips",
+    "#homebarista",
+    "#coffeeathome",
+    "#coffeegrinder",
+    "#homebrewing"
+  ],
+  "facts": [
+    {
+      "text": "Bitter coffee is usually over-extracted: ground too fine, brewed too long, or both",
+      "source": "general coffee brewing knowledge"
+    },
+    {
+      "text": "Grinding coarser or brewing for less time makes coffee less bitter",
+      "source": "general coffee brewing knowledge"
+    }
+  ],
+  "hooks": [
+    {
+      "type": "mistake",
+      "text": "Bitter coffee? Blame the *grind*, not the beans."
+    },
+    {
+      "type": "number",
+      "text": "*One* grinder change can make your coffee less bitter."
+    },
+    {
+      "type": "question",
+      "text": "Why is your coffee *still* bitter with new beans?"
+    },
+    {
+      "type": "contrast",
+      "text": "Don't change your beans. Change your *grind*."
+    },
+    {
+      "type": "story",
+      "text": "You bought new beans. The cup is *still* bitter."
+    },
+    {
+      "type": "claim",
+      "text": "Grinding *coarser* makes coffee less bitter."
+    }
+  ],
+  "updated": "2026-12-22T16:33:47.300Z",
+  "renderedFrom": "[[{\"id\":\"s1\",\"say\":\"Bitter coffee? Blame the *grind*, not the beans.\",\"kind\":\"story\",\"data\":{\"place\":\"desk\",\"people\":1,\"say\":\"Not again!\",\"mood\":\"sad\"}},{\"id\":\"s2\",\"say\":\"Usually it's ground too *fine*, so water pulls out too much.\",\"kind\":\"flow\",\"data\":{\"nodes\":[{\"icon\":\"coffee\",\"label\":\"Fine grounds\"},{\"icon\":\"trending-up\",\"label\":\"Over-extracted\"},{\"icon\":\"x\",\"label\":\"Bitter cup\"}]}},{\"id\":\"s3\",\"say\":\"Buy new beans, grind them the same, and it can *still* be bitter.\",\"kind\":\"stamp\",\"data\":{\"title\":\"New beans\",\"icon\":\"shopping-bag\",\"items\":[\"Fresh bag\",\"Same fine setting\"],\"text\":\"Not fixed\",\"tone\":\"bad\",\"on\":\"still\"}},{\"id\":\"s4\",\"say\":\"So make one move. Set your grinder a step *coarser*.\",\"kind\":\"versus\",\"data\":{\"left\":{\"title\":\"Today\",\"value\":\"Too fine\",\"icon\":\"x\"},\"right\":{\"title\":\"Next cup\",\"value\":\"Coarser\",\"icon\":\"check\"},\"on\":\"coarser\"},\"chip\":\"The one move\",\"invert\":true},{\"id\":\"s5\",\"say\":\"Still bitter? Keep the coarser grind, then try a *shorter* brew.\",\"kind\":\"list\",\"data\":{\"title\":\"Backup plan\",\"items\":[\"Coarser grind\",\"Shorter brew\"]}},{\"id\":\"s6\",\"say\":\"Follow for more simple home coffee *fixes*.\",\"kind\":\"cta\",\"data\":{\"verb\":\"Follow\",\"text\":\"Better coffee at home\",\"icon\":\"coffee\"}}],\"storybook\",\"faceless\",\"9x16\",null,null]"
+}
