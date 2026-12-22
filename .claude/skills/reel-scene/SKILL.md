@@ -14,7 +14,7 @@ export default function (c, d) {
   const box = h('div.card', { style: { width: W * 0.8 } }, c.big(d.title, 90));
   c.root.append(h('div.abs.center', { style: { inset: 0 } }, box));
   c.enter(box, 0.05);                                            // the style decides how it arrives
-  c.tl.to(box, { x: [0, 200], r: [0, 6] }, t, 0.6, 'inOut');
+  c.tl.to(box, { x: [0, 60], r: [0, 3] }, t, 0.6, 'inOut');
   c.on((x) => { /* runs every frame; x is seconds into the scene */ });
 }
 ```
