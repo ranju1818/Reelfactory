@@ -40,7 +40,7 @@ export const STYLES = [
 
   { id: 'marker', name: 'Highlighter', from: 'Seen in the ReelFactory library', good: 'Lists, free tools, study notes', line: 'Cream page and a pink highlighter that swipes over what counts.',
     fonts: { display: F.inter, body: F.fig, accent: F.fig, label: F.mono },
-    palettes: { main: p('#fdf0d2', '#f8e3b4', '#17130c', '#96896c', '#fffdf6', '#17130c', '#eadbb4', '#e0148f', '#ffffff', '#f9a9cd'), invert: p('#e0148f', '#c10c79', '#fff6e2', '#ffc0e2', '#fffdf6', '#17130c', '#ffffff', '#ffe14d', '#17130c', '#ffe14d') },
+    palettes: { main: p('#fdf0d2', '#f8e3b4', '#17130c', '#96896c', '#fffdf6', '#17130c', '#eadbb4', '#e0148f', '#ffffff', '#f9a9cd'), invert: p('#cc0d80', '#ab0a6b', '#fff6e2', '#ffc0e2', '#fffdf6', '#17130c', '#ffffff', '#ffe14d', '#17130c', '#ffe14d') },
     caption: cap({ emph: 'marker' }), motion: mo({ enter: 'swipe', dur: 0.5 }), transition: 'slide', bg: 'dots',
     css: '.card{border-radius:22px;border-width:3px}.big{font-weight:820;letter-spacing:-.05em}.hot{background:linear-gradient(var(--accent2),var(--accent2)) 0 60%/100% 100% no-repeat}', music: { bpm: 108, kit: 'soft', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'swipe', big: 'pop' } },
 
@@ -112,13 +112,13 @@ export const STYLES = [
 
   { id: 'clay', name: 'Clay', from: 'Factory original', good: 'Kids, health, friendly apps', line: 'Soft pastel objects that squash, stretch and settle.',
     fonts: { display: F.fred, body: F.fred, accent: F.fred, label: F.fred },
-    palettes: { main: p('#ffe3d6', '#ffd0c2', '#4a2b3a', '#a57a86', '#fff4ee', '#4a2b3a', 'transparent', '#ff6f61', '#ffffff', '#6cc7b8'), invert: p('#cfe8ff', '#b5d8fb', '#23395b', '#6d88ad', '#f3f9ff', '#23395b', 'transparent', '#4c8dff', '#ffffff', '#ffb454') },
+    palettes: { main: p('#ffe3d6', '#ffd0c2', '#4a2b3a', '#a57a86', '#fff4ee', '#4a2b3a', 'transparent', '#ff6f61', '#ffffff', '#6cc7b8'), invert: p('#cfe8ff', '#b5d8fb', '#23395b', '#55709a', '#f3f9ff', '#23395b', 'transparent', '#4c8dff', '#ffffff', '#ffb454') },
     caption: cap({ weight: 600, rest: 500, enter: 'pop' }), motion: mo({ enter: 'puff', dur: 0.85, ease: 'wobble', float: 9 }), transition: 'squash', bg: 'clayHills',
     css: '.card{border-width:0;border-radius:60px;box-shadow:0 36px 50px -22px color-mix(in srgb,var(--ink) 38%,transparent),inset 0 -18px 26px -10px color-mix(in srgb,var(--ink) 16%,transparent),inset 0 16px 22px -8px rgba(255,255,255,.95)}.big{font-weight:700;letter-spacing:-.02em;text-shadow:0 5px 0 color-mix(in srgb,currentColor 25%,transparent)}.pill{box-shadow:inset 0 -8px 12px -4px rgba(0,0,0,.18),inset 0 8px 10px -4px rgba(255,255,255,.6),0 14px 20px -10px rgba(0,0,0,.3)}', music: { bpm: 106, kit: 'folk', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'pop', big: 'pop' } },
 
   { id: 'collage', name: 'Paper Collage', from: 'Factory original', good: 'Travel, fashion, personal brands', line: 'Torn paper, tape and marker, moved by hand at 12 frames a second.',
     fonts: { display: F.marker, body: F.brico, accent: F.brush, label: F.brush },
-    palettes: { main: p('#d9c7a5', '#c8b38b', '#201a14', '#6e5f47', '#fbf6ea', '#201a14', 'transparent', '#d8402f', '#fff9ec', '#1f6f78'), invert: p('#1f6f78', '#175860', '#fff5df', '#a8d3d3', '#fbf6ea', '#201a14', 'transparent', '#ffcf4a', '#201a14', '#ff7a59') },
+    palettes: { main: p('#d9c7a5', '#c8b38b', '#201a14', '#6e5f47', '#fbf6ea', '#201a14', 'transparent', '#bb2f1f', '#fff9ec', '#1f6f78'), invert: p('#1f6f78', '#175860', '#fff5df', '#a8d3d3', '#fbf6ea', '#201a14', 'transparent', '#ffcf4a', '#201a14', '#ff7a59') },
     caption: cap({ size: 72, weight: 400, rest: 400, dim: false, enter: 'cut', brush: true, emph: 'paper' }), motion: mo({ enter: 'cutout', dur: 0.5, ease: 'back' }), transition: 'tear', bg: 'kraft', overlay: 'grain', fps: 12,
     css: ".card{border-width:0;border-radius:3px;box-shadow:0 14px 16px -8px rgba(40,25,5,.5);clip-path:polygon(0 1%,3% 0,9% 1.4%,18% .2%,31% 1.2%,44% 0,58% 1.3%,71% .2%,86% 1.4%,97% .1%,100% 2%,99.2% 18%,100% 37%,99% 55%,100% 74%,99.3% 90%,100% 99%,90% 98.7%,77% 100%,61% 98.8%,47% 100%,30% 98.9%,14% 100%,3% 99%,0 100%,.9% 82%,0 63%,.8% 41%,0 22%)}.big{letter-spacing:-.02em;font-weight:400}.label{text-transform:none;letter-spacing:0;font-size:40px!important}", music: { bpm: 100, kit: 'folk', lead: 'string', mood: 'bright' }, sfx: { enter: 'paper', big: 'stamp' } },
 ];

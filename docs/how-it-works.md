@@ -1,0 +1,39 @@
+# How it works
+
+```
+topic ─ script ─ [you say yes] ─ voice ─ word times ─ scenes ─ frames ─ mix ─ checks ─ mp4 + cover + caption
+          │                                                                         │
+     facts, notes, playbook  ◄──────────────── results after posting ◄──────────────┘
+```
+
+1. **Script** (`lib/brain.js`). Claude Code or OpenAI gets the brand's facts, notes, playbook, past reels and the list of scene kinds. It drafts, then criticises and rewrites its own draft. `lib/schema.js` and `lib/qa.js` check the result. Without any AI, `rf new --script` lays out words you wrote.
+2. **Voice** (`lib/voice.js`). OpenAI, ElevenLabs, your recording, or the sound in your video. Long pauses are trimmed, except in face mode, where that would break lip sync. A transcription gives the time of every word, and those times are lined up with the script. If under half the words match, it stops and tells you what it heard.
+3. **Scenes** (`engine/`). A web page that can draw the reel at any time `t`. Nothing depends on the previous frame, so several browsers can draw different parts at once, and the same input gives the same picture. List items, counters and stamps land on the spoken word.
+4. **Render** (`lib/render.js`). Headless Chromium takes one picture per frame, 30 a second, and ffmpeg encodes them. A 22-second reel took about a minute on 4 cores without a graphics card.
+5. **Sound** (`lib/audio.js`, `lib/synth.js`). Music and effects are generated in code, so there is nothing to license. Music dips under the voice. The mix lands at -14 LUFS.
+6. **Checks** (`lib/qa.js`). Written to `qa.json` and shown in the dashboard.
+
+## Files
+
+```
+projects/<brand>/
+  project.json    name, colours, voice, facts, usual ask
+  notes.md        your rules, read before every script
+  playbook.md     what results have shown
+  ideas.json
+  media/          photos, clips, screens, logo, songs
+  references/     videos taken apart
+  reels/<reel>/
+    reel.json     the whole reel
+    scenes/*.js   custom scenes, if any
+    voice.wav, words.json, qa.json, metrics.json
+    out/          reel.mp4, reel-cover.jpg, reel-sheet.jpg, caption.txt
+```
+
+## Limits worth knowing
+
+- Presenters are drawn. There is no photoreal avatar and no voice cloning built in. A cloned voice works through ElevenLabs.
+- Face mode does not cut "um"s or bad takes out of your video. Trim it first.
+- The interface text in scenes covers Latin, Hindi and Kannada scripts. Others need a font added in `lib/web.js`.
+- Generated music is simple. For a real track, put a file you have rights to in `media/` and set `"music": {"file": "song.mp3"}`.
+- Instagram needs a professional account and a token from your own Meta app. Meta reviews apps that post for other people's accounts.

@@ -1,0 +1,57 @@
+# Reel factory
+
+A topic, a script or your own talking video goes in. A finished vertical reel comes out: script, voice, captions timed to each word, animated scenes, music, effects, cover, caption text, and a list of anything that needs fixing.
+
+It runs on your machine. Every brand is a folder, and the factory reads that brand's facts, notes and past results before writing anything.
+
+## Start
+
+You need Node 22+, ffmpeg, and either [Claude Code](https://code.claude.com) or an OpenAI key.
+
+```bash
+npm install
+npx playwright install chromium
+cp .env.example .env          # add OPENAI_API_KEY for the voice
+node bin/rf.mjs doctor
+node bin/rf.mjs connect yoursite.com
+npm start                     # http://localhost:4600
+```
+
+Three ways to drive it:
+
+- **Dashboard:** `npm start`
+- **Claude Code, in this folder:** `/reel why your second round of orders never happens`
+- **Command line:** `rf new "topic"`, read the script, then `rf make`. (`npm link` gives you the short `rf`.)
+
+## What it makes
+
+| Mode | What you see |
+|---|---|
+| `faceless` | Voice, captions and motion graphics |
+| `presenter` | One of 8 drawn presenters, talking, with graphics above |
+| `face` | Your own video. It listens to what you said, then adds captions, graphics and layout changes |
+| `silent` | Motion graphics with music |
+
+19 styles, 26 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles` and `rf kinds` list them.
+
+## How it improves
+
+Type in a reel's numbers, or connect Instagram and pull them. `rf learn` compares openings, styles, lengths and endings, and writes `playbook.md`, which the writer reads before every script. It makes no rule until there are at least three reels on each side of a comparison. You can add your own rules, and they are never overwritten.
+
+`rf reverse video.mp4` takes a reference apart: cuts, pace, palette, words, sound. New reels can follow its structure.
+
+## Checks
+
+A finished file is measured before it is called ready: size, frame rate, loudness (-14 LUFS), true peak, frozen or black stretches, text outside the safe area or under Instagram's buttons, tiny text, captions over graphics, pace, hook length, and numbers that aren't in your facts. It measures sound, but listen once before you post.
+
+## Posting
+
+Nothing is ever posted unless you ask. `rf publish <reel>` is a dry run; `--really` posts it. Scheduled reels go out by themselves only with `RF_AUTOPUBLISH=1` and the dashboard running.
+
+## On a server
+
+`docker compose up -d --build` with `RF_PASSWORD` set, behind HTTPS. Projects live in the `projects` volume. Plan on 4 cores and 8 GB of memory. The writer inside the container needs `OPENAI_API_KEY`, because your Claude Code sign-in stays on your own machine.
+
+## More
+
+[How it works](docs/how-it-works.md) · [reel.json format](docs/reel-json.md) · [Where the styles come from](docs/styles.md)

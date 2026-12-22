@@ -1,0 +1,6 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { freshHome, reel } from '../helpers.mjs'; freshHome();
+const S = await import('../../lib/store.js'), L = await import('../../lib/learn.js'), pr = S.createProject({ name: 'Learner' });
+const add = (i, say, views) => { const id = `r${i}`; S.saveReel(pr.id, { id, ...reel({ title: `Reel ${i}`, scenes: [{ id: 'a', say, kind: 'title', data: { text: 'x' } }] }) }); L.addMetrics(pr.id, id, { views }); };
+test('says too early until there is enough', () => { add(1, 'Stop printing menus.', 9000); add(2, 'We opened at seven.', 1000); L.learn(pr.id); assert.match(L.playbook(pr.id), /Too early/); });
+test('finds the opening that works and keeps your own rules', () => { L.addRule(pr.id, 'Never film the kitchen door'); add(3, 'Never print a menu.', 9500); add(4, 'Stop waving at waiters.', 8800); add(5, 'We tried a new dish.', 900); add(6, 'We changed the lights.', 1100); L.learn(pr.id); const p = L.playbook(pr.id); assert.match(p, /Do more: Opening with a mistake/); assert.match(p, /Never film the kitchen door/); assert.doesNotMatch(p, /Too early/); });
+test('refuses nonsense numbers', () => { assert.throws(() => L.addMetrics(pr.id, 'r1', { views: 'lots' }), /number/); assert.throws(() => L.addMetrics(pr.id, 'r1', {}), /at least one/); });

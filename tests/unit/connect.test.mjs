@@ -1,0 +1,8 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { freshHome, serve } from '../helpers.mjs'; const HOME = freshHome();
+const C = await import('../../lib/connect.js');
+test('private addresses are refused', async () => { for (const u of ['http://127.0.0.1/', 'http://169.254.169.254/latest', 'http://10.0.0.4', 'http://[::1]/', 'file:///etc/passwd']) await assert.rejects(() => C.readSite(u), undefined, u); });
+test('reads a site: name, colour, handle, claims', async () => {
+  const s = await serve(() => [200, '<html><head><title>Bright Bakes | Home</title><meta name="description" content="Bread by post."><style>:root{--primary:#c2410c}a{color:#c2410c}</style></head><body><h1>Bread by post</h1><p>Delivered in 2 days.</p><a href="https://instagram.com/brightbakes">ig</a></body></html>', 'text/html']); process.env.RF_ALLOW_PRIVATE = '1';
+  try { const r = await C.connect(s.url, { screenshots: false }); assert.equal(r.project.name, 'Bright Bakes'); assert.equal(r.project.colors.accent, '#c2410c'); assert.equal(r.project.handle, '@brightbakes'); assert.match(r.project.source.toCheck.join(), /2 days/); assert.equal(r.project.facts.length, 0); } finally { delete process.env.RF_ALLOW_PRIVATE; await s.close(); }
+});
+test('reads a code folder', async () => { const d = path.join(HOME, '..', `src-${process.pid}`); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'package.json'), '{"name":"tidy-notes","description":"Notes that file themselves."}'); try { const r = await C.connect(d, { screenshots: false }); assert.equal(r.project.description, 'Notes that file themselves.'); } finally { fs.rmSync(d, { recursive: true }); } });

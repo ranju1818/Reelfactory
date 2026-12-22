@@ -1,0 +1,17 @@
+services:
+  studio:
+    build: .
+    restart: unless-stopped
+    init: true
+    shm_size: 1gb
+    ports: ["127.0.0.1:4600:4600"]
+    environment:
+      RF_PASSWORD: ${RF_PASSWORD:?set RF_PASSWORD to 10 characters or more}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      RF_AUTOPUBLISH: ${RF_AUTOPUBLISH:-0}
+      IG_TOKEN: ${IG_TOKEN:-}
+      IG_USER: ${IG_USER:-}
+    volumes: ["projects:/data/projects"]
+volumes:
+  projects:
