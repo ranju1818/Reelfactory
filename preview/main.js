@@ -5,6 +5,7 @@ reset(); try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (
 let tm; watch(() => { clearTimeout(tm); tm = setTimeout(() => { try { sessionStorage.setItem(KEY, JSON.stringify({ build: start['/build'], files: dump() })); } catch { /* full or blocked: edits last until reload */ } }, 300); });
 const here = 'This is the preview, so it has no', NO = [
   [/\/render$/, `${here} renderer. The player here draws the same frames. To get an MP4, run the factory on your computer or server.`], [/\/reels\/[^/]+\/voice$|\/voice\/[^/]+$/, `${here} voice. Recording works when you run the factory yourself.`],
+  [/\/carousel$/, `${here} renderer. Slides are drawn when you run the factory yourself.`],
   [/\/publish$/, 'Posting is off in the preview.'], [/\/pull$/, 'Instagram is not connected in the preview.'], [/\/images$|\/ideas\/make$/, `${here} AI behind it. This works when you run the factory yourself.`], [/\/(media|references)$/, 'Uploads are off in the preview. Your files stay on your computer.'],
 ];
 const DOCTOR = { ready: true, note: 'This preview shows the dashboard and the player. Making finished reels needs your own copy.', checks: [{ name: 'Dashboard, player and 29 styles', ok: true, text: 'the real ones, running in your browser' }, { name: 'Editing', ok: true, text: 'kept in this tab until you close it' }, ...['Writer', 'Voice', 'Rendering', 'Instagram'].map((name) => ({ name, ok: false, text: 'needs your own copy of the factory', must: false }))] };

@@ -43,7 +43,27 @@
 | `transition` | how this scene arrives. Leave it out for the style's own |
 | `hold` | seconds of quiet after it |
 | `dur` | length of a scene with no words |
-| `layout` | face mode only: `full`, `overlay`, `split`, `pip`, `card` |
+| `layout` | face mode only: where you are and where the picture is. See below |
 | `captions` | `false` hides them for this scene |
+
+**Layouts, for face mode:**
+
+| `layout` | you | the picture |
+|---|---|---|
+| `full` | full screen | none |
+| `overlay` | full screen | small, above your head |
+| `above` | cut out, room unchanged | behind your head |
+| `behind` | cut out, room dark and blurred | behind your head |
+| `low` | top half | lower half |
+| `under` | above | below, with the captions between |
+| `split` | below | above |
+| `panel` | a rounded panel below | large, above |
+| `box` | a tall frame | a headline above it |
+| `wide` | a wide frame | below |
+| `pip` | a round corner window | the whole frame |
+| `card` | a card | above |
+| `graphic` | heard, not seen | the whole frame |
+
+`edit` on the reel names one from `rf edits` and sets these for you. A scene keeps its own layout if the edit allows it.
 
 **Timing inside `data`:** `"on"` takes a word from `say`, `"40%"`, or `"1.2s"`.

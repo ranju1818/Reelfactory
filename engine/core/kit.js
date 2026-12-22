@@ -87,7 +87,7 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
       for (let i = 0; i < 7; i++) ctx.sfx('tick', at + d * (i / 7) ** 1.6, 0.35);
       ctx.fits.push(el); return el;
     },
-    fits: [], late: [],
+    fits: [], late: [], clips: [],
     phone(kids, { w = 420, time = '9:41', dark = false } = {}) {
       const hgt = w * 2.05, k = w / 420, bg = dark ? '#0d0f14' : '#ffffff', fg = dark ? '#fff' : '#111';
       const screen = h('div.abs', { style: { inset: 13 * k, borderRadius: 50 * k, overflow: 'hidden', background: bg, color: fg } }, h('div.row.abs', { style: { left: 34 * k, right: 34 * k, top: 14 * k, justifyContent: 'space-between', fontSize: 19 * k, fontWeight: 650, zIndex: 5, fontFamily: "'Inter Variable'" } }, time, h('div.row', { style: { gap: 6 * k } }, icon('signal', 20 * k), icon('wifi', 20 * k), icon('battery-full', 24 * k))), h('div.abs', { style: { left: '50%', top: 12 * k, width: 112 * k, height: 32 * k, marginLeft: -56 * k, borderRadius: 40, background: '#000', zIndex: 6 } }), h('div.abs', { style: { inset: 0, paddingTop: 60 * k } }, kids));

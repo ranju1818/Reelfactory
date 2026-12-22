@@ -13,13 +13,27 @@ export function layoutFor(format, mode, sceneLayout) {
     else if (f.w > f.h) { f.stage = [120, 250, 1120, 720]; f.presenter = [1290, 420, 560, 660]; }
     else { f.stage = [60, f.stage[1], 640, f.stage[3]]; f.presenter = [690, f.h - 480, 380, 480]; }
   }
-  if (mode === 'face') {
-    const L = sceneLayout || 'full';
-    if (L === 'full') { f.face = [0, 0, f.w, f.h]; f.stage = [60, tall ? 190 : 60, f.w - 120, tall ? 420 : 280]; f.cap = tall ? 1270 : f.h - 270; f.stageHidden = true; }
-    if (L === 'overlay') { f.face = [0, 0, f.w, f.h]; f.stage = [90, tall ? 190 : 60, f.w - 180, tall ? 430 : 300]; f.cap = tall ? 1270 : f.h - 270; }
-    if (L === 'split') { f.face = [0, f.h * 0.52, f.w, f.h * 0.48]; f.stage = [60, tall ? 180 : 50, f.w - 120, f.h * 0.52 - (tall ? 340 : 200)]; f.cap = f.h * 0.52 - (tall ? 140 : 130); }
-    if (L === 'pip') { const d = tall ? 330 : 230; f.face = [tall ? 60 : 40, f.h - d - (tall ? 300 : 40), d, d]; f.round = true; f.stage[3] = f.face[1] - f.stage[1] - 40; }
-    if (L === 'card') { f.face = tall ? [140, 850, 800, 720] : [f.w * 0.5, f.h * 0.42, f.w * 0.46, f.h * 0.5]; f.cardFace = true; f.stage = [60, 500, 960, 320]; }
-  }
+  if (mode === 'face') faceLayout(f, sceneLayout || 'full', tall);
   return f;
+}
+// Where the person, the graphic and the captions sit. over: the graphic lies on the video. cut: it goes behind the cut-out person.
+// ring: a frame round the video. near: come closer until the head is this share of the frame. hole: the page shows round the video. capOn: captions sit on the video. capX: the band captions are centred in. noFace: the person is away.
+function faceLayout(f, L, tall) {
+  const { w, h } = f, wide = w > h, half = [60, w / 2 - 60];
+  // written for 1080x1920; squarer frames squeeze the same plan into their own safe height
+  const y = (v) => (tall ? v : v <= 0 ? 0 : v >= 1920 ? h : Math.min(h - 40, 40 + ((v - 170) * (h - 80)) / 1430)), box = (x, a, ww, hh) => [x, y(a), ww, y(a + hh) - y(a)];
+  const set = (o) => Object.assign(f, o);
+  if (L === 'full') set({ over: true, face: [0, 0, w, h], stage: [60, tall ? 190 : 60, w - 120, tall ? 420 : 280], cap: tall ? 1270 : h - 270, stageHidden: true });
+  if (L === 'overlay') set({ over: true, face: [0, 0, w, h], stage: [90, tall ? 190 : 60, w - 180, tall ? 430 : 300], cap: tall ? 1270 : h - 270 });
+  if (L === 'above') set({ over: true, cut: true, face: [0, 0, w, h], stage: wide ? [160, 60, w - 320, 520] : box(40, 170, 1000, 760), cap: wide ? h - 230 : y(1290) });
+  if (L === 'behind') set({ over: true, cut: true, dim: true, face: [0, 0, w, h], stage: wide ? [80, 60, w - 160, 780] : box(40, 170, 1000, 980), cap: wide ? h - 230 : y(1290) });
+  if (L === 'low') set({ over: true, hole: true, face: wide ? [0, 0, w - 960, h] : box(0, 0, w, 960), stage: wide ? [w - 920, 90, 880, h - 180] : box(40, 1000, 1000, 610), cap: wide ? h - 230 : y(790), ...(wide ? { capX: [60, w - 980] } : {}) });
+  if (L === 'split') set(wide ? { face: [w / 2, 0, w / 2, h], stage: [90, 110, w / 2 - 180, h - 380], cap: h - 220, capX: half } : { face: [0, h * 0.52, w, h * 0.48], stage: [60, tall ? 180 : 50, w - 120, h * 0.52 - (tall ? 340 : 200)], cap: h * 0.52 - (tall ? 140 : 130) });
+  if (L === 'under') set(wide ? { face: [0, 0, w / 2, h], stage: [w / 2 + 90, 110, w / 2 - 180, h - 380], cap: h - 220, capX: [w / 2 + 60, w - 60] } : { face: box(0, 0, w, 860), stage: box(60, 1070, 960, 530), cap: y(900) });
+  if (L === 'panel') set({ radius: 44, near: 0.6, face: wide ? [w - 680, 150, 600, h - 300] : box(60, 1100, 960, 600), stage: wide ? [80, 110, w - 860, h - 380] : box(60, 180, 960, 710), cap: wide ? h - 220 : y(925), ...(wide ? { capX: [60, w - 760] } : {}) });
+  if (L === 'box') set({ radius: 48, capOn: true, face: wide ? [w / 2 - 600, 250, 1200, 700] : box(60, 560, 960, 1040), stage: wide ? [160, 50, w - 320, 170] : box(60, 190, 960, 330), cap: wide ? 780 : y(1400) });
+  if (L === 'wide') set({ radius: 24, near: wide ? 0 : 0.6, face: wide ? [w / 2 - 520, 60, 1040, 585] : box(60, 250, 960, 540), stage: wide ? [260, 810, w - 520, 210] : box(60, 1050, 960, 500), cap: wide ? 670 : y(840) });
+  if (L === 'pip') { const d = tall ? 330 : 230; set({ round: true, ring: true, near: 0.62, radius: d / 2, face: [tall ? 60 : 40, h - d - (tall ? 300 : 40), d, d] }); f.stage[3] = f.face[1] - f.stage[1] - 40; if (wide) f.stage = [320, 230, w - 640, h - 300]; }
+  if (L === 'card') set({ cardFace: true, ring: true, radius: 44, face: tall ? [140, 850, 800, 720] : [w * 0.5, h * 0.42, w * 0.46, h * 0.5], stage: [60, 500, 960, 320] });
+  if (L === 'graphic') f.noFace = true;
 }

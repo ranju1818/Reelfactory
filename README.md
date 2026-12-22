@@ -32,13 +32,17 @@ Three ways to drive it:
 | `face` | Your own video. It listens to what you said, then adds captions, graphics and layout changes |
 | `silent` | Motion graphics with music |
 
-29 styles, 26 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles` and `rf kinds` list them.
+29 styles, 14 ways to edit a talking video, 29 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf edits` and `rf kinds` list them, and the **Styles** page in the dashboard is a menu of all of it: every item has a looping clip, a heart, and a prompt to paste into Claude.
 
 ## Films made of code
 
 `rf film new harbour --starter folk` starts a five-second film in which code draws every frame: a hand-painted garden, thick oil paint, threads of light, a printed sea, or a real Blender scene in clay, wool, glass, paper or brass. `rf film still` gives you pictures to judge, `rf film make` puts the video in `media/` for a `clip` scene. The `code-animation` skill runs the whole job, recipes included ([films/recipes.md](films/recipes.md)). It comes from [krisuuu2/code-animation-skill](https://github.com/krisuuu2/code-animation-skill), MIT.
 
 Ten of the 29 styles already have such a film playing behind the words. They need nothing installed. Making new Blender films needs Blender, or `pip install bpy` into `.blender/`.
+
+## Editing your own video
+
+`rf new --face me.mp4 --edit behind-head` listens to what you said and edits it that way: graphics behind your head, you in a tall frame, a tier list, a diagram under your face, a corner window, and more. `rf edit <reel> <name>` changes it later. The factory finds your head and frames every shot on it. Cutting you out of the room runs on your own machine, with [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0). `rf carousel <reel>` turns any reel into slides.
 
 ## How it improves
 

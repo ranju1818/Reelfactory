@@ -70,6 +70,19 @@ export const BACKGROUNDS = {
     l.append(...[1, 2, 3, 4, 5].map(scrap), fill({ background: `radial-gradient(${alpha(P.ink, 0.09)} 2.4px,transparent 3px) 0 0/16px 16px`, opacity: 0.6 }));
   },
   tiles: () => null, tunnel: () => null,
+  // one light in the dark, leaning in from the top corner
+  beam(l, { P, W, H }) {
+    const cone = h('div.abs', { style: { left: W * 0.16, top: -H * 0.3, width: W * 1.3, height: H * 1.25, background: `conic-gradient(from 188deg at 62% 0%,transparent 0deg,${alpha(P.accent, 0.5)} 17deg,transparent 40deg)`, filter: 'blur(46px)', transformOrigin: '62% 0%' } }), pool = h('div.abs', { style: { left: -W * 0.1, top: H * 0.5, width: W * 1.2, height: H * 0.6, background: `radial-gradient(ellipse,${alpha(P.accent, 0.26)},transparent 64%)`, filter: 'blur(30px)' } });
+    l.append(fill({ background: `linear-gradient(180deg,${P.bg2},${P.bg} 62%)` }), pool, cone, fill({ background: `${grid(alpha(P.ink, 0.045), 108, 2)}`, maskImage: 'radial-gradient(ellipse at 50% 40%,#000,transparent 72%)' }));
+    return (t) => { cone.style.transform = `rotate(${(noise(t * 0.22, 2) * 7).toFixed(2)}deg)`; pool.style.opacity = 0.8 + noise(t * 0.3, 5) * 0.2; };
+  },
+  // a tidy desk seen from above: paper notes and small blocks round the edge, the middle left clear
+  desk(l, { P, W, H }) {
+    const tone = [P.accent2, P.card, P.accent, mix(P.accent2, P.card, 0.45), mix(P.accent, P.bg, 0.5)], spots = [[0.8, -0.03, 0.27, 9], [0.09, 0.035, 0.07, -12], [0.5, 0.05, 0.045, 24], [0.05, 0.31, 0.1, 6], [0.88, 0.34, 0.09, -8], [-0.06, 0.8, 0.24, -7], [0.84, 0.78, 0.13, 13], [0.36, 0.9, 0.07, -18], [0.62, 0.95, 0.11, 5]];
+    l.append(fill({ background: `radial-gradient(ellipse at 34% 22%,${mix(P.bg, '#ffffff', 0.22)},${P.bg} 52%,${P.bg2})` }));
+    const els = spots.map(([x, y, s, r], i) => { const e = h('div.abs', { style: { left: x * W, top: y * H, width: s * W, height: s * W * (i % 3 === 0 ? 1.12 : 1), background: tone[i % tone.length], borderRadius: i % 3 ? 8 : 3, boxShadow: `${6 + s * 60}px ${10 + s * 90}px ${20 + s * 110}px ${-6 - s * 20}px rgba(20,24,70,.42),inset 0 0 0 1px rgba(255,255,255,.16)` } }); l.append(e); return [e, r, i]; });
+    return (t) => { for (const [e, r, i] of els) { const k = 1 - 2 ** (-9 * Math.max(0, Math.min(1, t * 1.6 - i * 0.05))); e.style.transform = `translateY(${((1 - k) * -90 + noise(t * 0.3, i) * 7).toFixed(1)}px) rotate(${(r + noise(t * 0.25, i + 20) * 2).toFixed(2)}deg)`; e.style.opacity = Math.min(1, k * 2); } };
+  },
 };
 
 // Overlays sit above everything except the captions.

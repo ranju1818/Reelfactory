@@ -2,8 +2,8 @@
 // Scenes never hard-code a look: they use the classes (.card .big .label .body .pill .stamp) and ctx.enter(), and the style decides.
 import { BACKGROUNDS } from './backgrounds.js';
 
-const F = { inter: "'Inter Variable'", fig: "'Figtree Variable'", mono: "'JetBrains Mono Variable'", brico: "'Bricolage Grotesque Variable'", space: "'Space Grotesk Variable'", arch: "'Archivo Variable'", serif: "'Instrument Serif'", black: "'Archivo Black'", vt: "'VT323'", brush: "'Caveat Brush'", marker: "'Permanent Marker'", fred: "'Fredoka Variable'", frau: "'Fraunces Variable'" };
-const p = (bg, bg2, ink, mute, card, cardInk, line, accent, accentInk, accent2, good = '#23a55a', bad = '#e0344f') => ({ bg, bg2, ink, mute, card, cardInk, line, accent, accentInk, accent2, good, bad });
+export const F = { inter: "'Inter Variable'", fig: "'Figtree Variable'", mono: "'JetBrains Mono Variable'", brico: "'Bricolage Grotesque Variable'", space: "'Space Grotesk Variable'", arch: "'Archivo Variable'", serif: "'Instrument Serif'", black: "'Archivo Black'", vt: "'VT323'", brush: "'Caveat Brush'", marker: "'Permanent Marker'", fred: "'Fredoka Variable'", frau: "'Fraunces Variable'" };
+export const p = (bg, bg2, ink, mute, card, cardInk, line, accent, accentInk, accent2, good = '#23a55a', bad = '#e0344f') => ({ bg, bg2, ink, mute, card, cardInk, line, accent, accentInk, accent2, good, bad });
 const cap = (o) => ({ size: 68, weight: 700, rest: 400, upper: false, mode: 'phrase', emph: 'color', enter: 'blur', dim: true, ...o });
 const mo = (o) => ({ enter: 'rise', dur: 0.55, ease: 'out', stagger: 0.09, push: 0.03, float: 0, ...o });
 
@@ -195,6 +195,7 @@ export const BASE_CSS = `
 .layer{position:absolute;inset:0}.scene{position:absolute;inset:0;will-change:transform,opacity}
 .stage{position:absolute;perspective:1900px}.world{position:absolute;inset:0;transform-style:preserve-3d}
 .abs{position:absolute}.center{display:flex;align-items:center;justify-content:center}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}
+.card,.pill,.phone{text-shadow:none}
 .card{position:relative;background:var(--card);color:var(--card-ink);border:0 solid var(--line)}
 .big{word-spacing:.09em;font-family:var(--f-display),'Noto Sans Devanagari','Noto Sans Kannada',sans-serif;line-height:.95}
 .label{font-family:var(--f-label),'Noto Sans Kannada','Noto Sans Devanagari',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-size:28px;line-height:1.2;color:var(--mute)}
