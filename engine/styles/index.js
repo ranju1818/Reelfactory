@@ -80,19 +80,19 @@ export const STYLES = [
     caption: cap({ weight: 800, rest: 800, dim: false, emph: 'box', enter: 'pop' }), motion: mo({ enter: 'pop', dur: 0.75, ease: 'spring' }), transition: 'iris', bg: 'stickers', cycle: ['main', 'invert', 'third'],
     css: '.card{border-width:7px;border-radius:30px;box-shadow:14px 14px 0 #111}.big{font-weight:800;letter-spacing:-.05em}.pill{border:6px solid #111;box-shadow:7px 7px 0 #111}.label{font-weight:700}', music: { bpm: 126, kit: 'house', lead: 'square', mood: 'bright' }, sfx: { enter: 'pop', big: 'stamp' } },
 
-  { id: 'launch3d', name: 'Launch Film', from: 'Your Chitike 35 s film', good: 'Product launches, app demos', line: 'Gradient stage, tilted glossy cards and phones, sparks between shots.',
+  { id: 'launch3d', name: 'Launch Film', from: 'Your 35 s reference film', good: 'Product launches, app demos', line: 'Gradient stage, tilted glossy cards and phones, sparks between shots.',
     fonts: { display: F.brico, body: F.inter, accent: F.brico, label: F.inter },
     palettes: { main: p('#f4ecdf', '#f3cdb0', '#17120e', '#8a7a6b', '#ffffff', '#17120e', 'rgba(0,0,0,.06)', '#e93725', '#ffffff', '#f2a71b'), invert: p('#7c0f1d', '#1f0633', '#fff3e2', '#d8a8a0', '#fff8ef', '#17120e', 'rgba(255,255,255,.2)', '#f7bd2c', '#17120e', '#ff6a3d'), third: p('#f1a524', '#d9341c', '#17120e', '#7a4710', '#ffffff', '#17120e', 'rgba(0,0,0,.06)', '#9d1220', '#ffffff', '#fff3e2'), fourth: p('#3947b8', '#23094f', '#ffffff', '#b3b8ef', '#ffffff', '#17120e', 'rgba(255,255,255,.2)', '#ff5a36', '#ffffff', '#9fe8cf') },
     caption: cap({ weight: 760, rest: 760, dim: false, size: 76, enter: 'blur' }), motion: mo({ enter: 'fly', dur: 0.85, ease: 'outQuart', float: 10, push: 0.06 }), transition: 'whip', bg: 'studio', overlay: 'sparks', cycle: ['main', 'invert', 'third', 'fourth'], tilt: true,
     css: '.card{border-width:1px;border-radius:34px;box-shadow:0 60px 80px -40px rgba(40,5,0,.55),0 8px 20px -8px rgba(40,5,0,.25)}.big{font-weight:800;letter-spacing:-.05em}', music: { bpm: 120, kit: 'dhol', lead: 'santoor', mood: 'bright' }, sfx: { enter: 'whoosh', big: 'boom' } },
 
-  { id: 'mosaic', name: 'Tile Wall', from: 'Your Chitike 10 s film', good: 'Food, retail, bold one-liners', line: 'Every picture is a wall of lit tiles that flips into the next.',
+  { id: 'mosaic', name: 'Tile Wall', from: 'Your 10 s reference film', good: 'Food, retail, bold one-liners', line: 'Every picture is a wall of lit tiles that flips into the next.',
     fonts: { display: F.black, body: F.inter, accent: F.black, label: F.inter },
     palettes: { main: p('#ddd8cb', '#c9c3b4', '#14432f', '#7d7a6d', '#f7f5ee', '#14432f', '#14432f', '#d9a21b', '#14432f', '#14432f'), invert: p('#12573a', '#0d432c', '#f3efe2', '#9cc3ae', '#f7f5ee', '#14432f', '#f3efe2', '#e8b32a', '#14432f', '#f3efe2'), third: p('#d9a21b', '#bd8a10', '#14432f', '#7b5a0b', '#f7f5ee', '#14432f', '#14432f', '#14432f', '#f3efe2', '#a02c1d') },
     caption: cap({ size: 60, weight: 800, rest: 800, dim: false, upper: true, plate: true }), motion: mo({ enter: 'rise' }), transition: 'none', bg: 'tiles', world: 'tiles', cycle: ['invert', 'main', 'third'], capLow: true,
     css: '.card{border-radius:12px;border-width:0}', music: { bpm: 116, kit: 'folk', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'tiles', big: 'thud' } },
 
-  { id: 'tunnel', name: 'Neon Tunnel', from: 'Your Chitike 35 s film', good: 'Speed, systems, many features fast', line: 'Fly through a neon tunnel; each point arrives as a glowing card.',
+  { id: 'tunnel', name: 'Neon Tunnel', from: 'Your 35 s reference film', good: 'Speed, systems, many features fast', line: 'Fly through a neon tunnel; each point arrives as a glowing card.',
     fonts: { display: F.brico, body: F.inter, accent: F.brico, label: F.mono },
     palettes: { main: p('#120414', '#2a0a2e', '#fff7ee', '#b897bd', '#fffaf2', '#1a0d1c', 'rgba(255,255,255,.3)', '#ff4d2e', '#ffffff', '#ffd02e'), invert: p('#0a0620', '#1b1050', '#f3f4ff', '#9fa0d8', '#fffaf2', '#1a0d1c', 'rgba(255,255,255,.3)', '#7b4dff', '#ffffff', '#33e0c8') },
     caption: cap({ weight: 760, rest: 760, dim: false, emph: 'glow', enter: 'blur' }), motion: mo({ enter: 'depth', dur: 0.8, ease: 'outQuart', float: 8 }), transition: 'through', bg: 'tunnel', world: 'tunnel', tilt: true,
