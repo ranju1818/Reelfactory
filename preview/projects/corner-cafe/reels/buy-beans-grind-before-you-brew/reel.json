@@ -1,0 +1,161 @@
+{
+  "title": "Buy Beans, Grind Before You Brew",
+  "topic": "Why you should buy whole beans and grind them right before you brew",
+  "style": "minimal",
+  "mode": "presenter",
+  "format": "9x16",
+  "fps": 30,
+  "language": "en",
+  "status": "draft",
+  "created": "2026-12-22T16:33:43.830Z",
+  "presenter": "maya",
+  "scenes": [
+    {
+      "id": "s1",
+      "say": "Your *ground* coffee goes stale faster than whole beans.",
+      "kind": "stamp",
+      "data": {
+        "title": "Your coffee bag",
+        "icon": "package",
+        "items": [
+          "Pre-ground"
+        ],
+        "text": "Going stale",
+        "tone": "bad",
+        "on": "stale"
+      }
+    },
+    {
+      "id": "s2",
+      "say": "Same beans. One bag was just ground too *early*.",
+      "kind": "versus",
+      "data": {
+        "left": {
+          "title": "Pre-ground",
+          "value": "Fades first",
+          "icon": "package"
+        },
+        "right": {
+          "title": "Whole beans",
+          "value": "Keeps longer",
+          "icon": "coffee"
+        },
+        "on": "early"
+      }
+    },
+    {
+      "id": "s3",
+      "say": "So buy whole *beans*. Grind them right before you *brew*.",
+      "kind": "flow",
+      "data": {
+        "nodes": [
+          {
+            "icon": "shopping-bag",
+            "label": "Beans"
+          },
+          {
+            "icon": "zap",
+            "label": "Grind"
+          },
+          {
+            "icon": "coffee",
+            "label": "Brew"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "say": "But there's a *catch*. Now *you* set the grind.",
+      "kind": "title",
+      "data": {
+        "text": "Fine or *coarse*?",
+        "icon": "coffee"
+      },
+      "invert": true
+    },
+    {
+      "id": "s5",
+      "say": "Too fine can taste *bitter*. If it does, go *coarser*.",
+      "kind": "list",
+      "data": {
+        "title": "Your grind",
+        "items": [
+          {
+            "text": "Too fine",
+            "state": "no"
+          },
+          {
+            "text": "Go coarser",
+            "state": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "say": "*Follow* for more plain tips on home coffee.",
+      "kind": "cta",
+      "data": {
+        "verb": "Follow",
+        "text": "Corner Cafe",
+        "sub": "One small fix at a time",
+        "icon": "coffee"
+      }
+    }
+  ],
+  "cover": {
+    "text": "Stop buying *ground*",
+    "scene": 1
+  },
+  "caption": "Your ground coffee goes stale faster than whole beans.\n\nBuy whole beans.\nGrind them right before you brew.\nTastes bitter? Grind coarser or brew for less time.\n\nFollow for more plain home coffee tips.",
+  "hashtags": [
+    "#homecoffee",
+    "#wholebean",
+    "#coffeetips",
+    "#freshcoffee",
+    "#coffeeathome"
+  ],
+  "facts": [
+    {
+      "text": "Ground coffee goes stale faster than whole beans",
+      "source": "Brief: general coffee brewing knowledge"
+    },
+    {
+      "text": "Coffee ground too fine can taste bitter",
+      "source": "Brief: general coffee brewing knowledge"
+    },
+    {
+      "text": "Grinding coarser or brewing for less time makes coffee less bitter",
+      "source": "Brief: general coffee brewing knowledge"
+    }
+  ],
+  "hooks": [
+    {
+      "type": "claim",
+      "text": "Your *ground* coffee goes stale faster than whole beans."
+    },
+    {
+      "type": "mistake",
+      "text": "The mistake is buying your coffee already *ground*."
+    },
+    {
+      "type": "question",
+      "text": "Why buy coffee that goes stale *faster*?"
+    },
+    {
+      "type": "contrast",
+      "text": "Same beans, two bags. One goes stale *faster*."
+    },
+    {
+      "type": "number",
+      "text": "*One* swap keeps home coffee fresher: whole beans."
+    },
+    {
+      "type": "story",
+      "text": "You open a bag of ground coffee. It's *already* losing freshness."
+    }
+  ],
+  "updated": "2026-12-22T16:33:43.831Z",
+  "renderedFrom": "[[{\"id\":\"s1\",\"say\":\"Your *ground* coffee goes stale faster than whole beans.\",\"kind\":\"stamp\",\"data\":{\"title\":\"Your coffee bag\",\"icon\":\"package\",\"items\":[\"Pre-ground\"],\"text\":\"Going stale\",\"tone\":\"bad\",\"on\":\"stale\"}},{\"id\":\"s2\",\"say\":\"Same beans. One bag was just ground too *early*.\",\"kind\":\"versus\",\"data\":{\"left\":{\"title\":\"Pre-ground\",\"value\":\"Fades first\",\"icon\":\"package\"},\"right\":{\"title\":\"Whole beans\",\"value\":\"Keeps longer\",\"icon\":\"coffee\"},\"on\":\"early\"}},{\"id\":\"s3\",\"say\":\"So buy whole *beans*. Grind them right before you *brew*.\",\"kind\":\"flow\",\"data\":{\"nodes\":[{\"icon\":\"shopping-bag\",\"label\":\"Beans\"},{\"icon\":\"zap\",\"label\":\"Grind\"},{\"icon\":\"coffee\",\"label\":\"Brew\"}]}},{\"id\":\"s4\",\"say\":\"But there's a *catch*. Now *you* set the grind.\",\"kind\":\"title\",\"data\":{\"text\":\"Fine or *coarse*?\",\"icon\":\"coffee\"},\"invert\":true},{\"id\":\"s5\",\"say\":\"Too fine can taste *bitter*. If it does, go *coarser*.\",\"kind\":\"list\",\"data\":{\"title\":\"Your grind\",\"items\":[{\"text\":\"Too fine\",\"state\":\"no\"},{\"text\":\"Go coarser\",\"state\":\"yes\"}]}},{\"id\":\"s6\",\"say\":\"*Follow* for more plain tips on home coffee.\",\"kind\":\"cta\",\"data\":{\"verb\":\"Follow\",\"text\":\"Corner Cafe\",\"sub\":\"One small fix at a time\",\"icon\":\"coffee\"}}],\"minimal\",\"presenter\",\"9x16\",null,null]"
+}

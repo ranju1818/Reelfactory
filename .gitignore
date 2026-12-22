@@ -10,3 +10,10 @@ projects/*
 npm-debug.log*
 /test-results/
 /.cache/
+/dist/
+preview/projects/.current
+preview/projects/**/.cache/
+preview/projects/**/takes/
+preview/projects/**/stills/
+preview/projects/**/*.wav
+.vercel
