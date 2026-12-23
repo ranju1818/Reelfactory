@@ -6,20 +6,20 @@ import { rgb, contrast } from './brand.js';
 const onPlate = (P) => [P.accent, P.accent2, P.bg].find((c) => contrast(rgb(c) || [0, 0, 0], rgb(P.ink) || [0, 0, 0]) >= 3) || P.bg;
 
 export function makeCaptions({ layer, words, S, W, scenes, lay, face, off }) {
-  const c = S.caption, size = (face ? (W > 1080 ? 66 : 78) : c.size) * (W < 1080 ? W / 1080 : 1), left = c.align === 'left' && !face, wide = Math.min(W - 180, 1240);
-  const list = phrases(words, face ? 18 : 27, face ? 3 : 5).filter((p) => !off(p[0].scene)).map((ws) => {
+  const c = S.caption, one = !!c.one, size = (one ? (W > 1080 ? 96 : 138) : face ? (W > 1080 ? 66 : 78) : c.size) * (W < 1080 ? W / 1080 : 1), left = c.align === 'left' && !face, wide = Math.min(W - 180, 1240);
+  const list = phrases(words, one ? 10 : face ? 18 : 27, one ? 2 : face ? 3 : 5).filter((p) => !off(p[0].scene)).map((ws) => {
     const box = h('div.abs', { style: { left: 0, top: 0, width: 0, height: 0, visibility: 'hidden' } }), P = scenes[ws[0].scene].P, capY = scenes[ws[0].scene].lay.cap; layer.append(box);
     const sl = scenes[ws[0].scene], onVideo = face && !!(sl.lay.over || sl.lay.capOn), band = sl.lay.capX || [0, W], room = Math.min(wide, band[1] - band[0] - (sl.lay.capX ? 20 : 0)), ink = onVideo ? '#ffffff' : P.ink, mute = onVideo ? '#ffffff' : P.mute;
     if (S.back) box.style.setProperty('--bg', P.bg); const plate = c.plate && !face ? h('div.abs', { style: { background: P.ink, borderRadius: 10 } }) : null; if (plate) box.append(plate);
     const items = ws.map((w, i) => {
       const txt = c.upper || (face && S.caption.upper) ? w.w.toUpperCase() : w.w, serif = w.em && c.emph === 'serif' && !face;
-      const el = h('span.capw', { style: { fontSize: serif && !c.serif ? size * 1.16 : size, fontFamily: `${serif || c.serif ? 'var(--f-accent)' : c.brush ? 'var(--f-accent)' : c.mono ? 'var(--f-body)' : S.id === 'kinetic' ? 'var(--f-display)' : 'var(--f-body)'},'Noto Sans Kannada','Noto Sans Devanagari',sans-serif`, fontStyle: serif ? 'italic' : 'normal', fontWeight: serif ? 400 : face ? 850 : w.em ? Math.max(c.weight, 700) : c.weight, letterSpacing: c.mono ? '-.03em' : '-.025em', lineHeight: 1.12, color: plate ? P.bg : ink } }, txt);
+      const el = h('span.capw', { style: { fontSize: serif && !c.serif ? size * 1.16 : size, fontFamily: `${serif || c.serif ? 'var(--f-accent)' : c.brush ? 'var(--f-accent)' : c.mono ? 'var(--f-body)' : S.id === 'kinetic' ? 'var(--f-display)' : 'var(--f-body)'},'Noto Sans Kannada','Noto Sans Devanagari',sans-serif`, fontStyle: serif ? 'italic' : 'normal', fontWeight: serif ? 400 : face ? 850 : w.em ? Math.max(c.weight, 700) : c.weight, letterSpacing: c.mono ? '-.03em' : one ? '-.05em' : '-.025em', lineHeight: 1.12, color: plate ? P.bg : ink } }, txt);
       let deco = null;
       if (w.em && !serif) {
         const d = { position: 'absolute', zIndex: -1 };
         if (face) { deco = h('div', { style: { ...d, inset: '-4px -14px', background: P.accent, borderRadius: 14 } }); el.style.color = P.accentInk; }
         else if (c.emph === 'marker') deco = h('div', { style: { ...d, inset: '6px -10px 2px', background: P.accent2, borderRadius: 6 } });
-        else if (c.emph === 'box') { deco = h('div', { style: { ...d, inset: '0 -12px', border: `5px solid ${S.id === 'popbold' ? '#111' : P.accent}`, background: S.id === 'popbold' ? P.accent : alpha(P.accent, 0.16), borderRadius: S.id === 'popbold' ? 14 : 6 } }); if (S.id === 'popbold') el.style.color = P.accentInk; }
+        else if (c.emph === 'box') { deco = h('div', { style: { ...d, inset: '0 -12px', border: `5px solid ${S.id === 'popbold' ? '#111' : P.accent}`, background: S.id === 'popbold' || one ? P.accent : alpha(P.accent, 0.16), borderRadius: S.id === 'popbold' ? 14 : 6 } }); if (S.id === 'popbold' || one) el.style.color = P.accentInk; }
         else if (c.emph === 'underline') deco = h('div', { style: { ...d, left: 0, right: 0, bottom: -4, height: 7, background: P.accent } });
         else if (c.emph === 'invert' || c.emph === 'paper') { deco = h('div', { style: { ...d, inset: '0 -12px', background: P.accent, transform: c.emph === 'paper' ? 'rotate(-1.4deg)' : 'none' } }); el.style.color = P.accentInk; }
         else if (c.emph === 'glow') { el.style.color = P.accent2; el.style.textShadow = `0 0 34px ${P.accent}`; }
@@ -63,7 +63,7 @@ export function makeCaptions({ layer, words, S, W, scenes, lay, face, off }) {
           else if (m === 'cut') { v.r = (hash(it.i, 2) - 0.5) * 5; v.y += (hash(it.i) - 0.5) * 8; }
           else if (m === 'clip' || m === 'type') v.clipX = m === 'type' ? ease.steps(k) : ease.inOut(k);
           apply(it.el, v);
-          if (it.deco) it.deco.style.scale = `${ease.out(clamp((t - it.w.s) / 0.22))} 1`;
+          if (it.deco) it.deco.style.scale = one ? '1 1' : `${ease.out(clamp((t - it.w.s) / 0.22))} 1`;
           if (it.rest && c.dim && !face) { const nx = p.items[it.i + 1]; const dim = nx ? clamp((t - nx.w.s + 0.05) / 0.12) : 0; it.el.style.color = dim > 0.5 ? it.rest[1] : it.rest[0]; if (c.rest !== c.weight) it.el.style.fontWeight = Math.round(lerp(c.weight, c.rest, dim)); }
           x += (it.wd + p.gap) * (left ? 1 : rev[i]);
         });

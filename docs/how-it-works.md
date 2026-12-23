@@ -10,7 +10,7 @@ topic ─ script ─ [you say yes] ─ voice ─ word times ─ scenes ─ frame
 2. **Voice** (`lib/voice.js`). OpenAI, ElevenLabs, your recording, or the sound in your video. Long pauses are trimmed, except in face mode, where that would break lip sync. A transcription gives the time of every word, and those times are lined up with the script. If under half the words match, it stops and tells you what it heard.
 3. **Scenes** (`engine/`). A web page that can draw the reel at any time `t`. Nothing depends on the previous frame, so several browsers can draw different parts at once, and a second render looks the same (text edges can differ by a hair). List items, counters and stamps land on the spoken word.
 4. **Render** (`lib/render.js`). Headless Chromium takes one picture per frame, 30 a second, and ffmpeg encodes them. A 22-second reel took about a minute on 4 cores without a graphics card.
-5. **Sound** (`lib/audio.js`, `lib/synth.js`). Music and effects are generated in code, so there is nothing to license. Music dips under the voice. The mix lands at -14 LUFS.
+5. **Sound** (`lib/audio.js`, `engine/core/sounds.js`, `engine/core/synth.js`). Music is generated in code. The effects are recordings of paper, tape, stamps, coins and taps made with [Earshot](https://github.com/Leonxlnx/earshot) and kept in `engine/sounds/`, in four packs: `foley`, `soft`, `arcade`, `synth`. The studio's player mixes the same files, so you hear a reel before it is rendered. Music dips under the voice. The mix lands at -14 LUFS.
 6. **Checks** (`lib/qa.js`). Written to `qa.json` and shown in the dashboard.
 
 ## Files

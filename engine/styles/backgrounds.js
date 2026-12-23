@@ -5,6 +5,11 @@ const fill = (style) => h('div.layer', { style });
 const grid = (c, s, w = 1) => `linear-gradient(${c} ${w}px,transparent ${w}px) 0 0/${s}px ${s}px,linear-gradient(90deg,${c} ${w}px,transparent ${w}px) 0 0/${s}px ${s}px`;
 
 export const BACKGROUNDS = {
+  // paper with a printed dot screen that grows out of one corner
+  halftone(l, { P, W, H }, i = 0) {
+    const d = 34, c = (x, y, a) => h('div.abs', { style: { left: x, top: y, width: W * 0.95, height: W * 0.95, backgroundImage: `radial-gradient(circle,${P.accent} 0 38%,transparent 41%)`, backgroundSize: `${d}px ${d}px`, opacity: a, maskImage: 'radial-gradient(circle,#000,transparent 68%)', WebkitMaskImage: 'radial-gradient(circle,#000,transparent 68%)' } }), a = c(i % 2 ? W * 0.5 : -W * 0.5, -W * 0.42, 0.8), b = c(i % 2 ? -W * 0.5 : W * 0.52, H - W * 0.55, 0.35);
+    l.append(fill({ background: `radial-gradient(ellipse at 50% 30%,${mix(P.bg, '#ffffff', 0.35)},${P.bg} 60%,${P.bg2})` }), a, b); return (t) => { const j = Math.floor(t * 8); a.style.transform = `translate(${((hash(j, 1) - 0.5) * 2).toFixed(1)}px,${((hash(j, 2) - 0.5) * 2).toFixed(1)}px)`; };
+  },
   plain: () => null,
   hairlines(l, { P }) { l.append(fill({ background: `repeating-linear-gradient(0deg,${alpha(P.ink, 0.018)} 0 2px,transparent 2px 48px)` })); },
   softGrid(l, { P }) { const a = fill({ background: grid(alpha(P.ink, 0.05), 90, 2), inset: '-90px' }); l.append(a); return (t) => { a.style.transform = `translate(${(t * 6) % 90}px,${(t * 6) % 90}px)`; }; },

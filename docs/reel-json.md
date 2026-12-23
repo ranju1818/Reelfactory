@@ -21,13 +21,15 @@
 
 | Field | Meaning |
 |---|---|
-| `style` | one of 29, see `rf styles` |
+| `style` | one of 30, see `rf styles` |
 | `mode` | `faceless`, `presenter`, `face`, `silent` |
 | `format` | `9x16`, `4x5`, `1x1`, `16x9` |
 | `presenter` | maya, arjun, leela, tom, noor, chef, bolt, miso |
 | `face` | `{"video": "me.mp4", "from": 1.5}`, a file in `media/`, and where to start |
 | `voice` | overrides the project's: `{"voice": "cedar", "speed": 1.05}` or `{"file": "me.m4a"}` |
 | `music` | `{"file": "song.mp3", "gain": -3}`, or `false` for none |
+| `sounds` | which effects it uses: `foley` (paper, tape, stamps), `soft`, `arcade`, `synth`. Left out, the style decides |
+| `sfx` | `false` for no effects. `sfxGain` moves them up or down in dB |
 | `brandColors` | `false` keeps the style's own palette |
 | `facts` | claims this reel states, with sources |
 
@@ -45,6 +47,9 @@
 | `dur` | length of a scene with no words |
 | `layout` | face mode only: where you are and where the picture is. See below |
 | `captions` | `false` hides them for this scene |
+| `tag` | `board` and `cutout` only: 2 to 4 words above you, the last one *starred* |
+| `sounds` | your own effects: `[{"name": "stamp", "on": "word", "gain": 1}]` |
+| `mute` | `true` turns off the effects the picture would make |
 
 **Layouts, for face mode:**
 
@@ -62,6 +67,8 @@
 | `wide` | a wide frame | below |
 | `pip` | a round corner window | the whole frame |
 | `card` | a card | above |
+| `board` | below, the room fading into the page | a white card above |
+| `cutout` | cut out like a sticker, on the page | above |
 | `graphic` | heard, not seen | the whole frame |
 
 `edit` on the reel names one from `rf edits` and sets these for you. A scene keeps its own layout if the edit allows it.

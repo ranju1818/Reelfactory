@@ -2,6 +2,8 @@
 import { ease, clamp, lerp, hash } from './time.js';
 const T = (el, tf, o = 1, f = 'none', clip = 'none') => { if (!el) return; el.style.transform = tf; el.style.opacity = o; el.style.filter = f; el.style.clipPath = clip; };
 export const TRANSITIONS = {
+  toss: [0.34, (a, b, k, { H, dir }) => { const n = ease.in(clamp(k * 1.1)); T(a, `translate(${n * dir * 220}px,${-n * H * 0.62}px) rotate(${n * dir * 13}deg)`, 1); T(b, 'none', 1); if (a) a.style.zIndex = 4; if (b) b.style.zIndex = 2; }], // the old card is thrown off the top
+  drop: [0.42, (a, b, k, { H }) => { const e = clamp(k * 1.25), n = ease.in(e); T(a, `translateY(${n * H * 1.1}px) rotate(${n * 7}deg)`, 1); T(b, 'none', 1); if (a) a.style.zIndex = 4; if (b) b.style.zIndex = 2; }], // the old page falls off the wall
   none: [0.01, (a, b, k) => { T(a, 'none', k < 0.5 ? 1 : 0); T(b, 'none', k < 0.5 ? 0 : 1); }],
   cut: [0.16, (a, b, k) => { T(a, `scale(${1 + k * 0.5})`, k < 0.5 ? 1 : 0); T(b, `scale(${lerp(1.18, 1, ease.out(k))})`, k < 0.5 ? 0 : 1); }],
   blur: [0.42, (a, b, k) => { const x = clamp(k * 1.9), y = clamp(k * 1.8 - 0.8); T(a, `translateY(${-30 * ease.in(x)}px)`, 1 - x, `blur(${22 * x}px)`); T(b, 'none', y, `blur(${16 * (1 - y)}px)`); }],

@@ -1,4 +1,4 @@
-// 29 style packs. A style is: palette + type + surface CSS + caption behaviour + motion personality + transition + background + sound.
+// 30 style packs. A style is: palette + type + surface CSS + caption behaviour + motion personality + transition + background + sound.
 // Scenes never hard-code a look: they use the classes (.card .big .label .body .pill .stamp) and ctx.enter(), and the style decides.
 import { BACKGROUNDS } from './backgrounds.js';
 
@@ -124,6 +124,12 @@ export const STYLES = [
     palettes: { main: p('#d9c7a5', '#c8b38b', '#201a14', '#6e5f47', '#fbf6ea', '#201a14', 'transparent', '#bb2f1f', '#fff9ec', '#1f6f78'), invert: p('#1f6f78', '#175860', '#fff5df', '#a8d3d3', '#fbf6ea', '#201a14', 'transparent', '#ffcf4a', '#201a14', '#ff7a59') },
     caption: cap({ size: 72, weight: 400, rest: 400, dim: false, enter: 'cut', brush: true, emph: 'paper' }), motion: mo({ enter: 'cutout', dur: 0.5, ease: 'back' }), transition: 'tear', bg: 'kraft', overlay: 'grain', fps: 12,
     css: ".card{border-width:0;border-radius:3px;box-shadow:0 14px 16px -8px rgba(40,25,5,.5);clip-path:polygon(0 1%,3% 0,9% 1.4%,18% .2%,31% 1.2%,44% 0,58% 1.3%,71% .2%,86% 1.4%,97% .1%,100% 2%,99.2% 18%,100% 37%,99% 55%,100% 74%,99.3% 90%,100% 99%,90% 98.7%,77% 100%,61% 98.8%,47% 100%,30% 98.9%,14% 100%,3% 99%,0 100%,.9% 82%,0 63%,.8% 41%,0 22%)}.big{letter-spacing:-.02em;font-weight:400}.label{text-transform:none;letter-spacing:0;font-size:40px!important}", music: { bpm: 100, kit: 'folk', lead: 'string', mood: 'bright' }, sfx: { enter: 'paper', big: 'stamp' } },
+
+  { id: 'cutpaste', name: 'Cut & Paste', from: 'After a creator reel, redrawn', good: 'Tips, tools, opinions, anything you explain with things on a table', line: 'White paper, printed dots, die-cut stickers and label-maker tape. One big word at a time, and every object sounds real.',
+    fonts: { display: F.inter, body: F.inter, accent: F.serif, label: F.vt },
+    palettes: { main: p('#f3f1ec', '#e7e3da', '#15151a', '#67666c', '#ffffff', '#15151a', 'transparent', '#1f4bff', '#ffffff', '#ff5a36'), invert: p('#1f4bff', '#1a40dd', '#ffffff', '#cfd9ff', '#ffffff', '#15151a', 'transparent', '#ffd84a', '#15151a', '#ff5a36'), colour: p('#ffd84a', '#f7c92c', '#15151a', '#5f5320', '#ffffff', '#15151a', 'transparent', '#1f4bff', '#ffffff', '#ff5a36') },
+    caption: cap({ one: true, size: 138, weight: 850, rest: 850, dim: false, enter: 'pop', emph: 'box' }), motion: mo({ enter: 'cutout', dur: 0.42, ease: 'back' }), transition: 'drop', bg: 'halftone', fps: 12,
+    css: '.card{border-radius:26px;box-shadow:0 26px 40px -22px rgba(20,18,14,.42),0 0 0 1px rgba(20,18,14,.05)}.big{letter-spacing:-.055em;font-weight:820}.label{letter-spacing:.02em;text-transform:none;font-size:38px!important}', music: { bpm: 98, kit: 'folk', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'slap', big: 'stamp' } },
 
   // Ten looks after krisuuu2/code-animation-skill (MIT). Each one plays an original looping film behind the scenes: see films/ and engine/world/backdrop.js.
   { id: 'clockwork', name: 'Clockwork Macro', from: 'Code animation skill, Blender', good: 'Precision, process, craft, watches and tools', line: 'Inside a watch: brass wheels, blue screws and rubies, turning on every word.',

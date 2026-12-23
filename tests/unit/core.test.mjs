@@ -2,8 +2,8 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 const S = await import('../../lib/store.js'), { validateReel } = await import('../../lib/schema.js'), { STYLES } = await import('../../lib/styles.js'), { KINDS } = await import('../../lib/catalog.js'), { sampleReel } = await import('../../lib/samples.js'), { alignWords, parseSay } = await import('../../engine/core/cues.js'), { buildClock } = await import('../../engine/core/timing.js'), { scriptChecks } = await import('../../lib/qa.js'), { layoutScript, whyOf } = await import('../../lib/brain.js'), { contrast, rgb } = await import('../../engine/core/brand.js');
 const pr = S.createProject({ name: 'Acme Cafe', colors: { accent: '#e93725' } });
 
-test('29 different styles, each with a valid sample', () => {
-  assert.equal(new Set(STYLES.map((s) => s.id)).size, 29);
+test('30 different styles, each with a valid sample', () => {
+  assert.equal(new Set(STYLES.map((s) => s.id)).size, 30);
   for (const s of STYLES) { assert.deepEqual(validateReel(sampleReel(s.id)).errors, [], s.id); for (const k of ['main', 'invert']) { const p = s.palettes[k]; assert.ok(contrast(rgb(p.ink), rgb(p.bg)) >= 4.5, `${s.id} ${k} ink on background`); } }
 });
 test('every scene kind has a valid example', () => { for (const [k, v] of Object.entries(KINDS)) if (!v.hidden) assert.deepEqual(validateReel(reel({ scenes: [{ say: 'Say it.', kind: k, data: structuredClone(v.ex) }] })).errors, [], k); });
@@ -20,7 +20,7 @@ test('face mode without a writer keeps the face alone first', () => { const r = 
 test('ideas read as sentences', () => assert.equal(whyOf({ hook: 'Is it?', why: 'It is.', style: 'x' }), 'Opens: Is it? It is. Style: x.'));
 test('saving keeps the file whole and leaves no scraps', () => { const id = S.newReelId(pr.id, 'Hello World'); S.saveReel(pr.id, { id, ...reel() }); assert.equal(S.newReelId(pr.id, 'Hello World'), 'hello-world-2'); assert.deepEqual(fs.readdirSync(path.join(HOME, pr.id, 'reels', id)), ['reel.json']); });
 test('every edit lays out any script, in every shape, and running it twice changes nothing', async () => {
-  const { EDITS, applyEdit, fitsLayout } = await import('../../engine/edits.js'), { layoutFor, FORMATS } = await import('../../engine/core/layout.js'), { LAYOUTS } = await import('../../lib/catalog.js'); assert.equal(EDITS.length, 14);
+  const { EDITS, applyEdit, fitsLayout } = await import('../../engine/edits.js'), { layoutFor, FORMATS } = await import('../../engine/core/layout.js'), { LAYOUTS } = await import('../../lib/catalog.js'); assert.equal(EDITS.length, 15);
   for (const e of EDITS) { const r = layoutScript(pr, 'Pour over is an S. Instant coffee is a D. Your grind is too fine for it. Water pulls out too much. Go one step coarser. Follow for more.', { edit: e.id, mode: 'face', style: e.style, format: e.format, face: { video: 'me.mp4' } }); assert.equal(r.edit, e.id); assert.deepEqual(validateReel(structuredClone(r)).errors, [], e.id); assert.deepEqual(applyEdit(r), r, e.id); for (const s of r.scenes) { assert.ok(e.allow.includes(s.layout), `${e.id} ${s.layout}`); assert.ok(s.layout === 'full' || fitsLayout(s.layout, s.kind), `${e.id} ${s.layout} ${s.kind}`); } }
   for (const f of Object.keys(FORMATS)) for (const l of LAYOUTS) { const L = layoutFor(f, 'face', l), F = FORMATS[f]; for (const b of [L.face, L.stage].filter(Boolean)) { assert.ok(b.every(Number.isFinite), `${f} ${l}`); assert.ok(b[2] > 100 && b[3] > 100 && b[0] >= 0 && b[1] >= 0 && b[0] + b[2] <= F.w + 1 && b[1] + b[3] <= F.h + 1, `${f} ${l} ${b}`); } assert.ok(L.cap > 0 && L.cap < F.h, `${f} ${l} captions`); }
 });

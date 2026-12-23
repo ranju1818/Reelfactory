@@ -32,13 +32,13 @@ Three ways to drive it:
 | `face` | Your own video. It listens to what you said, then adds captions, graphics and layout changes |
 | `silent` | Motion graphics with music |
 
-29 styles, 14 ways to edit a talking video, 29 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf edits` and `rf kinds` list them, and the **Styles** page in the dashboard is a menu of all of it: every item has a looping clip, a heart, and a prompt to paste into Claude.
+30 styles, 15 ways to edit a talking video, 36 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf edits` and `rf kinds` list them, and the **Styles** page in the dashboard is a menu of all of it: every item has a looping clip, a heart, and a prompt to paste into Claude.
 
 ## Films made of code
 
 `rf film new harbour --starter folk` starts a five-second film in which code draws every frame: a hand-painted garden, thick oil paint, threads of light, a printed sea, or a real Blender scene in clay, wool, glass, paper or brass. `rf film still` gives you pictures to judge, `rf film make` puts the video in `media/` for a `clip` scene. The `code-animation` skill runs the whole job, recipes included ([films/recipes.md](films/recipes.md)). It comes from [krisuuu2/code-animation-skill](https://github.com/krisuuu2/code-animation-skill), MIT.
 
-Ten of the 29 styles already have such a film playing behind the words. They need nothing installed. Making new Blender films needs Blender, or `pip install bpy` into `.blender/`.
+Ten of the 30 styles already have such a film playing behind the words. They need nothing installed. Making new Blender films needs Blender, or `pip install bpy` into `.blender/`.
 
 ## Editing your own video
 

@@ -5,7 +5,7 @@ description: Pick, compare, adjust or add a visual style for the reel factory. U
 
 # Styles
 
-`rf styles` lists all 29 with what each suits. `rf variants <reel> --styles kinetic,swiss --draft` renders the same reel in several looks.
+`rf styles` lists all 30 with what each suits. `rf variants <reel> --styles kinetic,swiss --draft` renders the same reel in several looks.
 
 **Choosing:** match the material. Numbers and process: blueprint, drafting, swiss. Software: tech, terminal, glass. People and shops: storybook, clay, bouncy. Opinion: kinetic, editorial. Launches: launch3d, mosaic, tunnel. Places and food: cinematic, collage. Offers and lists: popbold, marker (called Highlighter).
 

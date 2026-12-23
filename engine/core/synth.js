@@ -1,4 +1,4 @@
-// All effects and music are computed here, so there is nothing to license. 48 kHz float mono in, stereo out.
+// Music, and effects for the names the recorded bank does not have. All computed, so there is nothing to license. Runs in Node and in the browser. 48 kHz float mono in, stereo out.
 export const SR = 48000; const TAU = Math.PI * 2;
 let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 31 - 1; };
 const buf = (s) => new Float32Array(Math.ceil(s * SR)), ex = (t, k) => Math.exp(-t * k);
@@ -35,8 +35,7 @@ const FX = {
   fill: () => env(sweep(0.6, 190, 520, -1.4, 0.28), (t) => Math.sin(Math.min(1, t / 0.6) * Math.PI) ** 0.8 * 0.7),
 };
 export const SFX_NAMES = Object.keys(FX);
-const LEVEL = { boom: 1.0, stamp: 1.0, thud: 0.85, hit: 0.75, whoosh: 0.7, zoom: 0.6, tiles: 0.7, cash: 0.8, tick: 0.42, key: 0.34, click: 0.8, pop: 0.62, air: 0.55, paper: 0.7, pencil: 0.55, swipe: 0.55, riser: 0.5, fill: 0.5 };
-export function renderSfx(list, dur) { const out = new Float32Array(Math.ceil(dur * SR)), cache = {}; seed = 7; list.forEach((x, n) => { if (!FX[x.name]) return; const v = n % 4, b = (cache[`${x.name}${v}`] ||= normPeak(FX[x.name](v))), g = (LEVEL[x.name] ?? 0.65) * (x.gain ?? 1), a = Math.round(x.t * SR); for (let i = 0; i < b.length && a + i < out.length; i++) out[a + i] += b[i] * g; }); return out; }
+export const synthFx = (name, v = 0) => { if (!FX[name]) return null; seed = 7 + v * 31; return normPeak(FX[name](v)); };
 const normPeak = (b) => { let m = 0; for (const x of b) m = Math.max(m, Math.abs(x)); if (m) for (let i = 0; i < b.length; i++) b[i] /= m; const f = Math.min(b.length, 240); for (let i = 0; i < f; i++) b[b.length - 1 - i] *= i / f; return b; };
 
 const N = (m) => 440 * 2 ** ((m - 69) / 12);

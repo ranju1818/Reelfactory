@@ -35,5 +35,8 @@ function faceLayout(f, L, tall) {
   if (L === 'wide') set({ radius: 24, near: wide ? 0 : 0.6, face: wide ? [w / 2 - 520, 60, 1040, 585] : box(60, 250, 960, 540), stage: wide ? [260, 810, w - 520, 210] : box(60, 1050, 960, 500), cap: wide ? 670 : y(840) });
   if (L === 'pip') { const d = tall ? 330 : 230; set({ round: true, ring: true, near: 0.62, radius: d / 2, face: [tall ? 60 : 40, h - d - (tall ? 300 : 40), d, d] }); f.stage[3] = f.face[1] - f.stage[1] - 40; if (wide) f.stage = [320, 230, w - 640, h - 300]; }
   if (L === 'card') set({ cardFace: true, ring: true, radius: 44, face: tall ? [140, 850, 800, 720] : [w * 0.5, h * 0.42, w * 0.46, h * 0.5], stage: [60, 500, 960, 320] });
+  // fade: the top of the video dissolves into the page. tag: where the scene's short title sits. mid: where the head sits in its box. paper: the person is a cut-out sticker and the video itself is hidden.
+  if (L === 'board') set({ capOn: true, fade: true, near: 0.38, mid: 0.4, face: wide ? [w / 2, 0, w / 2, h] : box(0, 760, w, 1160), stage: wide ? [80, 120, w / 2 - 160, h - 380] : box(60, 176, 960, 590), tag: wide ? h - 230 : y(784), cap: wide ? h - 170 : y(1440) });
+  if (L === 'cutout') set({ cut: true, paper: true, capOn: true, face: [0, 0, w, h], stage: wide ? [80, 120, w - 700, h - 380] : box(60, 176, 960, 580), tag: wide ? h - 230 : y(772), cap: wide ? h - 170 : y(1430) });
   if (L === 'graphic') f.noFace = true;
 }

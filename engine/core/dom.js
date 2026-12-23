@@ -20,11 +20,11 @@ export const path = (d, a = {}) => h('path', { d, pathLength: 1, fill: 'none', '
 
 let ICONS = {};
 export async function loadIcons() { if (!Object.keys(ICONS).length) ICONS = await (await fetch('/vendor/lucide/icon-nodes.json')).json(); return ICONS; }
-const ALIAS = { person: 'user', people: 'users', money: 'indian-rupee', dollar: 'dollar-sign', rupee: 'indian-rupee', shop: 'store', time: 'clock', idea: 'lightbulb', script: 'file-text', video: 'clapperboard', chart: 'trending-up', post: 'send', food: 'utensils', phone: 'smartphone', ai: 'sparkles', love: 'heart', order: 'shopping-bag', table: 'armchair', kitchen: 'chef-hat', tick: 'check', cross: 'x', stock: 'package', bill: 'receipt', view: 'eye', comment: 'message-circle' };
+const ALIAS = { person: 'user', people: 'users', money: 'indian-rupee', dollar: 'dollar-sign', rupee: 'indian-rupee', shop: 'store', time: 'clock', idea: 'lightbulb', script: 'file-text', video: 'clapperboard', chart: 'trending-up', post: 'send', food: 'utensils', phone: 'smartphone', ai: 'sparkles', love: 'heart', order: 'shopping-bag', table: 'armchair', kitchen: 'chef-hat', tick: 'check', cross: 'x', stock: 'package', bill: 'receipt', view: 'eye', comment: 'message-circle', music: 'headphones', sound: 'volume-2', home: 'house', edit: 'pen' };
 export const hasIcon = (n) => !!(ICONS[n] || ICONS[ALIAS[n]]);
 export function icon(name, size = 48, color = 'currentColor', stroke = 2, fill = 'none') {
   const node = ICONS[name] || ICONS[ALIAS[name]] || ICONS.sparkles || [];
-  return h('svg.ic', { viewBox: '0 0 24 24', width: size, height: size, fill, stroke: color, 'stroke-width': stroke, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: { display: 'block', flex: 'none' } }, node.map(([t, a]) => h(t, { ...a, pathLength: 1 })));
+  return h('svg.ic', { 'data-ic': name, viewBox: '0 0 24 24', width: size, height: size, fill, stroke: color, 'stroke-width': stroke, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: { display: 'block', flex: 'none' } }, node.map(([t, a]) => h(t, { ...a, pathLength: 1 })));
 }
 export const fmt = (n, dec = 0, locale = 'en-IN') => Number(n).toLocaleString(locale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
 export const mix = (a, b, k) => `color-mix(in srgb, ${a} ${Math.round((1 - k) * 100)}%, ${b})`;

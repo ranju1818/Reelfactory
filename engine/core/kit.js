@@ -69,7 +69,7 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
     badge(name, size = 110, o = {}) { return h('div.center', { style: { width: size, height: size, borderRadius: S.id === 'swiss' || S.id === 'kinetic' ? 0 : ['glass', 'clay', 'launch3d', 'minimal', 'storybook'].includes(S.id) ? size * 0.3 : size / 2, background: o.bg || P.accent, color: o.color || P.accentInk, flex: 'none', border: ['storybook', 'popbold'].includes(S.id) ? `6px solid ${P.line}` : 'none', boxShadow: S.id === 'clay' ? `inset 0 -10px 16px -6px rgba(0,0,0,.25),inset 0 10px 14px -6px rgba(255,255,255,.6)` : 'none' } }, icon(name, size * 0.54, 'currentColor', 2.2)); },
     // rolling digits
     odometer(value, { from = 0, size = 220, dec = 0, prefix = '', suffix = '', color, at = 0.1, dur: d = 1.1, locale } = {}) {
-      const fin = fmt(value, dec, locale), el = h('div.big.row', { style: { fontSize: size, color, alignItems: 'baseline', whiteSpace: 'nowrap' } });
+      const fin = fmt(value, dec, locale), el = h('div.big.row', { 'data-v': value, style: { fontSize: size, color, alignItems: 'baseline', whiteSpace: 'nowrap' } });
       const cols = [], wd = h('span', { style: { visibility: 'hidden', position: 'absolute' } }, '0'); el.append(wd);
       if (prefix) el.append(h('span', { style: { marginRight: '.04em' } }, prefix));
       const digits = [...fin].filter((c) => /\d/.test(c)).length; let k = 0;
