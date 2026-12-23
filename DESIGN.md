@@ -1,16 +1,20 @@
 # Dashboard design
 
-For `studio/web`. Reels have their own looks, in `engine/styles`; nothing here applies to them.
+For `studio/web`. Reels have their own looks, in `engine/styles`.
 
-**Who and where.** One person making short videos, often comparing bright pictures side by side, on a laptop or a phone, at any hour. So the interface is neutral grey with no tint, and follows the device's light or dark setting unless they choose one.
+**Who and where.** One person who wants to post today, on a laptop or a phone. The interface should answer one question first: what goes out next?
 
-- **Colour.** The reels are the only colour on the page. The project's own main colour is the one accent, and it only means selected, playing or in progress. `tint()` in `app.js` adjusts it to 4.5:1 on light and on dark. Main buttons are ink. Green, red and amber are status dots, always next to a word.
-- **Type.** Mona Sans for everything. Page title 28 px, section title 16 px, body 15 px, nothing below 11.5 px. Aligned digits only for timecodes and tables.
-- **Shape.** Buttons and fields 10 px, panels and videos 14 px, the prompt box 18 px. One thin line or a grey fill, not both. Shadows only on things that float.
-- **Layout.** Start inside the task. The video stays beside the controls that change it. The controls under it are exactly as wide as the video. A reel's settings are in five tabs, not one long page. The style picker shows two rows, with the chosen style first, then a button for the rest. No panels inside panels.
-- **Style menu.** Clip, name, one line, the prompt, then two buttons. Clips play only while they are on screen. The heart is the only control on a picture.
-- **Movement.** 150 to 250 ms, only to show a change. Style videos play in step, with one pause control. With reduced motion they start still.
-- **Phones.** Five places in the bottom bar, the rest under More. Targets 44 px, or 38 px for small ones in a row. Style strips scroll sideways and nothing else does.
-- **Saving.** Reels and Brand save by themselves and say so at the top of the page. Text boxes that hold a sentence grow to fit it. Anything that deletes asks first, in our own box.
-- **Waiting.** A pressed button shows a spinner. A page that takes longer than a moment shows a thin line at the top.
-- **Words.** Buttons say what they do. Errors say what to do next.
+**The idea.** The studio wears the reel in your hand. Open a Clay reel and the page turns peach with Clay's lettering. Point at a Blueprint draft and it turns navy. You judge a look by standing in it.
+
+- **Colour.** `wear(style)` in `app.js` takes the style's background, ink and accent (the project's own accent, unless the reel turned brand colours off) and moves each one until it reads: body text at 7:1 or better, quiet text, links and states at 4.5:1. `app.css` mixes every other tone from those. Brand, Setup, Learn, Calendar and Ideas wear a quieter version. The filming room is always near black, so the screen doesn't light your face. People can fix it to light or dark in the menu. Never write a colour in a component. Use `--accent` to fill and `--accent-t` for text and outlines.
+- **Type.** The reel's own display face for the big line on Today and a reel's title. Mona Sans for everything else. Body 15 px, nothing below 11.5 px, big line at most 88 px. Aligned digits only for timecodes and tables.
+- **Shape.** Buttons and fields 10 to 13 px, panels 16 to 20 px, playing reels 20 to 22 px. One thin line or a fill, not both. Shadows under reels and things that float. No panels inside panels.
+- **Places.** A bar across the top with four places (Today, Reels, Styles, Brand) and one way to start. The rest is under the dots. On a phone the four places and a plus sit at the bottom.
+- **Today.** The next reel, playing, with its first line as the headline and the one thing left to do as the main button. Then the box, the week, and two looks to choose between.
+- **Playing.** Reels play live from the engine, silent, and only while on screen. Drafts take turns: one plays at a time.
+- **Filming.** The words sit right under the camera, the next line dimmed below. Red means recording and nothing else does. Every control has a key or a large button, because hands are busy.
+- **Pointing.** Press a part of the picture and edit that part. The same box takes a sentence. Undo covers both.
+- **Movement.** One big move: the room changing colour, 0.7 s, with the reel travelling to its new place. Everything else is 150 to 400 ms and only shows a change. Reduced motion turns it all off.
+- **Phones.** Targets 44 px, or 38 px for small ones in a row. Week, drafts and style strips scroll sideways and nothing else does.
+- **Saving.** Reels and Brand save by themselves and say so. Anything that deletes, or throws takes away, asks first, in our own box.
+- **Words.** Buttons say what they do. Errors say what to do next. Say what is missing (a voice, a render) instead of a score.

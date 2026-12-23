@@ -37,3 +37,11 @@ projects/<brand>/
 - The interface text in scenes covers Latin, Hindi and Kannada scripts. Others need a font added in `lib/web.js`.
 - Generated music is simple. For a real track, put a file you have rights to in `media/` and set `"music": {"file": "song.mp3"}`.
 - Instagram needs a professional account and a token from your own Meta app. Meta reviews apps that post for other people's accounts.
+
+## The parts behind the dashboard
+
+- **Drafts** (`drafts` in `lib/brain.js`). One idea, three openings with different angles and looks. The first look is the project's own, the rest follow the taste order.
+- **Taste** (`lib/taste.js`). Each pick moves a score for the style and for what it is made of: light or dark, calm or fast, flat or 3D. The writer gets one line about it.
+- **Filming** (`studio/web/film.js`, `engine/stage.js`, `engine/core/takes.js`, `lib/takes.js`). The player gets the camera as its video and waits at the end of each line until you have said it. Each line is its own take, trimmed to the voice. The server re-times the takes to 30 frames a second and joins them, and the known line times are used when there is no listener.
+- **Pointing** (`engine/point.js`, `lib/tell.js`). The player finds which field of `reel.json` drew the thing under your finger. Plain requests are handled by rules; the rest goes to the writer, one scene at a time, and is thrown away if the scene would break.
+- **Typing** (`line=` in `lib/play.js`). New reel lays out what you type while you type it. Nothing is saved.
