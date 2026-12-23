@@ -33,7 +33,9 @@ Three ways to drive it:
 | `face` | Your own video. It listens to what you said, then adds captions, graphics and layout changes |
 | `silent` | Motion graphics with music |
 
-31 styles, 16 ways to edit a talking video, 36 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf edits` and `rf kinds` list them, and the **Styles** page in the dashboard is a menu of all of it: every item has a looping clip, a heart, and a prompt to paste into Claude.
+Start from what you're making. There are 18 kinds of reel in five groups: products and business, teaching, opinion and people, yoga and spirituality, stories. Each has its beats, its pause, openings that suit it and three or four looks. `rf types` lists them. The shapes come from what worked on 19 channels, most of them Indian: [what we found, and how far to trust it](docs/patterns.md).
+
+Underneath are 34 styles, 25 ready looks that mix them, 17 ways to edit a talking video, 49 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf looks`, `rf edits` and `rf kinds` list them.
 
 ## The voice
 
@@ -45,9 +47,11 @@ OpenAI, ElevenLabs and your own recording still work. Other languages need one o
 
 `rf film new harbour --starter folk` starts a five-second film in which code draws every frame: a hand-painted garden, thick oil paint, threads of light, a printed sea, or a real Blender scene in clay, wool, glass, paper or brass. `rf film still` gives you pictures to judge, `rf film make` puts the video in `media/` for a `clip` scene. The `code-animation` skill runs the whole job, recipes included ([films/recipes.md](films/recipes.md)). It comes from [krisuuu2/code-animation-skill](https://github.com/krisuuu2/code-animation-skill), MIT.
 
-Ten of the 31 styles already have such a film playing behind the words. They need nothing installed. Making new Blender films needs Blender, or `pip install bpy` into `.blender/`.
+Ten of the 34 styles already have such a film. When a scene is a few words, the film is the picture and the words stand in its sky, behind the subject where they meet. When a scene has content of its own, the film goes out of focus behind it. They need nothing installed. Making new Blender films needs Blender, or `pip install bpy` into `.blender/`.
 
 ## Editing your own video
+
+Raw footage first gets cut tight. `rf cut me.mp4` lists the long pauses, the ums and the lines you said twice. `--go` takes them out into a new file, and `--keep 2,5` leaves some in. In the dashboard the same list sits under **New reel, I have a video**, on a strip of your sound, and you can hear each one before you cut it.
 
 `rf new --face me.mp4 --edit behind-head` listens to what you said and edits it that way: graphics behind your head, you in a tall frame, a tier list, a diagram under your face, a corner window, and more. `rf edit <reel> <name>` changes it later. The factory finds your head and frames every shot on it. Cutting you out of the room runs on your own machine, with [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0). `rf carousel <reel>` turns any reel into slides.
 
@@ -55,7 +59,7 @@ Ten of the 31 styles already have such a film playing behind the words. They nee
 
 Type in a reel's numbers, or connect Instagram and pull them. `rf learn` compares openings, styles, lengths and endings, and writes `playbook.md`, which the writer reads before every script. It makes no rule until there are at least three reels on each side of a comparison. You can add your own rules, and they are never overwritten.
 
-`rf reverse video.mp4` takes a reference apart: cuts, pace, palette, words, sound. New reels can follow its structure.
+`rf reverse video.mp4` takes a reference apart: cuts, pace, palette, words, sound. New reels can follow its structure. Mark three or four as loved and one as hated, answer a few questions, and `rf rules make` writes your rule book, which every later edit follows. The dashboard has it under **Styles, Rule book**.
 
 ## Checks
 
@@ -94,9 +98,15 @@ No camera? The same page makes a reel from the idea alone, with a voice and movi
 
 **Film it**, on any script, opens the phone recorder on a small screen and the filming room on a large one. In the filming room your camera sits inside the finished edit while you read one line at a time: captions, cards and cut-out included. It moves on when you stop talking, and you can say any line again. Your lines are then cut together with the pauses taken out. The camera needs `localhost` or an https address. The picture stays in your browser until you press "Cut it together", and then goes only to your own copy of the factory.
 
+**Styles** starts from what you're making. Pick a kind and watch it play, with its beats lit as they pass and its looks one press away. The styles, edits, scene kinds and everything you kept are the other tabs.
+
+**Playground** is for trying things on one video. Dress the whole reel or a single scene, take only the colours from one style and the captions from another, put two versions side by side in step, undo, or press Surprise me. Nothing is saved until you press Use it. A look you like can be kept by name and worn by any reel.
+
+**Series** gives every part the same name, look and shape, counts the parts and says when the next one is due. **Reels** groups by series and finds by kind, state or words.
+
 **Point to change**, under the player, lets you press a word, icon or photo in the picture and edit it, or say what should change ("make it a list", "Clay style", "change free to half price"). Undo brings it back.
 
-The Styles page plays one story in every style at the same second. Pause or drag the player and all of them follow. `node scripts/style-videos.mjs [style ...]` renders those videos again after you change a style (about a minute each). The rules the interface follows are in [DESIGN.md](DESIGN.md).
+Under Styles, Every look plays one story in every style at the same second. Pause or drag the player and all of them follow. `node scripts/style-videos.mjs [style ...]` renders those videos again after you change a style (about a minute each). The rules the interface follows are in [DESIGN.md](DESIGN.md).
 
 ## Hosted preview
 
@@ -104,4 +114,4 @@ The Styles page plays one story in every style at the same second. Pause or drag
 
 ## More
 
-[How it works](docs/how-it-works.md) · [reel.json format](docs/reel-json.md) · [Where the styles come from](docs/styles.md)
+[How it works](docs/how-it-works.md) · [reel.json format](docs/reel-json.md) · [What works, and the evidence](docs/patterns.md) · [Where the styles come from](docs/styles.md)

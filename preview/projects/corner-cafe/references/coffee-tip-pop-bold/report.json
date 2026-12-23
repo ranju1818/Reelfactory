@@ -1,0 +1,134 @@
+{
+  "id": "coffee-tip-pop-bold",
+  "mark": "bad",
+  "name": "Coffee tip, Pop Bold",
+  "added": "2026-12-23",
+  "seconds": 20.61,
+  "size": "720x1280",
+  "fps": 30,
+  "cuts": 0,
+  "averageShot": 20.61,
+  "shortestShot": 20.61,
+  "shots": [
+    {
+      "from": 0,
+      "to": 20.61,
+      "len": 20.61
+    }
+  ],
+  "palette": [
+    {
+      "color": "#863afa",
+      "share": 0.465
+    },
+    {
+      "color": "#fa4bd3",
+      "share": 0.235
+    },
+    {
+      "color": "#c1fc38",
+      "share": 0.103
+    },
+    {
+      "color": "#fbfdfb",
+      "share": 0.065
+    },
+    {
+      "color": "#643ba6",
+      "share": 0.018
+    },
+    {
+      "color": "#a568fc",
+      "share": 0.009
+    }
+  ],
+  "nearestStyles": [
+    "popbold",
+    "tunnel",
+    "cartoon"
+  ],
+  "movement": {
+    "stillSeconds": 0,
+    "longestStill": 0,
+    "alwaysMoving": true
+  },
+  "layout": {
+    "frames": 41,
+    "newEvery": 2.6,
+    "full": 0,
+    "split": 0,
+    "small": 0,
+    "graphic": 1,
+    "changes": 0,
+    "changesPerMinute": 0,
+    "face": null,
+    "seam": null,
+    "person": null
+  },
+  "loudness": {
+    "lufs": -14.07,
+    "tp": -1.67,
+    "lra": 3.7
+  },
+  "underVoice": 21.4,
+  "words": 60,
+  "wordsPerSecond": 3.07,
+  "firstWordAt": 0,
+  "hook": "Bitter coffee, blame the grind, not the beans.",
+  "hookType": "contrast",
+  "ending": "Follow for more simple home coffee fixes.",
+  "transcript": "Bitter coffee, blame the grind, not the beans. Usually it's ground too fine, so water pulls out too much. Buy new beans, grind them the same, and it can still be bitter, so make one move. Set your grinder a step corsa. Still bitter? Keep the corsa grind. Then try a shorter brew. Follow for more simple home coffee fixes.",
+  "views": null,
+  "usualViews": null,
+  "outlier": null,
+  "pattern": [
+    {
+      "at": 0,
+      "seconds": 2.74,
+      "words": 8,
+      "role": "hook"
+    },
+    {
+      "at": 3.18,
+      "seconds": 3.22,
+      "words": 11,
+      "role": "setup"
+    },
+    {
+      "at": 6.72,
+      "seconds": 4.62,
+      "words": 17,
+      "role": "setup"
+    },
+    {
+      "at": 11.72,
+      "seconds": 1.64,
+      "words": 6,
+      "role": "body"
+    },
+    {
+      "at": 13.68,
+      "seconds": 0.6,
+      "words": 2,
+      "role": "body"
+    },
+    {
+      "at": 14.6,
+      "seconds": 0.92,
+      "words": 4,
+      "role": "body"
+    },
+    {
+      "at": 16.06,
+      "seconds": 1.1,
+      "words": 5,
+      "role": "ask"
+    },
+    {
+      "at": 17.52,
+      "seconds": 2,
+      "words": 7,
+      "role": "ask"
+    }
+  ]
+}

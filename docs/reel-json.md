@@ -21,11 +21,16 @@
 
 | Field | Meaning |
 |---|---|
-| `style` | one of 30, see `rf styles` |
+| `type` | the kind of reel, see `rf types`. Gives it its beats, pauses and ending |
+| `style` | one of 34, see `rf styles` |
+| `mix` | parts borrowed from other styles: `{"type": "swiss", "colours": "brand", "motion": "clay", "captions": "kinetic", "background": "glass", "transition": "iris"}` |
+| `look` | the ready or saved look it wears. For the record: the style and mix are already copied in |
+| `series` | `{"id": "one-button", "n": 3}`, which part of which series |
+| `loop` | `true` runs the last frame back into the first |
 | `mode` | `faceless`, `presenter`, `face`, `silent` |
 | `format` | `9x16`, `4x5`, `1x1`, `16x9` |
 | `presenter` | maya, arjun, leela, tom, noor, chef, bolt, miso |
-| `face` | `{"video": "me.mp4", "from": 1.5}`, a file in `media/`, and where to start |
+| `face` | `{"video": "me.mp4", "from": 1.5}`, a file in `media/`, and where to start. `cuts` is written for you when the file was cut tight: the seconds where two pieces meet |
 | `voice` | overrides the project's: `{"voice": "am_michael", "speed": 1.05}` or `{"file": "me.m4a"}` |
 | `music` | `{"file": "song.mp3", "gain": -3}`, or `false` for none |
 | `sounds` | which effects it uses: `foley` (paper, tape, stamps), `soft`, `arcade`, `synth`. Left out, the style decides |
@@ -42,13 +47,16 @@
 | `speak` | how to pronounce it, when that differs from the caption |
 | `kind`, `data` | the picture, see `rf kinds`, or `custom` with a file in `scenes/` |
 | `chip` | a small tag above the picture |
+| `style`, `mix` | this scene in another style, or with borrowed parts |
+| `film` | in the styles with a film behind them: `front` keeps the film sharp and the words in its sky, `back` puts it out of focus behind the content. Left out, the kind of scene decides |
 | `invert` | the style's opposite palette. Use it once, on the turn |
 | `transition` | how this scene arrives. Leave it out for the style's own |
-| `hold` | seconds of quiet after it |
-| `dur` | length of a scene with no words |
+| `hold` | seconds of silence after it, up to 3. The music stops too |
+| `dur` | length of a scene with no words. A `breath` always lasts its whole breath |
 | `layout` | face mode only: where you are and where the picture is. See below |
 | `captions` | `false` hides them for this scene |
 | `tag` | `board` and `cutout` only: 2 to 4 words above you, the last one *starred* |
+| `ring` | Show and Tell only: `{"mistake": "bad"}` or `"good"`, a hand-drawn ring round that caption word. A starred word like *wrong* or *fixed* gets one by itself, `false` stops that |
 | `place` | Cartoon World only: `space`, `city`, `stage`, `sky`, `sea` or `works`. Left out, the words pick one |
 | `sounds` | your own effects: `[{"name": "stamp", "on": "word", "gain": 1}]` |
 | `mute` | `true` turns off the effects the picture would make |
@@ -64,6 +72,8 @@
 | `low` | top half | lower half |
 | `under` | above | below, with the captions between |
 | `split` | below | above |
+| `half` | the lower half exactly | the upper half, captions on the line between |
+| `sheet` | full screen | rises over your lower half, for `comments` |
 | `panel` | a rounded panel below | large, above |
 | `box` | a tall frame | a headline above it |
 | `wide` | a wide frame | below |

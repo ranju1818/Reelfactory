@@ -11,6 +11,32 @@ export const BACKGROUNDS = {
     l.append(fill({ background: `radial-gradient(ellipse at 50% 30%,${mix(P.bg, '#ffffff', 0.35)},${P.bg} 60%,${P.bg2})` }), a, b); return (t) => { const j = Math.floor(t * 8); a.style.transform = `translate(${((hash(j, 1) - 0.5) * 2).toFixed(1)}px,${((hash(j, 2) - 0.5) * 2).toFixed(1)}px)`; };
   },
   plain: () => null,
+  // a flat wall with a fine grain and faint clouds, lit from above. Drawn once, it never moves
+  plaster(l, { P, W, H }) {
+    const n = 200, t = Object.assign(document.createElement('canvas'), { width: n, height: n }), q = t.getContext('2d'), d = q.createImageData(n, n), c = h('canvas.abs', { width: W, height: H, style: { left: 0, top: 0 } }), g = c.getContext('2d'); for (let i = 0; i < n * n; i++) { const v = hash(i, 5) - 0.5; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v > 0 ? 255 : 0; d.data[i * 4 + 3] = Math.abs(v) * 2 * 40; } q.putImageData(d, 0, 0);
+    g.fillStyle = P.bg; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; for (const [k, a] of [[14, 0.2], [5, 0.16], [1, 0.6]]) { g.globalAlpha = a; for (let y = 0; y < H; y += n * k) for (let x = 0; x < W; x += n * k) g.drawImage(t, x, y, n * k, n * k); } g.globalAlpha = 1;
+    const s = g.createRadialGradient(W * 0.42, H * 0.1, 0, W * 0.5, H * 0.3, Math.max(W, H) * 0.8); s.addColorStop(0, 'rgba(255,255,255,.13)'); s.addColorStop(0.45, 'rgba(255,255,255,0)'); s.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = s; g.fillRect(0, 0, W, H); l.append(c); return null;
+  },
+  // a cotton screen lit by one oil lamp, between two printed borders
+  cloth(l, { P, W, H }, i = 0) {
+    const b = Math.round(Math.min(W, H) * 0.075), glow = h('div.abs', { style: { left: -W * 0.3, top: -H * 0.1, width: W * 1.6, height: H * 1.2, background: `radial-gradient(ellipse at 50% 56%,${mix(P.bg, '#fff3cf', 0.62)},${P.bg} 34%,${P.bg2} 66%,${mix(P.bg2, '#1a0602', 0.62)} 92%)` } });
+    const weave = fill({ background: `repeating-linear-gradient(0deg,${alpha(P.ink, 0.05)} 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,${alpha(P.ink, 0.04)} 0 1px,transparent 1px 5px)` });
+    const strip = (top) => { const n = Math.ceil(W / b) + 1, d = Array.from({ length: n }, (_, k) => `M${k * b} 0h${b}l-${b / 2} ${b * 0.62}Z`).join(''), s = h('svg.abs', { width: n * b, height: b * 1.5, viewBox: `0 0 ${n * b} ${b * 1.5}` }, h('rect', { x: 0, y: 0, width: n * b, height: b * 0.62, fill: P.ink }), h('path', { d, transform: `translate(0 ${b * 0.6})`, fill: P.ink }), Array.from({ length: n * 2 }, (_, k) => h('circle', { cx: k * b * 0.5 + b * 0.25, cy: b * 0.31, r: b * 0.12, fill: k % 2 ? P.accent : P.bg }))); Object.assign(s.style, top ? { left: 0, top: 0 } : { left: 0, bottom: 0, transform: 'scaleY(-1)' }); return s; };
+    l.append(h('div.layer', { style: { overflow: 'hidden' } }, glow, weave, strip(true), strip(false))); return (t) => { const f = noise(t * 2.1, i + 3) * 0.05 + noise(t * 7, 5) * 0.022; glow.style.transform = `translate(${noise(t * 0.4, 2) * 26}px,${noise(t * 0.5, 9) * 20}px) scale(${1 + f * 0.6})`; glow.style.filter = `brightness(${1 + f})`; };
+  },
+  // one sunrise that lasts the whole reel: the light only ever goes one way
+  sunrise(l, { P, W, H }) {
+    const hz = H * 0.83, r = Math.min(W, H) * 0.17, sun = h('div.abs', { style: { left: W / 2 - r * 4, top: hz - r * 4, width: r * 8, height: r * 8, background: `radial-gradient(circle,${mix(P.bg2, '#fff6e4', 0.86)} 0 12.2%,${alpha(mix(P.bg2, '#ffe9c6', 0.6), 0.85)} 12.8%,${alpha(P.bg2, 0)} 50%)` } });
+    const hill = (k, y, a, c) => h('path', { d: `M-80 ${H}V${hz - y}C${W * (0.12 + k * 0.1)} ${hz - y - a} ${W * (0.3 + k * 0.07)} ${hz - y + a * 0.5} ${W * 0.55} ${hz - y - a * 0.4}S${W * 0.86} ${hz - y + a * 0.4} ${W + 80} ${hz - y - a * 0.7}V${H}Z`, fill: c }), far = h('svg.abs', { width: W, height: H, style: { left: 0, top: 0, overflow: 'visible' } }, hill(0, H * 0.02, H * 0.045, mix(P.bg, P.bg2, 0.72))), near = h('svg.abs', { width: W, height: H, style: { left: 0, top: 0, overflow: 'visible' } }, hill(2, -H * 0.006, H * 0.03, mix(P.bg2, P.accent2, 0.26)));
+    const water = h('div.abs', { style: { left: 0, right: 0, top: hz + H * 0.02, bottom: 0, background: `linear-gradient(${mix(P.bg2, P.accent2, 0.3)},${mix(P.bg, P.accent2, 0.42)})` } }), rays = Array.from({ length: 16 }, (_, k) => h('div.abs', { style: { left: W / 2 - 200, width: 400, top: hz + H * 0.026 + k * H * 0.0095, height: 3 + k * 0.45, borderRadius: 9, background: mix(P.bg2, '#fff6e4', 0.75), opacity: 0.75 - k * 0.04 } }));
+    l.append(h('div.layer', { style: { overflow: 'hidden' } }, fill({ background: `linear-gradient(${P.bg} 34%,${P.bg2} 82%)` }), sun, far, near, water, rays));
+    return (t) => { const k = 1 - Math.exp(-t / 16); sun.style.transform = `translateY(${lerp(r * 0.55, -r * 0.92, k)}px) scale(${1 + 0.015 * Math.sin(t * 0.7)})`; far.style.transform = `translateX(${Math.sin(t * 0.09) * 14}px)`; near.style.transform = `translateX(${-Math.sin(t * 0.09) * 26}px)`; rays.forEach((e, i) => { e.style.transform = `translateX(${noise(t * 0.5, i) * 46}px) scaleX(${0.3 + i * 0.05 + 0.24 * noise(t * 0.7, i + 40)})`; }); };
+  },
+  // an empty photo set: a curved wall, a floor, and the shadow of a window moving slowly across it
+  sidelight(l, { P, W, H }, i = 0) {
+    const bar = (k) => h('div.abs', { style: { left: `${k * 27}%`, top: 0, width: '19%', height: '100%', background: `linear-gradient(90deg,transparent,${mix(P.bg, '#ffffff', 0.8)} 16% 84%,transparent)` } }), beam = h('div.abs', { style: { left: -W * 0.35, top: -H * 0.12, width: Math.max(W, H) * 0.95, height: Math.max(W, H) * 1.25, opacity: 0.5, maskImage: 'linear-gradient(200deg,#000 10%,transparent 74%)', WebkitMaskImage: 'linear-gradient(200deg,#000 10%,transparent 74%)' } }, [0, 1, 2, 3].map(bar));
+    l.append(fill({ background: `linear-gradient(${mix(P.bg, '#ffffff', 0.12)},${P.bg} 62%,${P.bg2} 84%,${mix(P.bg2, P.bg, 0.35)})` }), h('div.layer', { style: { overflow: 'hidden' } }, beam)); return (t) => { beam.style.transform = `rotate(24deg) translateX(${(i % 2 ? 40 : 0) + t * 7}px)`; };
+  },
   hairlines(l, { P }) { l.append(fill({ background: `repeating-linear-gradient(0deg,${alpha(P.ink, 0.018)} 0 2px,transparent 2px 48px)` })); },
   softGrid(l, { P }) { const a = fill({ background: grid(alpha(P.ink, 0.05), 90, 2), inset: '-90px' }); l.append(a); return (t) => { a.style.transform = `translate(${(t * 6) % 90}px,${(t * 6) % 90}px)`; }; },
   draftGrid(l, { P, W, H }) {
