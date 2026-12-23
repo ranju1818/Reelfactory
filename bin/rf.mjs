@@ -55,12 +55,15 @@ Grow
 
 See
   rf studio [--port 4600]                   the dashboard
+  rf mcp                                    lets Claude, Codex, Muse Code or Cursor run the studio (they start it themselves)
   rf phone [--port 4643]                    the dashboard on your phone, to film yourself (same wifi)
   rf looks | rf styles | rf edits | rf kinds  what you can use
+  rf scout "<idea>" [--link <url>]           your looks for an idea, and new ones found on the web
+  rf accounts                               the social accounts that are connected
 
 Add --project <id> (or -p <id>) to any command.`;
 const [, , cmd, ...argv] = process.argv, O = (n) => ({ type: 'string', ...n }), B = { type: 'boolean' };
-let o, a; try { ({ values: o, positionals: a } = parseArgs({ args: argv, allowPositionals: true, options: { project: O({ short: 'p' }), ...Object.fromEntries('id edit name url accent handle audience offer description style styles mode length format language reference face script title at theme add rule source views reach likes comments saved shares avgWatch skipRate follows usual port host workers presenter make quality starter seconds fps samples type look series part save of every line colour captions motion sound layout keep also'.split(' ').map((k) => [k, O()])), draft: B, force: B, pull: B, really: B, go: B, json: B, 'no-words': B, 'no-qa': B, good: B, bad: B, help: { ...B, short: 'h' } } })); } catch (e) { console.error(`${e.message.split('. ')[0]}. Run: rf help`); process.exit(1); }
+let o, a; try { ({ values: o, positionals: a } = parseArgs({ args: argv, allowPositionals: true, options: { project: O({ short: 'p' }), ...Object.fromEntries('id edit name url accent handle audience offer description style styles mode length format language reference face script title at theme add rule source views reach likes comments saved shares avgWatch skipRate follows usual port host workers presenter make quality starter seconds fps samples type look series part save of every line colour captions motion sound layout keep also link'.split(' ').map((k) => [k, O()])), draft: B, force: B, pull: B, really: B, go: B, json: B, 'no-words': B, 'no-qa': B, good: B, bad: B, help: { ...B, short: 'h' } } })); } catch (e) { console.error(`${e.message.split('. ')[0]}. Run: rf help`); process.exit(1); }
 const tty = process.stdout.isTTY, c = (n, s) => (tty ? `\x1b[${n}m${s}\x1b[0m` : s), log = (s) => console.log(s), dim = (s) => c(2, s);
 if (!cmd || cmd === 'help' || o.help) { log(HELP); process.exit(0); }
 const U = await import('../lib/util.js'), S = await import('../lib/store.js'), statef = path.join(U.HOME, '.current');
@@ -129,6 +132,10 @@ const C = {
   async carousel() { const p = proj(), id = reelId(p, a[0]), { carousel } = await import('../lib/render.js'), r = await carousel(p.id, id, { ...(o.style && { style: o.style }), format: o.format || '4x5' }); log(`${r.files.length} slides: ${path.relative(process.cwd(), r.dir)}`); },
   async kinds() { const { KINDS } = await import('../lib/catalog.js'); log(Object.entries(KINDS).filter(([, k]) => !k.hidden).map(([n, k]) => `${n.padEnd(10)} ${k.for}\n           ${dim(JSON.stringify(k.ex))}`).join('\n')); },
   async phone() { const { startPhone } = await import('../studio/server.js'); await startPhone({ port: +(o.port || 4643) }); await new Promise(() => {}); },
+  // AI apps talk to this over stdin and stdout, so nothing else may print there
+  async mcp() { console.log = console.error; const { serveStdio } = await import('@modelcontextprotocol/server/stdio'), { makeMcp } = await import('../lib/mcp.js'); serveStdio(() => makeMcp()); await new Promise(() => {}); },
+  async accounts() { const { accounts } = await import('../lib/accounts.js'), l = accounts(); if (!l.length) return log('No accounts yet. Open the studio, Connections.'); for (const a of l) log(`${a.network.padEnd(12)} ${a.name.padEnd(28)} ${a.brand || 'no brand yet'}${a.off ? `  ${a.off}` : ''}`); },
+  async scout() { const p = proj(), { scout } = await import('../lib/scout.js'), r = await scout(p.id, a.join(' '), { link: o.link || '', type: o.type || '', log: say }); if (o.json) return log(JSON.stringify(r, null, 2)); log(`\nFrom your styles\n${r.ours.map((l) => `  ${l.name}: ${l.why}`).join('\n')}\n\nFrom the web`); for (const f of r.finds) log(`  ${f.look.name}${f.score != null ? `, ${f.score}/10 for this idea` : ''}\n    ${f.url}\n    ${f.takes.join('. ')}\n    Left behind: ${f.leaves}`); if (r.links.length) log(`\nCould not look at these. Open them, and drop the video in if one is right:\n${r.links.map((l) => `  ${l.url}`).join('\n')}`); if (r.best) log(`\n${r.best.from === 'web' ? 'Best for this idea: one from the web' : 'Best for this idea: your own look'}. ${r.best.why}`); },
   async studio() { const { startStudio } = await import('../studio/server.js'); await startStudio({ port: +(o.port || process.env.PORT || 4600), host: o.host || process.env.RF_HOST || '127.0.0.1' }); await new Promise(() => {}); },
 };
 try { if (!C[cmd]) throw new U.UserError(`"${cmd}" is not a command. Run: rf help`); await C[cmd](); } catch (e) { console.error(e instanceof U.UserError ? `${c(31, 'Stopped:')} ${e.message}` : e.stack || e); process.exit(1); }
