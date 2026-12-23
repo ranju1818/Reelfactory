@@ -19,3 +19,4 @@ preview/projects/**/*.wav
 .vercel
 /.blender/
 __pycache__/
+/.voices/

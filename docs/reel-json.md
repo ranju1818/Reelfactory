@@ -26,10 +26,11 @@
 | `format` | `9x16`, `4x5`, `1x1`, `16x9` |
 | `presenter` | maya, arjun, leela, tom, noor, chef, bolt, miso |
 | `face` | `{"video": "me.mp4", "from": 1.5}`, a file in `media/`, and where to start |
-| `voice` | overrides the project's: `{"voice": "cedar", "speed": 1.05}` or `{"file": "me.m4a"}` |
+| `voice` | overrides the project's: `{"voice": "am_michael", "speed": 1.05}` or `{"file": "me.m4a"}` |
 | `music` | `{"file": "song.mp3", "gain": -3}`, or `false` for none |
 | `sounds` | which effects it uses: `foley` (paper, tape, stamps), `soft`, `arcade`, `synth`. Left out, the style decides |
 | `sfx` | `false` for no effects. `sfxGain` moves them up or down in dB |
+| `voiceGain` | dB, -12 to 12: how far the voice stands above the music and effects |
 | `brandColors` | `false` keeps the style's own palette |
 | `facts` | claims this reel states, with sources |
 
@@ -48,6 +49,7 @@
 | `layout` | face mode only: where you are and where the picture is. See below |
 | `captions` | `false` hides them for this scene |
 | `tag` | `board` and `cutout` only: 2 to 4 words above you, the last one *starred* |
+| `place` | Cartoon World only: `space`, `city`, `stage`, `sky`, `sea` or `works`. Left out, the words pick one |
 | `sounds` | your own effects: `[{"name": "stamp", "on": "word", "gain": 1}]` |
 | `mute` | `true` turns off the effects the picture would make |
 
@@ -69,6 +71,7 @@
 | `card` | a card | above |
 | `board` | below, the room fading into the page | a white card above |
 | `cutout` | cut out like a sticker, on the page | above |
+| `world` | cut out, standing in the drawn world | a title or small graphic above, captions between it and your head |
 | `graphic` | heard, not seen | the whole frame |
 
 `edit` on the reel names one from `rf edits` and sets these for you. A scene keeps its own layout if the edit allows it.

@@ -20,6 +20,6 @@ For each line ask: **what would the viewer see if they were standing there?** Dr
 
 **Presenter mode:** the stage is shorter. Prefer wide pictures (flow, versus, number, browser) to tall ones.
 
-**Face mode:** every scene also has a `layout`, thirteen in all, listed in `docs/reel-json.md`. If the reel has an `edit`, follow the `reel-edit` skill: the edit chooses them. Otherwise scene 1 is `full` with no graphic, so the face lands first, and the layout changes at least every second scene. In `overlay`, keep it to a title or a number: anything bigger covers the person.
+**Face mode:** every scene also has a `layout`, listed in `docs/reel-json.md`. If the reel has an `edit`, follow the `reel-edit` skill: the edit chooses them. Otherwise scene 1 is `full` with no graphic, so the face lands first, and the layout changes at least every second scene. In `overlay`, keep it to a title or a number: anything bigger covers the person.
 
 Then `rf still` and look at the sheet as a stranger would. Can you tell what each frame is about without reading the caption?
