@@ -43,5 +43,7 @@ What this can't do: a Claude or ChatGPT subscription can't be plugged into the s
 ## What to know
 
 - One video renders at a time. The rest wait their turn.
+- Signing in to YouTube or Instagram from Connections needs the address people use for the studio to be the one in `RF_URL`, because that address is registered with Google and Meta as the place to return to. Google keeps a sign-in for only 7 days while its consent screen is in testing, so publish it. Until Meta has reviewed your app, only Instagram accounts with a role on it can connect.
+- A brand's agents can start a run by themselves: Agents, then the schedule button. The run stops at the finished video and waits for a person who may post. Set `RF_NOTIFY_URL` to a webhook (Slack, Discord, ntfy) and the server sends one line there when a run is waiting. Finding topics and writing need a writer on the server; without one the run waits for a connected AI app, or you start it from your own words.
 - Passwords are stored as scrypt hashes, invitations and access keys as SHA-256 hashes, in files only the server's user can read.
 - `RF_AUTOPUBLISH=1` posts what is on the calendar for a directly connected Instagram account. With it on, only people who may post can put a date on a reel.
