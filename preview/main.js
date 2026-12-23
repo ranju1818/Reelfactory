@@ -6,6 +6,7 @@ let tm = 0; const keep = () => { clearTimeout(tm); tm = 0; try { sessionStorage.
 watch(() => { clearTimeout(tm); tm = setTimeout(keep, 300); }); addEventListener('pagehide', () => { if (tm) keep(); });
 const here = 'This is the preview, so it has no', NO = [
   [/\/render$/, `${here} renderer. The player here draws the same frames. To get an MP4, run the factory on your computer or server.`], [/\/reels\/[^/]+\/voice$|\/voice\/[^/]+$/, `${here} voice. Recording works when you run the factory yourself.`],
+  [/\/takes\/|\/film$/, 'Filming works here, and nothing you filmed left this tab. Cutting it into a video needs your own copy of the factory.'],
   [/\/carousel$/, `${here} renderer. Slides are drawn when you run the factory yourself.`],
   [/\/publish$/, 'Posting is off in the preview.'], [/\/pull$/, 'Instagram is not connected in the preview.'], [/\/images$|\/ideas\/make$/, `${here} AI behind it. This works when you run the factory yourself.`], [/\/(media|references)$/, 'Uploads are off in the preview. Your files stay on your computer.'],
 ];
@@ -17,6 +18,7 @@ async function answer(method, url, body) {
   if (w || url.pathname.endsWith('/publish')) for (const [re, text] of NO) if (re.test(url.pathname) && !(method === 'DELETE')) throw new UserError(text);
   const b = typeof body === 'string' ? JSON.parse(body) : {}; if (w && url.pathname === '/api/projects' && b.source) throw new UserError('Reading a site works when you run the factory yourself. Here you can start a project by name.');
   if (w && url.pathname.endsWith('/write')) { if (b.mode === 'face') throw new UserError('Face mode needs your video, and uploads are off in the preview.'); if (!b.script?.trim()) { const r = url.pathname.includes('/corner-cafe/') ? READY[b.topic?.trim()] : null; if (r) return ready('corner-cafe', b, r); if (b.topic?.trim()) { openScript(); throw new UserError('This preview has no AI writer. Paste or type your lines in the box that just opened, or tap one of the sample ideas.'); } } }
+  if (w && url.pathname.endsWith('/drop')) { if (b.file) throw new UserError('Listening to a recording works when you run the factory yourself. Type it here instead.'); const r = url.pathname.includes('/corner-cafe/') && READY[b.text?.trim()]; if (r) { b.script = r.scenes.map((s) => s.say).filter(Boolean).join('\n'); delete b.text; } else if (/^\S+\.\S+$/.test(b.text?.trim() || '')) throw new UserError('Reading a page works when you run the factory yourself. Type what it says instead.'); }
   const hit = await dispatch(method, url, async () => b); if (!hit) throw Object.assign(new UserError('There is nothing here.'), { code: 404 }); return hit.value;
 }
 const call = async (u, o = {}) => { const url = new URL(typeof u === 'string' ? u : u.url, location.origin); if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return real(u, o); try { return Response.json(await answer(o.method || 'GET', url, o.body)); } catch (e) { if (!(e instanceof UserError)) console.error(e); return Response.json({ error: e instanceof UserError ? e.message : 'Something broke in the preview.' }, { status: e.code || (e instanceof UserError ? 400 : 500) }); } };

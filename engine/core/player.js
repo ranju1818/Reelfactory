@@ -36,7 +36,7 @@ export async function mount(host, { reel, project = {}, heard = null, voiceDur =
   const worldHost = h('div.layer', { style: { zIndex: 0 } }), faceHost = h('div.layer', { style: { zIndex: 1, pointerEvents: 'none' } }); root.append(worldHost, faceHost);
   const wm = S.world ? await import(`../world/${S.world}.js`) : null;
   // Puts the video in a box: fills it, keeps the head in view and comes closer when the box is small. Returns left, top, width, height.
-  const seen = !R.face?.focus && frames[R.face?.video]?.who, place = ([, , bw, bh], near = 0, sw = frames[R.face?.video]?.w || W, sh = frames[R.face?.video]?.h || H, mid = 0.47) => {
+  const seen = !R.face?.focus && (frames[R.face?.video]?.who || R.face?.who), place = ([, , bw, bh], near = 0, sw = frames[R.face?.video]?.w || W, sh = frames[R.face?.video]?.h || H, mid = 0.47) => {
     let k = Math.max(bw / sw, bh / sh); if (!seen) { const f = String(R.face?.focus || '50% 35%').match(/[\d.]+/g)?.map((v) => v / 100) || [0.5, 0.35]; return [(bw - sw * k) * f[0], (bh - sh * k) * (f[1] ?? 0.35), sw * k, sh * k]; }
     if (near) k *= clamp((near * bh) / (seen.h * sh * k), 1, 2.4); const w = sw * k, hh = sh * k; return [clamp(bw / 2 - seen.x * w, bw - w, 0), clamp(bh * mid - (seen.top + seen.h / 2) * hh, bh - hh, 0), w, hh];
   };

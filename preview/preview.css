@@ -1,5 +1,5 @@
 /* The note across the top of the hosted preview. The rest is the real dashboard. */
 :root{--bar:36px}
-.preview-bar{position:sticky;top:0;z-index:25;min-height:36px;display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;justify-content:center;padding:4px 14px;background:var(--side);border-bottom:1px solid var(--line);color:var(--soft);font-size:13px;line-height:1.4;text-align:center}
+.preview-bar{position:sticky;top:0;z-index:16;min-height:36px;display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;justify-content:center;padding:4px 14px;background:var(--bg);border-bottom:1px solid var(--line);color:var(--soft);font-size:13px;line-height:1.4;text-align:center}
 .preview-bar button{font:inherit;font-weight:560;color:var(--ink);background:none;border:0;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px;min-height:26px;padding:2px 4px}
 @media (max-width:820px){:root{--bar:0px}.preview-bar{position:static}}

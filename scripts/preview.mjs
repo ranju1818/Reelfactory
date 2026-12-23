@@ -9,6 +9,7 @@ const files = {}, src = at('preview/projects'); for (const d of fs.readdirSync(s
 files['/build'] = crypto.createHash('sha1').update(JSON.stringify(files)).digest('hex'); fs.writeFileSync(out('preview-files.json'), JSON.stringify(files));
 const shim = (n) => at('preview/shims', n), MAP = { fs: 'fs.js', path: 'path.js', crypto: 'crypto.js' };
 await build({ entryPoints: [at('preview/main.js')], outfile: out('preview.js'), bundle: true, format: 'esm', platform: 'browser', target: 'es2022', minify: true, legalComments: 'none', logLevel: 'warning', inject: [shim('globals.js')], plugins: [{ name: 'browser', setup(b) {
+  b.onResolve({ filter: /^\/engine\// }, (a) => ({ path: a.path, external: true }));
   b.onResolve({ filter: /^(node:|playwright)/ }, (a) => a.path === 'node:url' ? { path: 'url', namespace: 'rf' } : { path: shim(MAP[a.path.slice(5)] || 'none.cjs') }); b.onLoad({ filter: /./, namespace: 'rf' }, () => ({ contents: "export const fileURLToPath = () => '/app/lib/util.js', pathToFileURL = (x) => x" })); } }] });
 fs.copyFileSync(at('preview/player.js'), out('preview-player.js')); fs.copyFileSync(at('preview/preview.css'), out('preview.css')); fs.writeFileSync(out('robots.txt'), 'User-agent: *\nDisallow: /\n');
 const swap = (s, a, b) => { if (!s.includes(a)) throw new Error(`preview: "${a}" is missing`); return s.replace(a, b); };
