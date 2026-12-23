@@ -1,6 +1,6 @@
 // The scene kit. Every scene gets a ctx: space, palette, words, timeline, sound and style-aware building blocks.
 import { rgb, contrast } from './brand.js';
-import { h, path, icon, fmt, alpha, mix, fitText, hasIcon, starred } from './dom.js';
+import { h, path, icon, fmt, alpha, mix, fitText, hasIcon, starred, artUrl, picOf } from './dom.js';
 import { Timeline, clamp, lerp, seg, hash, noise, ease, apply } from './time.js';
 import { findCue, norm } from './cues.js';
 
@@ -34,7 +34,7 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
   const ctx = {
     root, W, H, P, S, palettes, scene, dur, words: local, index, total, reel, project, format, tl, h, path, icon, hasIcon, fmt, alpha, mix, fitText, clamp, lerp, seg, hash, noise, ease, apply,
     on: (f) => ups.push(f),
-    src: (s) => (!s ? null : /^(https?:|data:|\/)/.test(s) ? s : media[s] || `${media._base}${s}`),
+    src: (s) => (!s ? null : /^art:[a-z]+\//.test(s) ? artUrl(s, P) : /^(https?:|data:|\/)/.test(s) ? s : media[s] || `${media._base}${s}`),
     // time of a cue inside this scene: "word or phrase", "40%", "1.2s", number of seconds, or fallback
     at(cue, fallback = 0) {
       if (cue == null || cue === '') return fallback;
@@ -69,7 +69,7 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
     label: (t, style) => h('div.label', { style }, t),
     big: (t, size = 160, style) => h('div.big', { style: { fontSize: size, ...style } }, typeof t === 'string' ? starred(t, P.accent) : t), starred: (t, color = P.accent) => starred(t, color),
     pill: (t, style) => h('div.pill', { style }, t),
-    badge(name, size = 110, o = {}) { return h('div.center', { style: { width: size, height: size, borderRadius: S.id === 'swiss' || S.id === 'kinetic' ? 0 : ['glass', 'clay', 'launch3d', 'minimal', 'storybook'].includes(S.id) ? size * 0.3 : size / 2, background: o.bg || P.accent, color: o.color || P.accentInk, flex: 'none', border: ['storybook', 'popbold'].includes(S.id) ? `6px solid ${P.line}` : 'none', boxShadow: S.id === 'clay' ? `inset 0 -10px 16px -6px rgba(0,0,0,.25),inset 0 10px 14px -6px rgba(255,255,255,.6)` : 'none' } }, icon(name, size * 0.54, 'currentColor', 2.2)); },
+    badge(name, size = 110, o = {}) { if (picOf(name)) return h('div.center', { style: { width: size, height: size, flex: 'none' } }, icon(name, size * 0.94)); return h('div.center', { style: { width: size, height: size, borderRadius: S.id === 'swiss' || S.id === 'kinetic' ? 0 : ['glass', 'clay', 'launch3d', 'minimal', 'storybook'].includes(S.id) ? size * 0.3 : size / 2, background: o.bg || P.accent, color: o.color || P.accentInk, flex: 'none', border: ['storybook', 'popbold'].includes(S.id) ? `6px solid ${P.line}` : 'none', boxShadow: S.id === 'clay' ? `inset 0 -10px 16px -6px rgba(0,0,0,.25),inset 0 10px 14px -6px rgba(255,255,255,.6)` : 'none' } }, icon(name, size * 0.54, 'currentColor', 2.2)); },
     // rolling digits
     odometer(value, { from = 0, size = 220, dec = 0, prefix = '', suffix = '', color, at = 0.1, dur: d = 1.1, locale } = {}) {
       const fin = fmt(value, dec, locale), el = h('div.big.row', { 'data-v': value, style: { fontSize: size, color, alignItems: 'baseline', whiteSpace: 'nowrap' } });

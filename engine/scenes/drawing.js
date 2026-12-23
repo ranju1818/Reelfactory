@@ -1,0 +1,31 @@
+// A drawing that builds itself layer by layer and keeps living: ours, or one the AI drew for this reel.
+import { readSvg, tones, paint } from '../core/svg.js'; import { ours } from '../art/ours.js'; import { h } from '../core/dom.js';
+const NS = 'http://www.w3.org/2000/svg', READ = new Map(); let uid = 0;
+const urlOf = (s, media) => (/^art:ours\//.test(s) ? null : /^(https?:|data:|\/)/.test(s) ? s : media[s] || `${media._base}${s}`);
+// files are read before the first scene is built, because a frame can't wait for one
+export async function loadDrawings(scenes, media) { await Promise.all(scenes.filter((s) => ['art', 'poster'].includes(s.kind) && s.data?.src).map(async (s) => { const k = s.data.src; if (/^art:ours\//.test(k)) return READ.set(k, ours(k.slice(9))); if (/\.svg$/i.test(k)) try { const r = await fetch(urlOf(k, media)); READ.set(k, r.ok ? await r.text() : null); } catch { READ.set(k, null); } })); }
+const LOOP = {
+  float: (c, t, n) => `translate(0px,${(Math.sin(t * 1.5 + n) * 14).toFixed(2)}px) rotate(${(Math.sin(t * 0.9 + n) * 1).toFixed(2)}deg)`, bob: (c, t, n) => `translate(0px,${(Math.abs(Math.sin(t * 2.6 + n)) * -12).toFixed(2)}px)`, sway: (c, t, n) => `rotate(${(Math.sin(t * 1.5 + n) * 3.2).toFixed(2)}deg)`, spin: (c, t) => `rotate(${((t * 60) % 360).toFixed(2)}deg)`,
+  pulse: (c, t, n) => `scale(${(1 + Math.sin(t * 2.4 + n) * 0.045).toFixed(4)})`, blink: (c, t, n) => `scale(${(0.72 + 0.28 * Math.abs(Math.cos(t * 1.7 + n))).toFixed(4)})`, drift: (c, t, n) => `translate(${(c.noise(t * 0.32, n) * 34).toFixed(2)}px,0px)`, steam: (c, t, n) => `translate(${(Math.sin(t * 2 + n) * 6).toFixed(2)}px,${(Math.sin(t * 1.3) * -12).toFixed(2)}px) scale(1,${(1 + Math.sin(t * 1.7) * 0.08).toFixed(3)})`, flicker: (c, t, n) => `scale(${(1 + c.noise(t * 5, n) * 0.05).toFixed(3)},${(1 + c.noise(t * 6.4, n + 3) * 0.1).toFixed(3)})`, orbit: (c, t) => `rotate(${((t * 24) % 360).toFixed(2)}deg)`,
+};
+export function drawing(c, src, size, t0 = 0, span = 1.1) {
+  const text = READ.get(src); if (!text) return null; let tree; try { tree = readSvg(paint(text, tones(c.P))); } catch { return null; } const id = `d${++uid}-`, own = (v) => v.replace(/url\(#([\w-]+)\)/, `url(#${id}$1)`).replace(/^#([\w-]+)$/, `#${id}$1`), late = [], tops = [];
+  const make = ([tag, a, kids], deep) => {
+    const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) if (!k.startsWith('data-')) el.setAttribute(k, k === 'id' ? id + v : /^#[\da-f]{3,8}$/i.test(v) && k !== 'href' ? v : own(v)); for (const k of kids) el.append(make(k, deep + 1));
+    if (tag !== 'g' || !(a['data-in'] || a['data-loop'])) return el; let top = el; const from = (a['data-from'] || '').split(/[_\s,]+/).map(Number), pin = (e) => { e.style.transformBox = from.length === 2 && from.every(Number.isFinite) ? 'view-box' : 'fill-box'; e.style.transformOrigin = from.length === 2 && from.every(Number.isFinite) ? `${from[0]}px ${from[1]}px` : a['data-in'] === 'grow' && e.dataset.k === 'in' ? '50% 100%' : '50% 50%'; };
+    const wrap = (k) => { const g = document.createElementNS(NS, 'g'); g.dataset.k = k; g.append(top); top = g; pin(g); return g; };
+    if (LOOP[a['data-loop']]) { const g = wrap('loop'), n = uid * 0.7 + late.length * 1.9, f = LOOP[a['data-loop']], sp = parseFloat(a['data-speed']) || 1; c.on((t) => { g.style.transform = f(c, t * sp, n); }); } if (a['data-in']) { const g = wrap('in'); tops.push([g, a, el]); } late.push(el); return top;
+  };
+  const svg = make(tree, 0); svg.setAttribute('width', size); svg.setAttribute('height', size); svg.style.overflow = 'visible'; svg.style.display = 'block';
+  const step = Math.min(0.16, span / Math.max(1, tops.length)); tops.forEach(([g, a, el], i) => {
+    const t = a['data-at'] ? c.at(a['data-at'], t0 + i * step) : t0 + i * step, k = a['data-in']; if (k === 'draw') { c.tl.to(g, { o: [0, 1] }, t, 0.05); for (const q of el.querySelectorAll('path,line,polyline,circle')) { if (q.getAttribute('stroke-dasharray')) { c.tl.to(g, { clipX: [0, 1] }, t, 0.7, 'inOut'); continue; } if ((q.getAttribute('stroke') || 'none') !== 'none') { q.setAttribute('pathLength', 1); c.tl.to(q, { draw: [0, 1] }, t, 0.7, 'inOut'); } } return; }
+    c.tl.to(g, { o: [0, 1] }, t, k === 'fade' ? 0.7 : 0.12); const v = { rise: [{ y: [170, 0], s: [0.92, 1] }, 0.75, 'outExpo'], pop: [{ s: [0.2, 1] }, 0.7, 'spring'], drop: [{ y: [-420, 0], r: [i % 2 ? 9 : -9, 0] }, 0.75, 'spring'], left: [{ x: [-420, 0] }, 0.8, 'outExpo'], right: [{ x: [420, 0] }, 0.8, 'outExpo'], grow: [{ sy: [0, 1], sx: [0.7, 1] }, 0.7, 'back'], spin: [{ r: [-150, 0], s: [0.3, 1] }, 0.9, 'outExpo'] }[k]; if (v) c.tl.to(g, v[0], t, v[1], v[2]); if (['pop', 'drop'].includes(k) && i < 4) c.sfx(k === 'drop' ? 'thud' : 'pop', t, 0.28);
+  });
+  return svg;
+}
+// A drawing with a headline. Without a drawing file it says so in the checks and shows the words alone.
+export function art(c, p) {
+  const { P, W, H } = c, has = !!p.title, side = W > H * 1.25 && has, size = side ? Math.min(H * 0.96, W * 0.5) : Math.min(W * 0.98, H * (has ? 0.7 : 0.94)), svg = drawing(c, p.src, size, 0.05) || (p.src && (/^art:/.test(p.src) || /\.(svg|png|webp)$/i.test(p.src)) ? c.enter(c.float(h('img', { src: c.src(p.src), style: { width: size, height: size, padding: size * 0.08, objectFit: 'contain', display: 'block' } })), 0.05) : null); if (!svg && !p.title) { c.root.append(h('div.abs.center', { style: { inset: 0 } }, c.enter(c.badge(p.icon || 'sparkles', 260), 0))); return; }
+  const T = has ? c.big(p.title, side ? 110 : 116, { textAlign: side ? 'left' : 'center', maxWidth: side ? W * 0.46 : W }) : null, box = h(`div.abs${side ? '.row' : '.col'}`, { style: { inset: 0, alignItems: 'center', justifyContent: 'center', gap: side ? 50 : H * 0.03 } }, svg && h('div', { style: { width: size, height: size, flex: 'none' } }, svg), T && c.enter(T, c.at(p.on, Math.min(0.5, c.dur * 0.2))), p.label && c.enter(c.label(p.label), c.at(p.label, c.dur * 0.45)));
+  c.root.append(box); if (svg?.tagName === 'svg') { c.tl.fn((q) => { svg.style.transform = `scale(${c.lerp(1, 1.045, q)})`; }, 0, c.dur + 0.4, 'linear'); } if (T) c.late.push(() => c.fitText(T, side ? W * 0.46 : W, side ? H * 0.8 : H - size - H * 0.05));
+}

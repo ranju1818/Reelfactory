@@ -1,5 +1,5 @@
 // The player: script + style in, a stage that can show any moment out. seek(t) is pure, so preview and render are the same picture.
-import { h, loadIcons, fitText, alpha } from './dom.js';
+import { h, loadIcons, usePictures, fitText, alpha } from './dom.js';
 import { clamp, ease, lerp, apply, hash } from './time.js';
 import { layoutFor } from './layout.js';
 import { buildClock } from './timing.js';
@@ -10,7 +10,7 @@ import { brandPalettes, withCardAccent, rgb, hex, contrast, readable } from './b
 import { STYLES, styleById, BASE_CSS } from '../styles/index.js';
 import { withLook } from '../styles/looks.js';
 import { OVERLAYS } from '../styles/backgrounds.js';
-import { SCENES } from '../scenes/index.js';
+import { SCENES } from '../scenes/index.js'; import { loadDrawings } from '../scenes/drawing.js';
 import { parseSay } from './cues.js';
 import { packFor } from './sounds.js';
 import { filmStage, filmLeads, saysIt } from './film.js';
@@ -43,7 +43,7 @@ export async function mount(host, { reel, project = {}, heard = null, voiceDur =
   const text = JSON.stringify(reel2) + '0123456789₹$%.,ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz' + (project.name || ''), fam = [...new Set([...used.flatMap((L) => Object.values(L.fonts)), "'Inter Variable'"])];
   await Promise.all(fam.flatMap((f) => ['400', '700', 'italic 400'].map((w) => document.fonts.load(`${w} 40px ${f.split(',')[0]}`, text).catch(() => {})))); for (const [re, ...f] of SCRIPTS) if (re.test(text)) await Promise.all(f.map((x) => document.fonts.load(x, text).catch(() => {})));
 
-  const media = { ...(R.media || {}), _base: base }, scenes = [], errors = [];
+  const media = { ...(R.media || {}), _base: base }, scenes = [], errors = []; usePictures(R.icons); await loadDrawings(R.scenes, media);
   const worldHost = h('div.layer', { style: { zIndex: 0 } }), faceHost = h('div.layer', { style: { zIndex: 1, pointerEvents: 'none' } }); root.append(worldHost, faceHost);
   const wms = new Map(); for (const L of used) if (L.S.world && R.scenes.some((s) => s.look === L)) wms.set(L, await import(`../world/${L.S.world}.js`));
   // Puts the video in a box: fills it, keeps the head in view and comes closer when the box is small. Returns left, top, width, height.
@@ -203,6 +203,7 @@ export async function mount(host, { reel, project = {}, heard = null, voiceDur =
   }
   const visible = (el) => { let o = 1; for (let e = el; e && e !== root; e = e.parentElement) { const st = getComputedStyle(e); if (st.visibility === 'hidden' || st.display === 'none') return 0; o *= +st.opacity; } return o; };
   const parse = (c) => { const m = String(c).match(/[\d.]+/g)?.map(Number); if (!m) return null; return /^color\(/.test(c) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; };
+  // "--on" on a line of text says which colour it lies on when that colour is a shape beside it and not its parent.
   // what a careful editor would catch by eye: cut-off words, tiny text, weak contrast, captions touching the picture
   function audit(t) {
     const out = [], cur = at(t), s = scenes[cur], safe = s.lay.safe, box = root.getBoundingClientRect(), k = box.width / W, R2 = (r) => [(r.left - box.left) / k, (r.top - box.top) / k, (r.right - box.left) / k, (r.bottom - box.top) / k]; let capB = null;
@@ -211,7 +212,7 @@ export async function mount(host, { reel, project = {}, heard = null, voiceDur =
       if (isCap) capB = capB ? [Math.min(capB[0], r[0]), Math.min(capB[1], r[1]), Math.max(capB[2], r[2]), Math.max(capB[3], r[3])] : r;
       if (!clipd && s.kind !== 'words' && !(s.kind === 'story' && el.closest('svg')) && (r[0] < 8 || r[2] > W - 8)) out.push({ t, scene: cur, level: 'fail', type: 'cut-off', text: txt, at: r.map(Math.round) }); else if (!clipd && s.kind !== 'words' && r[3] > safe[3] + 60 && !foot?.contains(el)) out.push({ t, scene: cur, level: 'warn', type: 'under-instagram-buttons', text: txt, at: r.map(Math.round) });
       if (fs < 20 && !el.closest('svg') && !/^\d?\d:\d\d$/.test(txt)) out.push({ t, scene: cur, level: 'warn', type: 'tiny-text', text: txt, size: Math.round(fs) });
-      const fg = parse(getComputedStyle(el).color); let bg = null; for (let e = el; e && e !== root && !bg; e = e.parentElement) { const st = getComputedStyle(e), b = parse(st.backgroundColor); if (/gradient|url/.test(st.backgroundImage)) { bg = 'skip'; } else if (b && b[3] > 0.7) bg = b; } if (!bg && !s.S.world && !s.ctx.bleed && !s.lay.face) bg = [...(rgb(s.P.bg) || [0, 0, 0]), 1];
+      const fg = parse(getComputedStyle(el).color); let bg = null; for (let e = el; e && e !== root && !bg; e = e.parentElement) { const lies = e.style.getPropertyValue('--on'); if (lies) { bg = rgb(lies) ? [...rgb(lies), 1] : 'skip'; break; } const st = getComputedStyle(e), b = parse(st.backgroundColor); if (/gradient|url/.test(st.backgroundImage)) { bg = 'skip'; } else if (b && b[3] > 0.7) bg = b; } if (!bg && !s.S.world && !s.ctx.bleed && !s.lay.face) bg = [...(rgb(s.P.bg) || [0, 0, 0]), 1];
       if (fg && Array.isArray(bg) && fg[3] > 0.5 && !isCap && !clipd && !el.style.getPropertyValue('--own') && !el.closest('.phone') && !el.closest('svg')) { const c = contrast(fg, bg); if (c < (fs > 60 ? 2.4 : 2.9)) out.push({ t, scene: cur, level: c < 1.7 ? 'fail' : 'warn', type: 'low-contrast', text: txt, ratio: +c.toFixed(2) }); } }
     if (s.lead && s.lay.film?.hero) { const q = s.lay.film.hero, area = (r) => Math.max(0, Math.min(r[2], q[2]) - Math.max(r[0], q[0])) * Math.max(0, Math.min(r[3], q[3]) - Math.max(r[1], q[1])), on = [...[...s.world.querySelectorAll('.card,.big,.pill,svg,img')].filter((e) => visible(e) > 0.6).map((e) => R2(e.getBoundingClientRect())), ...(capB ? [capB] : [])], worst = Math.max(0, ...on.map(area)) / ((q[2] - q[0]) * (q[3] - q[1])); if (worst > 0.12) out.push({ t, scene: cur, level: 'warn', type: 'covers-the-subject', text: `${Math.round(worst * 100)}% of it`, at: q.map(Math.round) }); }
     if (capB && !s.poster && !s.lay.face) { const inner = [...s.world.children].filter((e) => visible(e) > 0.6).map((e) => R2(e.getBoundingClientRect())).filter((r) => r[3] - r[1] > 4 && r[3] - r[1] < s.lay.stage[3] * 0.98); for (const r of inner) if (Math.min(r[3], capB[3]) - Math.max(r[1], capB[1]) > 34 && Math.min(r[2], capB[2]) - Math.max(r[0], capB[0]) > 30 && !s.ctx.bleed) { out.push({ t, scene: cur, level: 'warn', type: 'caption-overlap', text: '', at: r.map(Math.round) }); break; } }

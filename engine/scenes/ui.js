@@ -1,5 +1,6 @@
 // Screens, products, pictures and footage.
 import { rgb, hex, readable } from '../core/brand.js';
+import { art } from './drawing.js';
 export function phone(c, p) { // app: chat | notify | feed | order | screen
   const { h, P, W, H } = c, AC = P.brand ? P.cardAccent : P.accent, ACI = P.brand ? '#ffffff' : P.accentInk, w = Math.min(500, (H - 10) / 2.05, W * 0.6), zoom = p.zoom ?? (H / (w * 2.05) > 1 ? 1 : 1), msgs = p.messages || p.items || [], app = p.app || (p.image ? 'screen' : 'chat'), k = w / 420, tone = rgb(AC), on = tone ? hex(readable(tone, p.dark ? [30, 30, 34] : [232, 232, 238], 3)) : AC, // the accent, dark or light enough to read on the screen itself
      ts = c.spread(msgs, (m) => m.on ?? m.text ?? m), inner = h('div', { style: { position: 'relative', height: '100%' } });
@@ -39,7 +40,8 @@ export function terminal(c, p) {
   }
   c.root.append(h('div.abs', { style: { left: 0, top: (H - hh) / 2 } }, c.enter(c.tilt(c.float(win)), 0)));
 }
-export function image(c, p) { // full-bleed when the style wants it or bleed:true
+export function image(c, p) { // full-bleed when the style wants it or bleed:true. A drawing is shown whole, never cropped to a photo's frame
+  if (!p.bleed && /^art:|\.svg$/i.test(p.src || p.image || '')) return art(c, { src: p.src || p.image, title: p.label, on: p.on });
   const { h, P, W, H } = c, bleed = p.bleed ?? c.S.bleed, F = c.format, k = h('img', { src: c.src(p.src || p.image), style: { width: '100%', height: '100%', objectFit: p.fit || 'cover', objectPosition: p.focus || '50% 50%', display: 'block' } }), wrap = h('div', { style: { width: '100%', height: '100%', overflow: 'hidden' } }, k); c.tl.fn((q) => { k.style.transform = `scale(${c.lerp(p.from ?? 1.02, p.to ?? 1.2, q)}) translate(${(p.pan ?? 1) * c.lerp(-1.5, 1.5, q)}%,0)`; }, 0, c.dur + 0.5, 'linear');
   if (bleed) { const b = h('div.abs', { style: { left: -F.stage[0], top: -F.stage[1], width: F.w, height: F.h } }, wrap, h('div.abs', { style: { inset: 0, background: 'linear-gradient(180deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.42) 26%,transparent 42%,transparent 66%,rgba(0,0,0,.66) 100%)' } })); c.root.append(b); c.bleed = true; }
   else c.root.append(h('div.abs.center', { style: { inset: 0 } }, c.enter(c.tilt(c.float(c.card({ width: W, height: H * 0.9, padding: ['popbold', 'storybook', 'collage'].includes(c.S.id) ? 20 : 0, overflow: 'hidden' }, wrap))), 0)));
