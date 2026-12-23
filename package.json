@@ -36,6 +36,7 @@
     "@mediapipe/selfie_segmentation": "^0.1.1675465747",
     "lucide-static": "^1.95.0",
     "playwright": "1.63.0",
+    "qrcode-generator": "2.0.4",
     "three": "^0.188.0"
   },
   "devDependencies": {

@@ -5,10 +5,11 @@ export const FORMATS = {
   '1x1': { w: 1080, h: 1080, cap: 80, stage: [80, 250, 920, 730], foot: 1020, safe: [50, 50, 1030, 1040] },
   '16x9': { w: 1920, h: 1080, cap: 80, stage: [380, 250, 1160, 720], foot: 1020, safe: [80, 50, 1840, 1040] },
 };
-export function layoutFor(format, mode, sceneLayout) {
+export function layoutFor(format, mode, sceneLayout, toon) {
   const f = structuredClone(FORMATS[format] || FORMATS['9x16']), tall = f.h > f.w * 1.5;
   f.face = null;
-  if (mode === 'presenter') {
+  if (mode === 'presenter' && toon && tall) { f.cap = 236; f.stage = [60, 440, 960, 560]; f.presenter = [160, 1020, 760, 760]; f.stand = true; }
+  else if (mode === 'presenter') {
     if (tall) { f.stage = [60, 560, 960, 560]; f.presenter = [290, 1136, 500, 500]; }
     else if (f.w > f.h) { f.stage = [120, 250, 1120, 720]; f.presenter = [1290, 420, 560, 660]; }
     else { f.stage = [60, f.stage[1], 640, f.stage[3]]; f.presenter = [690, f.h - 480, 380, 480]; }
@@ -38,5 +39,7 @@ function faceLayout(f, L, tall) {
   // fade: the top of the video dissolves into the page. tag: where the scene's short title sits. mid: where the head sits in its box. paper: the person is a cut-out sticker and the video itself is hidden.
   if (L === 'board') set({ capOn: true, fade: true, near: 0.38, mid: 0.4, face: wide ? [w / 2, 0, w / 2, h] : box(0, 760, w, 1160), stage: wide ? [80, 120, w / 2 - 160, h - 380] : box(60, 176, 960, 590), tag: wide ? h - 230 : y(784), cap: wide ? h - 170 : y(1440) });
   if (L === 'cutout') set({ cut: true, paper: true, capOn: true, face: [0, 0, w, h], stage: wide ? [80, 120, w - 700, h - 380] : box(60, 176, 960, 580), tag: wide ? h - 230 : y(772), cap: wide ? h - 170 : y(1430) });
+  // world: you stand in the page itself, no white edge. The title sits on top, captions between it and your head.
+  if (L === 'world') set({ cut: true, paper: true, bare: true, capOn: true, face: [0, 0, w, h], stage: wide ? [80, 90, w - 760, h - 380] : box(60, 180, 960, 500), cap: wide ? h - 230 : y(716) });
   if (L === 'graphic') f.noFace = true;
 }

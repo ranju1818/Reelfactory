@@ -27,6 +27,7 @@ Make
   rf variants [reel] --styles a,b,c         the same reel in other looks
   rf carousel [reel] [--format 4x5]         one picture per scene, as slides
   rf voice [reel] [--force]                 only the voice and word timing
+  rf voices [install]                       the free voices, or put them on this computer
   rf image "<what>" [--style]               make a picture into media/
   rf add <file> [--name]                    copy a photo, clip or song into media/
 
@@ -44,6 +45,7 @@ Grow
 
 See
   rf studio [--port 4600]                   the dashboard
+  rf phone [--port 4643]                    the dashboard on your phone, to film yourself (same wifi)
   rf styles | rf edits | rf kinds           what you can use
 
 Add --project <id> (or -p <id>) to any command.`;
@@ -72,6 +74,7 @@ const C = {
   async still() { const p = proj(), id = reelId(p, a[0]), { stills } = await import('../lib/render.js'), { auditText } = await import('../lib/qa.js'), r = await stills(p.id, id, o.at?.split(',').map(Number), { ...(o.style && { style: o.style }), ...(o.format && { format: o.format }), ...(o.mode && { mode: o.mode }) }); log(`${r.files.length} stills: ${path.relative(process.cwd(), r.sheet)}`); r.info.errors.forEach((e) => log(`${c(31, 'fix ')} ${e.error}`)); new Set(r.audit.map((x) => `scene ${x.scene + 1}: ${auditText(x)}`)).forEach((t) => log(`${c(33, 'look')} ${t}`)); },
   async make() { const p = proj(), id = reelId(p, a[0]), { renderReel } = await import('../lib/render.js'), r = await renderReel(p.id, id, { style: o.style, format: o.format, mode: o.mode, draft: o.draft, workers: o.workers ? +o.workers : undefined, qa: !o['no-qa'], onProgress: progress }); showQa(r.qa); log(`\n${path.relative(process.cwd(), r.file)}`); if (r.qa && !r.qa.ready) process.exitCode = 2; },
   async variants() { const p = proj(), id = reelId(p, a[0]), { renderReel } = await import('../lib/render.js'); for (const s of (o.styles || '').split(',').filter(Boolean)) { log(`\n${s}`); const r = await renderReel(p.id, id, { style: s, format: o.format, draft: o.draft, onProgress: progress }); showQa(r.qa); log(path.relative(process.cwd(), r.file)); } },
+  async voices() { const { LOCAL_VOICES, localReady, installLocal, speakTo } = await import('../lib/localvoice.js'); if (a[0] === 'install') { await installLocal((t) => log(`  ${t}`)); return; } if (a[0] === 'say') { const f = path.resolve('voice.wav'); await speakTo(f, a.slice(1).join(' '), { voice: o.id, language: o.language }); return log(f); } log(LOCAL_VOICES.map((v) => `${v.id.padEnd(12)} ${v.name.padEnd(9)} ${dim(v.about)}`).join('\n')); log(localReady() ? '\nInstalled. Hear one: rf voices say "Hello there" --id af_heart' : '\nNot installed yet. Run: rf voices install'); },
   async voice() { const p = proj(), { makeVoice } = await import('../lib/voice.js'), r = await makeVoice(p.id, reelId(p, a[0]), { force: o.force, log: (t) => log(`  ${t}`) }); log(r.note || `${r.duration} s with ${r.provider}. ${Math.round(r.score * 100)}% of the script heard back${r.missing?.length ? `; listen for: ${r.missing.slice(0, 6).join(', ')}` : ''}.`); },
   async image() { const p = proj(), { makeImage } = await import('../lib/image.js'); log(`media/${await makeImage(p.id, a.join(' '), { style: o.style || p.defaultStyle, name: o.name, quality: o.quality })}`); },
   add() { const p = proj(); for (const f of a) { if (!fs.existsSync(f)) throw new U.UserError(`"${f}" does not exist.`); const e = path.extname(f).toLowerCase(), n = o.name ? U.slug(o.name) + e : U.slug(path.basename(f, path.extname(f))) + e; fs.copyFileSync(f, S.media(p.id, n)); log(`media/${n}`); } },
@@ -95,6 +98,7 @@ const C = {
   async edit() { const p = proj(), id = reelId(p, a[0]), r = S.getReel(p.id, id), { setEdit } = await import('../lib/brain.js'), { editById, EDITS } = await import('../engine/edits.js'), e = editById(a[1] || o.edit); if (!e) throw new U.UserError(`Say which edit: ${EDITS.map((x) => x.id).join(', ')}`); if (!r.face?.video) throw new U.UserError('Edits need a talking video. Start with: rf new --face me.mp4 --edit ' + e.id); S.saveReel(p.id, { ...setEdit(r, e.id, { fresh: true }), style: o.style || e.style, format: o.format || e.format }); log(`${r.title} now has the ${e.name} edit. See it: rf still ${id}`); },
   async carousel() { const p = proj(), id = reelId(p, a[0]), { carousel } = await import('../lib/render.js'), r = await carousel(p.id, id, { ...(o.style && { style: o.style }), format: o.format || '4x5' }); log(`${r.files.length} slides: ${path.relative(process.cwd(), r.dir)}`); },
   async kinds() { const { KINDS } = await import('../lib/catalog.js'); log(Object.entries(KINDS).filter(([, k]) => !k.hidden).map(([n, k]) => `${n.padEnd(10)} ${k.for}\n           ${dim(JSON.stringify(k.ex))}`).join('\n')); },
+  async phone() { const { startPhone } = await import('../studio/server.js'); await startPhone({ port: +(o.port || 4643) }); await new Promise(() => {}); },
   async studio() { const { startStudio } = await import('../studio/server.js'); await startStudio({ port: +(o.port || process.env.PORT || 4600), host: o.host || process.env.RF_HOST || '127.0.0.1' }); await new Promise(() => {}); },
 };
 try { if (!C[cmd]) throw new U.UserError(`"${cmd}" is not a command. Run: rf help`); await C[cmd](); } catch (e) { console.error(e instanceof U.UserError ? `${c(31, 'Stopped:')} ${e.message}` : e.stack || e); process.exit(1); }

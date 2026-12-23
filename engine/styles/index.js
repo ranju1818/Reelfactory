@@ -1,4 +1,4 @@
-// 30 style packs. A style is: palette + type + surface CSS + caption behaviour + motion personality + transition + background + sound.
+// 31 style packs. A style is: palette + type + surface CSS + caption behaviour + motion personality + transition + background + sound.
 // Scenes never hard-code a look: they use the classes (.card .big .label .body .pill .stamp) and ctx.enter(), and the style decides.
 import { BACKGROUNDS } from './backgrounds.js';
 
@@ -130,6 +130,12 @@ export const STYLES = [
     palettes: { main: p('#f3f1ec', '#e7e3da', '#15151a', '#67666c', '#ffffff', '#15151a', 'transparent', '#1f4bff', '#ffffff', '#ff5a36'), invert: p('#1f4bff', '#1a40dd', '#ffffff', '#cfd9ff', '#ffffff', '#15151a', 'transparent', '#ffd84a', '#15151a', '#ff5a36'), colour: p('#ffd84a', '#f7c92c', '#15151a', '#5f5320', '#ffffff', '#15151a', 'transparent', '#1f4bff', '#ffffff', '#ff5a36') },
     caption: cap({ one: true, size: 138, weight: 850, rest: 850, dim: false, enter: 'pop', emph: 'box' }), motion: mo({ enter: 'cutout', dur: 0.42, ease: 'back' }), transition: 'drop', bg: 'halftone', fps: 12,
     css: '.card{border-radius:26px;box-shadow:0 26px 40px -22px rgba(20,18,14,.42),0 0 0 1px rgba(20,18,14,.05)}.big{letter-spacing:-.055em;font-weight:820}.label{letter-spacing:.02em;text-transform:none;font-size:38px!important}', music: { bpm: 98, kit: 'folk', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'slap', big: 'stamp' } },
+
+  { id: 'cartoon', name: 'Cartoon World', from: 'After a phone-made creator reel, redrawn', good: 'Ideas, stories, tech, anything told by a person or a character', line: 'A painted cartoon place that never stops moving: space, a night city, a stage, islands, the sea, a machine room. You or a drawn character stand in it.',
+    fonts: { display: F.fred, body: F.fred, accent: F.brush, label: F.fred },
+    palettes: { main: p('#2a1470', '#4b22a8', '#ffffff', '#d9ccff', '#ffffff', '#1b1145', '#1b1145', '#ffd23f', '#1b1145', '#ff5fa2'), invert: p('#7a2fc0', '#a53bb0', '#ffffff', '#ffe0f4', '#fff6d8', '#1b1145', '#1b1145', '#5fe3ff', '#1b1145', '#ffd23f') },
+    caption: cap({ weight: 700, rest: 700, dim: false, size: 78, emph: 'invert', enter: 'pop' }), motion: mo({ enter: 'pop', dur: 0.55, ease: 'spring', float: 9, push: 0 }), transition: 'zoom', bg: 'none', world: 'toon', toon: true,
+    css: '.card{border-width:7px;border-radius:38px;box-shadow:0 26px 50px -18px rgba(14,6,50,.75)}.big{font-weight:700;letter-spacing:-.02em}.big,.label,.body,.capw{text-shadow:0 5px 0 #1b1145,0 0 10px #1b1145,0 10px 34px rgba(14,6,50,.8)}.card .big,.card .label,.card .body,.card,.pill,.phone *,.center.big{text-shadow:none}.pill{border:6px solid #1b1145}.label{text-transform:none;letter-spacing:0;font-weight:600;font-size:34px;color:#fff}.card .label{color:color-mix(in srgb,var(--card-ink) 70%,transparent)}', music: { bpm: 112, kit: 'house', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'pop', big: 'hit' } },
 
   // Ten looks after krisuuu2/code-animation-skill (MIT). Each one plays an original looping film behind the scenes: see films/ and engine/world/backdrop.js.
   { id: 'clockwork', name: 'Clockwork Macro', from: 'Code animation skill, Blender', good: 'Precision, process, craft, watches and tools', line: 'Inside a watch: brass wheels, blue screws and rubies, turning on every word.',

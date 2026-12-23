@@ -18,5 +18,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with: { path: .voices, key: "voices-${{ runner.os }}-${{ hashFiles('lib/localvoice.js', 'lib/localvoice.sums.json') }}" }
+      - run: node bin/rf.mjs voices install
       - run: npm test
       - run: npm run test:e2e

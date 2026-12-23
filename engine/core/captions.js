@@ -24,9 +24,9 @@ export function makeCaptions({ layer, words, S, W, scenes, lay, face, off }) {
         else if (c.emph === 'invert' || c.emph === 'paper') { deco = h('div', { style: { ...d, inset: '0 -12px', background: P.accent, transform: c.emph === 'paper' ? 'rotate(-1.4deg)' : 'none' } }); el.style.color = P.accentInk; }
         else if (c.emph === 'glow') { el.style.color = P.accent2; el.style.textShadow = `0 0 34px ${P.accent}`; }
         else if (!plate) el.style.color = P.accent; else el.style.color = onPlate(P);
-        if (deco) { deco.style.transformOrigin = '0 50%'; el.append(deco); }
+        if (deco) { deco.style.transformOrigin = '0 50%'; el.append(deco); if (S.toon) el.style.textShadow = 'none'; }
       } else if (serif) el.style.color = P.accent;
-      if (onVideo) el.style.textShadow = '0 4px 18px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.9)';
+      if (onVideo && !(S.toon && deco)) el.style.textShadow = '0 4px 18px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.9)';
       const rest = w.em && el.style.color !== '' ? null : [ink, mute];
       box.append(el); return { el, deco, w, i, rest, em: w.em, color: el.style.color };
     });

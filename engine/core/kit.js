@@ -108,7 +108,8 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
     },
     stamp(text, t, { size = 96, r = -8, color = P.accent, fill = true } = {}) {
       const el = h('div.big', { style: { fontSize: size, padding: `${size * 0.2}px ${size * 0.42}px`, border: `${Math.max(6, size * 0.08)}px solid ${color}`, background: fill ? color : alpha(P.bg, 0.85), color: fill ? (color === P.accent ? P.accentInk : contrast(rgb(color) || [0, 0, 0], [255, 255, 255]) >= 2.6 ? '#fff' : '#111') : color, borderRadius: S.id === 'swiss' || S.id === 'kinetic' ? 0 : size * 0.16, textTransform: 'uppercase', whiteSpace: 'nowrap' } }, text), wrap = h('div', { style: { transform: `rotate(${r}deg)` } }, el);
-      tl.to(el, { o: [0, 1] }, t, 0.05).to(el, { s: [2.6, 0.94] }, t, 0.16, 'in').to(el, { s: [0.94, 1] }, t + 0.16, 0.3, 'spring'); ctx.sfx('stamp', t + 0.1, 1); ctx.shake(t + 0.15); return wrap;
+      const from = Math.max(1.25, Math.min(2.6, (W * 0.94) / (String(text).length * size * 0.65))); // comes in big, but never wider than the picture
+      tl.to(el, { o: [0, 1] }, t, 0.05).to(el, { s: [from, 0.94] }, t, 0.16, 'in').to(el, { s: [0.94, 1] }, t + 0.16, 0.3, 'spring'); ctx.sfx('stamp', t + 0.1, 1); ctx.shake(t + 0.15); return wrap;
     },
     shakes: [], shake: (t, a = 14) => ctx.shakes.push([t, a]),
     seek(t) { tl.seek(t); for (const f of ups) f(t); let x = 0, y = 0; for (const [a, amp] of ctx.shakes) { const k = (t - a) / 0.35; if (k > 0 && k < 1) { x += Math.sin(k * 40) * amp * (1 - k); y += Math.cos(k * 33) * amp * (1 - k); } } return [x, y]; },

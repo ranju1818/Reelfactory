@@ -13,6 +13,8 @@ For `studio/web`. Reels have their own looks, in `engine/styles`.
 - **Today.** The next reel, playing, with its first line as the headline and the one thing left to do as the main button. Then the box, the week, and two looks to choose between.
 - **Playing.** Reels play live from the engine, silent, and only while on screen. Drafts take turns: one plays at a time.
 - **Filming.** The words sit right under the camera, the next line dimmed below. Red means recording and nothing else does. Every control has a key or a large button, because hands are busy.
+- **The phone recorder.** Three layers: words on top, face in the clear band, one red button. Dark glass over the camera, so its colours are fixed. Nothing else is on screen while it records. The review list, the look and the voice level come after the last take.
+- **One reel, start to finish.** `video/<reel>` is one page in three states: the words, the number, the file. Each has one main button. The full editor is always one link away.
 - **Pointing.** Press a part of the picture and edit that part. The same box takes a sentence. Undo covers both.
 - **Movement.** One big move: the room changing colour, 0.7 s, with the reel travelling to its new place. Everything else is 150 to 400 ms and only shows a change. Reduced motion turns it all off.
 - **Phones.** Targets 44 px, or 38 px for small ones in a row. Week, drafts and style strips scroll sideways and nothing else does.
