@@ -1,6 +1,6 @@
 // Backdrops drawn in code from a seed, in the brand's own colours. Every seed is a new drawing. They stay soft in the middle, where the words are.
 // Each: draw(g, k) paints once on a canvas bigger than the frame, or live(g, k, t) paints every frame. k: { W, H, c, r, u, n }.
-import { h } from '../core/dom.js'; import { hash, noise, lerp, clamp } from '../core/time.js'; import { rgb, hex, lum } from '../core/brand.js';
+import { h } from '../core/dom.js'; import { hash, noise, lerp, clamp } from '../core/time.js'; import { rgb, hex, lum } from '../core/brand.js'; import { MOTIONS, WALLS, wall } from '../motion/index.js';
 const TAU = Math.PI * 2;
 const dots = (g, x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.fill(); }, poly = (g, P) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
 // a smooth value for any place, -1 to 1, two octaves
@@ -31,6 +31,8 @@ export const PATTERNS = {
   ribbon: { name: 'Ribbon', line: 'One wide striped ribbon that folds through the frame', live(g, { W, H, c, n, r0, u }, t) { const N = 9, wd = u * (34 + r0[2] * 20); for (let k = 0; k < N; k++) { g.strokeStyle = [c.a(0.55), c.i(0.1), c.b(0.45)][k % 3]; g.lineWidth = wd * 0.82; g.lineJoin = 'round'; g.beginPath(); for (let i = 0; i <= 70; i++) { const q = i / 70, y = -H * 0.05 + q * H * 1.1, a = Math.sin(q * (4 + r0[0] * 3) + r0[1] * 6 + t * 0.14); g.lineTo(W * 0.5 + a * W * 0.5 + (k - N / 2) * wd * (0.45 + 0.55 * Math.cos(q * 5 + t * 0.1 + n)), y); } g.stroke(); } } },
   stars: { name: 'Constellations', line: 'Points of light, some joined up', live(g, { W, H, c, n, u }, t) { const S = Array.from({ length: 120 }, (_, i) => [hash(i, n) * W, hash(i, n + 1) * H, hash(i, n + 2)]); g.strokeStyle = c.a(0.5); g.lineWidth = u * 3.5; g.beginPath(); for (let k = 0; k < 8; k++) { let a = S[k * 9]; for (let j = 0; j < 4; j++) { const b = S.filter((q) => q !== a && q[0] > a[0] && Math.hypot(q[0] - a[0], q[1] - a[1]) < W * 0.26).sort((p, q) => p[0] - q[0])[0]; if (!b) break; g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); a = b; } } g.stroke(); S.forEach(([x, y, z], i) => { g.fillStyle = i % 7 === 0 ? c.a(0.95) : c.i(0.4 + 0.24 * noise(t * 0.8, i)); dots(g, x, y, u * (3 + z * z * 11)); }); } },
 };
+// the pieces of the motion library that can sit behind a reel: they move, slowly
+for (const id of WALLS) PATTERNS[id] = { name: MOTIONS[id].name, line: MOTIONS[id].line, moves: true, live(g, k, t) { (k.piece ||= wall(id, k))(g, t); } };
 export const patternId = (s) => { const m = /^art:([a-z]+)(?::(\d{1,6}))?$/.exec(String(s || '')); return m && PATTERNS[m[1]] ? { name: m[1], seed: +(m[2] || 1) } : null; };
 // strong: 0 to 1, how much of the drawing shows in the middle of the frame. The edges show it in full, and the lines where captions and the brand name sit are always quiet.
 export function pattern(l, { P, W, H }, name, seed = 1, i = 0, strong = 0.3) {

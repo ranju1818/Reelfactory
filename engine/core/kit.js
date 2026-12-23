@@ -3,6 +3,7 @@ import { rgb, contrast } from './brand.js';
 import { h, path, icon, fmt, alpha, mix, fitText, hasIcon, starred, artUrl, picOf } from './dom.js';
 import { Timeline, clamp, lerp, seg, hash, noise, ease, apply } from './time.js';
 import { findCue, norm } from './cues.js';
+import { piece } from '../scenes/motion.js'; import { readPictures } from '../motion/index.js';
 
 // The tones of a drawn app window. They belong to the screen being shown, so they stay the same in every style.
 export const UI = { dots: ['#ff5f57', '#febc2e', '#28c840'], light: { bg: '#f7f7f5', bar: '#efefec', field: '#ffffff', ink: '#17181b', mute: '#6d6f76', line: '#e2e2de' }, dark: { bg: '#17181b', bar: '#222328', field: '#26272c', ink: '#f1f1ee', mute: '#9a9ca4', line: '#3a3b42' } };
@@ -90,6 +91,8 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
       for (let i = 0; i < 7; i++) ctx.sfx('tick', at + d * (i / 7) ** 1.6, 0.35);
       ctx.fits.push(el); return el;
     },
+    // a piece from the motion library, as an element of w by h: c.motion('orb', {}, 600). Pictures it draws are read first: await c.pictures(['logo.png'])
+    motion: (name, opts, w, hh, more) => piece(ctx, name, opts, w, hh, more), pictures: (list) => readPictures(list, ctx.src),
     fits: [], late: [], clips: [],
     phone(kids, { w = 420, time = '9:41', dark = false } = {}) {
       const hgt = w * 2.05, k = w / 420, bg = dark ? '#0d0f14' : '#ffffff', fg = dark ? '#fff' : '#111';

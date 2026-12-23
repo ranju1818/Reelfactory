@@ -14,6 +14,7 @@ For each line ask: **what would the viewer see if they were standing there?** Dr
 - The picture adds to the caption. It never repeats the sentence. Labels are 1 to 4 words.
 - Product: `phone` and `browser` for real screens, `feature` for one part of a screen lifted out, `swap` for before and after, `stack` for what they stop using. Yoga and spirit: `pose`, `breath`, `verse`. Stories: `tale` for a drawn stage with characters, `chapter` for a part number.
 - `poster` is one short line composed large, differently every time: use it for the opening or the turn. `art` is a drawing that builds itself. `rf art "<word>"` finds pictures, `rf archive` real photographs and paintings, `rf draw` makes one. A picture must be the thing the line is about, or leave it out.
+- `motion` is a moving picture drawn in code: `fill` or `ring` for a share out of 100, `gather` or `halftone` for one shape or the logo, `bars` or `orb` when the voice is the subject, `burst` for a win, `neon` or `scramble` for two or three words. `rf motion` lists all 26. One or two in a reel, not every scene.
 - Lists and flows appear as their words are spoken. To force a moment, set `"on"` to a word in that scene's `say`, or to `"40%"` or `"1.2s"`.
 - Use the brand's own media when it exists. Real screens beat drawn ones. Recapture old screenshots.
 - `invert` on one scene: the turn. Leave `transition` alone unless there is a reason, because each style has its own.

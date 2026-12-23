@@ -23,7 +23,7 @@ export default function (c, d) {
 
 **The space** is `W` by `H`, already inside Instagram's safe area. Nothing you draw should leave it unless it is meant to bleed.
 
-**What `c` gives you:** `root W H P dur words index` · `h(tag.class, {style}, ...kids)` · `icon(name, size)` (any Lucide icon) · `path(d, attrs)` · `tl.to(el, {x y z s sx sy r rx ry o blur clipX clipY}, at, dur, ease)` with values as `[from, to]` · `on(fn)` · `at(cue, fallback)` · `spread(items)` · `enter exit pulse float tilt shake` · `card big label pill badge stamp odometer phone window cursor` · `sfx(name, t, gain)` · `src(file)` for media · `noise hash lerp clamp ease mix alpha fmt`. Full source: `engine/core/kit.js`. Worked examples: `engine/scenes/*.js`.
+**What `c` gives you:** `root W H P dur words index` · `h(tag.class, {style}, ...kids)` · `icon(name, size)` (any Lucide icon) · `path(d, attrs)` · `tl.to(el, {x y z s sx sy r rx ry o blur clipX clipY}, at, dur, ease)` with values as `[from, to]` · `on(fn)` · `at(cue, fallback)` · `spread(items)` · `enter exit pulse float tilt shake` · `card big label pill badge stamp odometer phone window cursor` · `sfx(name, t, gain)` · `src(file)` for media · `motion(name, options, w, h)` for a piece of the motion library (`rf motion`), after `await pictures([files])` if it draws one · `noise hash lerp clamp ease mix alpha fmt`. Full source: `engine/core/kit.js`. Worked examples: `engine/scenes/*.js`.
 
 **Rules that keep it renderable**
 - Every frame is a function of time. No `Math.random()`, `Date.now()`, `setTimeout`, CSS transitions or CSS animations. Use `hash(i)` and `noise(t, seed)`.

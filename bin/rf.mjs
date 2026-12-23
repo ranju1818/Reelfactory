@@ -39,6 +39,7 @@ Make
   rf voice [reel] [--force]                 only the voice and word timing
   rf voices [install]                       the free voices, or put them on this computer
   rf art "<word>" [--pack ours]             search the pictures that come with the studio
+  rf motion [name]                          the moving pictures drawn in code, and how to put one in a reel
   rf draw "<what>"                          have your AI draw one, in your colours, ready to animate
   rf archive "<what>" [--take 2 --film]      real photos, paintings and footage, with the credit kept
   rf image "<what>" [--style]               make a picture into media/
@@ -66,6 +67,14 @@ See
   rf looks | rf styles | rf edits | rf kinds  what you can use
   rf scout "<idea>" [--link <url>]           your looks for an idea, and new ones found on the web
   rf accounts                               the social accounts that are connected
+
+Agents (one run from an idea to a post, with one stop for your yes)
+  rf crew                                   where the run is
+  rf crew start ["<topic>"] [--script f]    start one; with no topic the agents find it
+  rf crew go                                carry on with the work
+  rf crew task | rf crew done <agent> <f>   for an AI doing the thinking: read the task, hand in the answer as JSON
+  rf crew yes [--link <url>] [--really]     your yes. --link if you posted it yourself, --really sends it to the brand's accounts
+  rf crew again | rf crew stop              make it again after a change | drop the run
 
 Add --project <id> (or -p <id>) to any command.`;
 const [, , cmd, ...argv] = process.argv, O = (n) => ({ type: 'string', ...n }), B = { type: 'boolean' };
@@ -145,10 +154,30 @@ const C = {
   async edits() { const { EDITS } = await import('../engine/edits.js'); for (const [t, n] of [['short', 'Short videos'], ['long', 'Long videos, 16:9']]) log(`${c(1, n)}\n${EDITS.filter((e) => e.tab === t).map((e) => `  ${e.id.padEnd(13)} ${e.line}\n                ${dim(`Drawn for the ${e.style} style.${e.needs ? ` Needs ${e.needs}.` : ''}`)}`).join('\n')}`); },
   async edit() { const p = proj(), id = reelId(p, a[0]), r = S.getReel(p.id, id), { setEdit } = await import('../lib/brain.js'), { editById, EDITS } = await import('../engine/edits.js'), e = editById(a[1] || o.edit); if (!e) throw new U.UserError(`Say which edit: ${EDITS.map((x) => x.id).join(', ')}`); if (!r.face?.video) throw new U.UserError('Edits need a talking video. Start with: rf new --face me.mp4 --edit ' + e.id); S.saveReel(p.id, { ...setEdit(r, e.id, { fresh: true }), style: o.style || e.style, format: o.format || e.format }); log(`${r.title} now has the ${e.name} edit. See it: rf still ${id}`); },
   async carousel() { const p = proj(), id = reelId(p, a[0]), { carousel } = await import('../lib/render.js'), r = await carousel(p.id, id, { ...(o.style && { style: o.style }), format: o.format || '4x5' }); log(`${r.files.length} slides: ${path.relative(process.cwd(), r.dir)}`); },
+  async motion() {
+    const { MOTIONS, GROUPS, WALLS } = await import('../engine/motion/index.js'), M = MOTIONS[a[0]]; if (a[0] && !M) throw new U.UserError(`"${a[0]}" is not a motion. Use one of: ${Object.keys(MOTIONS).join(', ')}`);
+    if (!M) { for (const [g, [name, line]] of Object.entries(GROUPS)) log(`\n${c(1, name)}  ${dim(line)}\n${Object.entries(MOTIONS).filter(([, m]) => m.group === g).map(([id, m]) => `  ${id.padEnd(10)} ${m.name.padEnd(15)} ${dim(m.line)}`).join('\n')}`); return log(`\n${dim(`rf motion <name> shows what one takes. Behind a whole reel: "mix": {"background": "art:<name>:<number>"} with ${WALLS.join(', ')}.`)}`); }
+    const data = { name: a[0], ...(M.group === 'type' ? { text: 'Now *live*' } : M.opts.value ? { value: M.opts.value.d, title: 'of the way *there*' } : { title: 'A line of *words*' }) }, opt = Object.entries(M.opts).map(([k, d]) => `  ${k.padEnd(7)} ${d.name}: ${d.pick ? d.pick.join(', ') : d.min != null ? `${d.min} to ${d.max}` : d.kind === 'shape' ? 'a shape (star, heart, drop...), any icon name, a short word, or a picture file' : 'text'}${d.d === '' ? '' : dim(`  (${d.d})`)}`);
+    log(`${c(1, M.name)}  ${M.line}.\n${opt.length ? `${opt.join('\n')}\n` : ''}${dim('also: title, sub, on (the word it starts on)')}\n\n${JSON.stringify({ kind: 'motion', say: 'What the voice says here.', data })}${M.wall ? `\n${dim(`behind a whole reel: "mix": {"background": "art:${a[0]}:7"}`)}` : ''}`);
+  },
   async kinds() { const { KINDS } = await import('../lib/catalog.js'); log(Object.entries(KINDS).filter(([, k]) => !k.hidden).map(([n, k]) => `${n.padEnd(10)} ${k.for}\n           ${dim(JSON.stringify(k.ex))}`).join('\n')); },
   async phone() { const { startPhone } = await import('../studio/server.js'); await startPhone({ port: +(o.port || 4643) }); await new Promise(() => {}); },
   // AI apps talk to this over stdin and stdout, so nothing else may print there
   async mcp() { console.log = console.error; const { serveStdio } = await import('@modelcontextprotocol/server/stdio'), { makeMcp } = await import('../lib/mcp.js'); serveStdio(() => makeMcp()); await new Promise((k) => process.stdin.once('close', k)); process.exit(0); },
+  async crew() {
+    const p = proj(), C = await import('../lib/crew.js'), sub = a[0] || 'status', cur = () => { const r = C.current(p.id); if (!r) throw new U.UserError('No run is going. Start one: rf crew start'); return r; }, mark = { done: 'x', working: '>', asking: '?', waiting: '!', failed: '#', skipped: '-', later: '~', next: ' ' };
+    const show = (run) => { if (o.json) return log(JSON.stringify(C.view(run), null, 2)); log(`\n${p.name}: ${run.topic || 'finding the idea'}  (${run.state}${run.waits ? `, waits for ${run.waits === 'video' ? 'your yes' : run.waits}` : ''})`); for (const st of C.STEPS) { log(`\n${st.n}. ${st.name}`); for (const g of C.AGENTS.filter((x) => x.step === st.id)) { const s = run.steps.find((x) => x.id === g.id); log(`  [${mark[s.state] || ' '}] ${g.name.padEnd(22)} ${s.note || g.does}`); } } log(''); if (run.state === 'asking') log('An AI has to do this step. Read it: rf crew task'); else if (run.waits === 'video') log(`Watch it: ${path.relative(process.cwd(), path.join(S.rdir(p.id, run.reel), 'out', 'reel.mp4'))}\nThen: rf crew yes --link <url> (you posted it), rf crew yes --really (send it out), or rf crew again`); else if (run.waits === 'script') log(`Read the script: rf show ${run.reel}\nThen: rf crew yes`); else if (run.waits === 'fix') log(`Fix it: rf edit ${run.reel}, then rf crew again`); else if (run.waits === 'account') log('No account to send it to. Connect one in the studio, or: rf crew yes --link <url>'); else if (run.state === 'failed') log(`It stopped: ${run.error}\nTry again: rf crew go`); };
+    const go = async (id) => show(await C.work(p.id, id, { say: progress }));
+    if (sub === 'status') { const r = C.current(p.id) || C.list(p.id, 1)[0]; return r ? show(r) : log('No run yet. Start one: rf crew start'); }
+    if (sub === 'start') return go(C.start(p.id, { topic: a.slice(1).join(' '), script: o.script ? fs.readFileSync(o.script, 'utf8') : '' }).id);
+    if (sub === 'go') return go(cur().id);
+    if (sub === 'task') { const b = await C.brief(p.id, cur().id); return log(o.json ? JSON.stringify(b, null, 2) : b.waiting_for_you ? `${b.name}: ${b.does}${b.may_search_the_web ? ' (search the web for this)' : ''}\n\n${b.task}\n\nHand it in: rf crew done ${b.agent} <file.json>` : b.say); }
+    if (sub === 'done') { if (!a[1] || !a[2]) throw new U.UserError('Say which agent and give the file: rf crew done research topics.json'); let j; try { j = JSON.parse(fs.readFileSync(a[2], 'utf8')); } catch { throw new U.UserError('That file is not JSON.'); } const r = cur(); await C.handIn(p.id, r.id, a[1], j); return go(r.id); }
+    if (sub === 'yes') { const r = cur(); if (r.waits === 'script') C.decide(p.id, r.id, { yes: true }); else if (o.link) C.decide(p.id, r.id, { yes: true, hand: { service: o.of || 'instagram', link: o.link } }); else if (o.really) C.decide(p.id, r.id, { yes: true, at: o.at || null, accounts: (await import('../lib/accounts.js')).accounts(p.id).filter((x) => !x.off).map((x) => x.id) }); else throw new U.UserError('Nothing was sent. Add --link <url> if you posted it yourself, or --really to send it to this brand\'s accounts.'); return go(r.id); }
+    if (sub === 'again') { const r = cur(); C.decide(p.id, r.id, { again: true }); return go(r.id); }
+    if (sub === 'stop') return show(C.stop(p.id, cur().id));
+    throw new U.UserError('Use: rf crew [start|go|task|done|yes|again|stop]');
+  },
   async accounts() { const { accounts } = await import('../lib/accounts.js'), l = accounts(); if (!l.length) return log('No accounts yet. Open the studio, Connections.'); for (const a of l) log(`${a.network.padEnd(12)} ${a.name.padEnd(28)} ${a.brand || 'no brand yet'}${a.off ? `  ${a.off}` : ''}`); },
   async scout() { const p = proj(), { scout } = await import('../lib/scout.js'), r = await scout(p.id, a.join(' '), { link: o.link || '', type: o.type || '', log: say }); if (o.json) return log(JSON.stringify(r, null, 2)); log(`\nFrom your styles\n${r.ours.map((l) => `  ${l.name}: ${l.why}`).join('\n')}\n\nFrom the web`); for (const f of r.finds) log(`  ${f.look.name}${f.score != null ? `, ${f.score}/10 for this idea` : ''}\n    ${f.url}\n    ${f.takes.join('. ')}\n    Left behind: ${f.leaves}`); if (r.links.length) log(`\nCould not look at these. Open them, and drop the video in if one is right:\n${r.links.map((l) => `  ${l.url}`).join('\n')}`); if (r.best) log(`\n${r.best.from === 'web' ? 'Best for this idea: one from the web' : 'Best for this idea: your own look'}. ${r.best.why}`); },
   async studio() { const { startStudio } = await import('../studio/server.js'); await startStudio({ port: +(o.port || process.env.PORT || 4600), host: o.host || process.env.RF_HOST || '127.0.0.1' }); await new Promise(() => {}); },

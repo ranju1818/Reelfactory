@@ -36,7 +36,7 @@ Four ways to drive it:
 
 Start from what you're making. There are 18 kinds of reel in five groups: products and business, teaching, opinion and people, yoga and spirituality, stories. Each has its beats, its pause, openings that suit it and three or four looks. `rf types` lists them. The shapes come from what worked on 19 channels, most of them Indian: [what we found, and how far to trust it](docs/patterns.md).
 
-Underneath are 34 styles, 25 ready looks that mix them, 18 ways to edit a talking video, 51 kinds of scene, a library of over 4,000 pictures, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf looks`, `rf edits` and `rf kinds` list them.
+Underneath are 34 styles, 25 ready looks that mix them, 18 ways to edit a talking video, 52 kinds of scene, a library of over 4,000 pictures, 26 pieces of motion drawn in code ([docs/motion.md](docs/motion.md)), and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf looks`, `rf edits` and `rf kinds` list them.
 
 ## Same brand, never the same reel twice
 
@@ -60,6 +60,12 @@ Raw footage first gets cut tight. `rf cut me.mp4` lists the long pauses, the ums
 
 `rf new --face me.mp4 --edit behind-head` listens to what you said and edits it that way: graphics behind your head, you in a tall frame, a tier list, a diagram under your face, a corner window, and more. `rf edit <reel> <name>` changes it later. The factory finds your head and frames every shot on it. Cutting you out of the room runs on your own machine, with [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0). `rf carousel <reel>` turns any reel into slides.
 
+## The agents
+
+**Agents** in the dashboard runs a reel end to end. Eleven agents work in four steps: three find the idea (what people are asking, what works in your niche, which one topic to make), three make the reel (script, voice, scenes), three finish it (sounds, music, a reviewer that can send it back), and after your one yes the last two post it and read the numbers a day later. The board shows each agent, what it left behind, the reel as it is made, and a log. A brand can start a run by itself on the days you pick. It still stops at the finished video and waits for you.
+
+`rf crew start "topic" -p <id>` does the same from the command line, and `rf crew yes --really` is the approval. In Claude Code the `reel-crew` skill runs it with one agent file per step (`AGENTS.md` lists them). Finding topics on the web and writing need an AI writer: Claude Code on your machine, or any AI app connected over MCP. Without one, start a run from your own words and the rest still runs.
+
 ## How it improves
 
 Type in a reel's numbers, or connect Instagram and pull them. `rf learn` compares openings, styles, lengths and endings, and writes `playbook.md`, which the writer reads before every script. It makes no rule until there are at least three reels on each side of a comparison. You can add your own rules, and they are never overwritten.
@@ -73,6 +79,8 @@ A finished file is measured before it is called ready: size, frame rate, loudnes
 ## Accounts and posting
 
 **Connections** takes a [Buffer](https://buffer.com) key, which brings in every account you have there (Instagram, YouTube, TikTok, LinkedIn and the rest), or an Instagram token of your own. Each account belongs to a brand, so a brand can only post to its own. **Calendar** and **Results** cover one brand or all of them. Accounts that were signed out show up on Home with what to do about it.
+
+You can also connect **YouTube** and **Instagram** by signing in on their own page, with no key to paste. Google and Meta only sign people in to an app they know, so each needs an app of your own first: free, about ten minutes, done once, and Connections walks you through it. YouTube works from your own computer. Instagram needs the studio on a server with https, because Instagram fetches the video from it, and the account has to be a professional one. If that is more setup than you want, Buffer does the same job with one key. The studio does not log in to Instagram or YouTube with your password in a hidden browser. Both ban accounts for that.
 
 Nothing is ever posted unless you ask. The Post step shows exactly what goes where and waits for a yes. On the command line `rf publish <reel>` is a dry run and `--really` posts it. Scheduled reels go out by themselves only with `RF_AUTOPUBLISH=1` and the dashboard running.
 
@@ -121,4 +129,4 @@ One sidebar, one brand at a time or all of them together, and one big button: **
 
 ## More
 
-[How it works](docs/how-it-works.md) · [Pictures](docs/pictures.md) · [For a team](docs/server.md) · [reel.json format](docs/reel-json.md) · [What works, and the evidence](docs/patterns.md) · [Where the styles come from](docs/styles.md)
+[How it works](docs/how-it-works.md) · [Pictures](docs/pictures.md) · [Motion](docs/motion.md) · [For a team](docs/server.md) · [reel.json format](docs/reel-json.md) · [What works, and the evidence](docs/patterns.md) · [Where the styles come from](docs/styles.md)
