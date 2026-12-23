@@ -24,6 +24,8 @@ const ALIAS = { person: 'user', people: 'users', money: 'indian-rupee', dollar: 
 // "Truth *alone* wins": the starred words take the accent colour, whole phrases included
 export const starred = (s, color) => String(s).split(/(\*[^*]+\*)/).filter(Boolean).map((q) => (/^\*[^*]+\*$/.test(q) ? h('span', { style: { color } }, q.slice(1, -1)) : q));
 export const hasIcon = (n) => !!(picOf(n) || ICONS[n] || ICONS[ALIAS[n]]);
+// the shapes of a line icon, for anything that draws one on a canvas
+export const iconNodes = (n) => ICONS[n] || ICONS[ALIAS[n]] || null;
 // a picture from a pack, wherever it is asked for: art:emoji/hot-beverage. Ours come in the reel's own colours.
 export const artUrl = (id, P) => `/art/${id.slice(4).split('/').map(encodeURIComponent).join('/')}.svg${P && id.startsWith('art:ours/') ? `?${new URLSearchParams({ bg: P.bg, ink: P.ink, a: P.accent, b: P.accent2 })}` : ''}`;
 // a reel can ask for colour pictures in place of line icons: { "coffee": "art:emoji/hot-beverage" }

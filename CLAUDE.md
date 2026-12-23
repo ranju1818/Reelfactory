@@ -8,7 +8,7 @@ Start with the `reel` skill for any video request, or `reel-crew` to run the who
 - `bin/rf.mjs` commands. `lib/` everything Node does. `studio/` the dashboard.
 - `engine/` runs in the browser and draws one frame for any time `t`. `core/kit.js` is what scenes are built from.
 - `projects/<id>/` one brand: `project.json`, `notes.md`, `playbook.md`, `rulebook.json`, `ideas.json`, `media/`, `references/`, `reels/<reel>/` (`reel.json`, `scenes/`, `out/`). Not in git.
-- `docs/reel-json.md` the file format. `docs/pictures.md` the picture library, its licences, and how reels stay different. `docs/how-it-works.md` the pipeline.
+- `docs/reel-json.md` the file format. `docs/pictures.md` the picture library, its licences, and how reels stay different. `docs/motion.md` the motion library. `docs/how-it-works.md` the pipeline.
 
 ## Rules
 - Only facts in `project.json` go in a script. Never invent numbers, quotes, customers or features.

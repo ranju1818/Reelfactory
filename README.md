@@ -36,7 +36,7 @@ Four ways to drive it:
 
 Start from what you're making. There are 18 kinds of reel in five groups: products and business, teaching, opinion and people, yoga and spirituality, stories. Each has its beats, its pause, openings that suit it and three or four looks. `rf types` lists them. The shapes come from what worked on 19 channels, most of them Indian: [what we found, and how far to trust it](docs/patterns.md).
 
-Underneath are 34 styles, 25 ready looks that mix them, 18 ways to edit a talking video, 51 kinds of scene, a library of over 4,000 pictures, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf looks`, `rf edits` and `rf kinds` list them.
+Underneath are 34 styles, 25 ready looks that mix them, 18 ways to edit a talking video, 52 kinds of scene, a library of over 4,000 pictures, 26 pieces of motion drawn in code ([docs/motion.md](docs/motion.md)), and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf looks`, `rf edits` and `rf kinds` list them.
 
 ## Same brand, never the same reel twice
 
@@ -129,4 +129,4 @@ One sidebar, one brand at a time or all of them together, and one big button: **
 
 ## More
 
-[How it works](docs/how-it-works.md) · [Pictures](docs/pictures.md) · [For a team](docs/server.md) · [reel.json format](docs/reel-json.md) · [What works, and the evidence](docs/patterns.md) · [Where the styles come from](docs/styles.md)
+[How it works](docs/how-it-works.md) · [Pictures](docs/pictures.md) · [Motion](docs/motion.md) · [For a team](docs/server.md) · [reel.json format](docs/reel-json.md) · [What works, and the evidence](docs/patterns.md) · [Where the styles come from](docs/styles.md)

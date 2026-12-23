@@ -34,7 +34,7 @@ Anything drawn elsewhere goes through one reader (`engine/core/svg.js`) that kee
 
 ## Backdrops
 
-24 backdrops are drawn by code for each reel: kolam, jaali, ikat, contours, terrazzo, sun rays and so on. `"mix": {"background": "art:kolam:41"}` puts one behind a reel. The number is the seed: the same one always draws the same backdrop, and another gives another. They use the brand's colours, stay faint behind words, and only styles with a plain ground take them.
+33 backdrops are drawn by code for each reel: kolam, jaali, ikat, contours, terrazzo, sun rays and so on. Nine of them move, slowly: they are pieces of the [motion library](motion.md). `"mix": {"background": "art:kolam:41"}` puts one behind a reel. The number is the seed: the same one always draws the same backdrop, and another gives another. They use the brand's colours, stay faint behind words, and only styles with a plain ground take them.
 
 ## Why no two reels look the same
 
