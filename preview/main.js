@@ -5,7 +5,7 @@ reset(); try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (
 let tm = 0; const keep = () => { clearTimeout(tm); tm = 0; try { sessionStorage.setItem(KEY, JSON.stringify({ build: start['/build'], files: dump() })); } catch { /* full or blocked: edits last until reload */ } };
 watch(() => { clearTimeout(tm); tm = setTimeout(keep, 300); }); addEventListener('pagehide', () => { if (tm) keep(); });
 const here = 'This is the preview, so it has no', NO = [
-  [/\/voices\/install$/, 'The voices are installed in your own copy of the factory.'],
+  [/\/api\/(team|me)\b/, 'These people are made up. Letting real ones in needs your own copy on a server they can reach.'], [/\/voices\/install$/, 'The voices are installed in your own copy of the factory.'],
   [/\/render$/, `${here} renderer. The player here draws the same frames. To get an MP4, run the factory on your computer or server.`], [/\/reels\/[^/]+\/voice$|\/voice\/[^/]+$/, `${here} voice. Recording works when you run the factory yourself.`],
   [/\/takes\/|\/film$/, 'Filming works here, and nothing you filmed left this tab. Cutting it into a video needs your own copy of the factory.'],
   [/\/tight\/cut$/, 'You can hear it cut with Play it cut. Making the new file needs your own copy of the factory.'],

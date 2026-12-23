@@ -71,7 +71,7 @@ Nothing is ever posted unless you ask. `rf publish <reel>` is a dry run; `--real
 
 ## On a server
 
-`docker compose up -d --build` with `RF_PASSWORD` set, behind HTTPS. Projects live in the `projects` volume. Plan on 4 cores and 8 GB of memory. The writer inside the container needs `OPENAI_API_KEY`, because your Claude Code sign-in stays on your own machine. Behind a proxy such as Coolify, Traefik or Caddy, set `RF_PROXY=1` so wrong passwords are counted for each visitor and one person guessing can't lock you out. On a server shared with other apps, cap the container's processors and set `RF_WORKERS=2`.
+`docker compose up -d --build` with `RF_PASSWORD` set, behind HTTPS. Projects live in the `projects` volume. Plan on 4 cores and 8 GB of memory. The writer inside the container needs `OPENAI_API_KEY`, because your Claude Code sign-in stays on your own machine. Behind a proxy such as Coolify, Traefik or Caddy, set `RF_PROXY=1` so wrong passwords are counted for each visitor and one person guessing can't lock you out. On a server shared with other apps, cap the container's processors and set `RF_WORKERS=2`. For a team with their own sign-ins and their own Claude, ChatGPT or Codex, see [docs/server.md](docs/server.md).
 
 ## Film it on your phone
 

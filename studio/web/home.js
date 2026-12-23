@@ -3,14 +3,14 @@ export const makeHome = (X) => {
   const { h, ic, say, api, act, select, go, to, at, many, tag, thumb, stage1, short, net, styleName } = X, DAY = 864e5;
   const RANK = { failed: 0, broken: 0, ready: 1, script: 2 };
   // what a reel needs from you, and the page that does it
-  const needs = (r) => { const s = r.stage || {}, posts = Object.values(r.posts || {}); switch (s.id) {
+  const needs = (r) => { const s = r.stage || {}, posts = Object.values(r.posts || {}); if (r.asked) return [`${r.asked.by} asks to post this${r.asked.at ? `, ${X.dayName(r.asked.at).toLowerCase()} at ${X.clockOf(r.asked.at)}` : ' now'}.`, 'Look and decide', 'post']; switch (s.id) {
     case 'failed': return [s.why || 'It did not go out.', 'See what happened', 'post', posts.filter((p) => p.state === 'failed').map((p) => p.service)];
     case 'broken': return ['Its file can’t be read.', 'Open it', '']; case 'ready': return s.plan ? [`Planned for ${X.dayName(s.plan)}, not sent anywhere yet.`, 'Post it', 'post'] : ['The video is made.', 'Watch and post', 'post'];
     default: return s.changed ? ['Something changed after the video was made.', 'Make it again', 'video'] : s.fix ? ['The checks found something to fix.', 'See what', 'video'] : r.hook ? [`“${r.hook.replace(/\*/g, '')}”`, 'Read the script', 'script'] : ['The script is written.', 'Read the script', 'script']; } };
   const row = (pic, name, line, extra, link) => h('li.need', pic, h('div.need-t', h('b', name), h('p.small.soft', line)), extra, link);
 
   function waiting(L, A) {
-    const drops = new Map(), out = []; for (const r of L) { if (r.status === 'spare' || !(r.stage?.id in RANK)) continue; if (r.drop && r.status !== 'draft') { const k = `${r.brand}/${r.drop}`; if (!drops.has(k)) { drops.set(k, []); out.push({ rank: 2, when: r.updated || r.created || '', drop: drops.get(k) }); } drops.get(k).push(r); } else out.push({ rank: RANK[r.stage.id], when: r.updated || r.created || '', r }); }
+    const drops = new Map(), out = []; for (const r of L) { if (r.status === 'spare' || !(r.stage?.id in RANK)) continue; if (r.asked) { if (X.can(3)) out.push({ rank: 0, when: r.asked.on, r }); continue; } if (r.drop && r.status !== 'draft') { const k = `${r.brand}/${r.drop}`; if (!drops.has(k)) { drops.set(k, []); out.push({ rank: 2, when: r.updated || r.created || '', drop: drops.get(k) }); } drops.get(k).push(r); } else out.push({ rank: RANK[r.stage.id], when: r.updated || r.created || '', r }); }
     out.sort((a, b) => a.rank - b.rank || String(b.when).localeCompare(a.when)); const off = A.filter((a) => a.off), all = off.length + out.length;
     const rows = [...off.map((a) => row(h('span.thumb.icon', net(a.service, { quiet: true })), `${a.network}, ${a.name}`, a.off === 'locked' ? 'Buffer has locked this account. Nothing can go out until it is unlocked.' : 'Signed out. Nothing can go out until you sign in again.', h('span.badge.bad', 'Not connected'), h('a.btn', { href: to('connections') }, 'Reconnect'))),
       ...out.slice(0, Math.max(3, 6 - off.length)).map((x) => { if (x.drop?.length > 1) { const r = x.drop[0]; return row(thumb(r), r.angle ? r.title : `Versions of ${r.title}`, [tag(r), `${x.drop.length} versions of one idea. Pick the one you would post.`], h('span.badge.hot', 'Pick one'), h('a.btn', { href: `#/${r.brand}/drop/${r.drop}` }, 'Compare them')); }
@@ -39,6 +39,6 @@ export const makeHome = (X) => {
     const B = X.create.box({ label: 'Your idea' }), pickB = X.ALL ? select(forB, X.ST.projects.map((p) => [p.id, p.name]), (v) => { forB = v; }, { 'aria-label': 'For which brand' }) : null; B.foot.append(...[pickB, h('button.btn.hot', 'Continue')].filter(Boolean)); X.setClean(B.stop);
     const send = h('form.start', { onsubmit: act(async () => { if (!B.text && !B.file) { B.t.focus(); throw new Error('Type an idea first. One sentence is enough.'); } X.create.pass({ text: B.text, file: B.file, sent: true }); go(`/${P?.project.id || forB}/create`); }) }, h('h1', 'What’s the next reel about?'), B.el);
     const late = X.ALL ? null : X.series.dueNow(); void many; void say; void DAY;
-    return h('div.home', send, ...[L.length || A.some((a) => a.off) ? waiting(L, A) : null, !X.ALL && !L.some((r) => r.stage?.id === 'posted') && (!A.length || !L.length) ? begin(A) : null, late, week(L), worked(R)].filter(Boolean));
+    return h('div.home', X.can(2) ? send : h('h1', 'Home'), ...[X.can(2) && (L.length || A.some((a) => a.off) ? waiting(L, A) : null) || null, X.can(4) && !X.ALL && !L.some((r) => r.stage?.id === 'posted') && (!A.length || !L.length) ? begin(A) : null, late, week(L), worked(R)].filter(Boolean));
   };
 };
