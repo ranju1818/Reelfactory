@@ -7,7 +7,7 @@ Start with the `reel` skill for any video request. `node bin/rf.mjs help` lists 
 ## Map
 - `bin/rf.mjs` commands. `lib/` everything Node does. `studio/` the dashboard.
 - `engine/` runs in the browser and draws one frame for any time `t`. `core/kit.js` is what scenes are built from.
-- `projects/<id>/` one brand: `project.json`, `notes.md`, `playbook.md`, `ideas.json`, `media/`, `references/`, `reels/<reel>/` (`reel.json`, `scenes/`, `out/`). Not in git.
+- `projects/<id>/` one brand: `project.json`, `notes.md`, `playbook.md`, `rulebook.json`, `ideas.json`, `media/`, `references/`, `reels/<reel>/` (`reel.json`, `scenes/`, `out/`). Not in git.
 - `docs/reel-json.md` the file format. `docs/how-it-works.md` the pipeline.
 
 ## Rules

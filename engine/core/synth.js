@@ -53,7 +53,9 @@ const KIT = { // 16 steps per bar
   soft: { kick: 'x.......x.......', rim: '....x.......x...', shaker: '..x...x...x...x.' }, pulse: { kick: 'x...x...x...x...', hat: '..x...x...x...x.', rim: '............x...' }, house: { kick: 'x...x...x...x...', clap: '....x.......x...', hat: '..x...x...x...x.', shaker: 'xxxxxxxxxxxxxxxx' }, folk: { kick: 'x.....x...x.....', shaker: 'x.x.x.x.x.x.x.x.', clap: '....x.......x...' }, dhol: { dhB: 'x.....x.x.....x.', dhT: '...x.x....xx.x..', clap: '....x.......x...', shaker: '..x...x...x...x.' }, none: {},
 };
 // cues = scene start times: the arrangement grows with the story and opens up again at the end
-export function renderMusic({ bpm = 104, kit = 'soft', lead = 'keys', mood = 'bright' } = {}, dur, cuts = []) {
+// The music holds its breath: out in 70 ms, back on the beat in 15.
+export function hush(ch, stops = []) { for (const [a, b] of stops) for (const x of ch) { const p = Math.round(a * SR), q = Math.round(b * SR), o = 0.07 * SR, n = 0.015 * SR; for (let i = Math.max(0, p); i < q && i < x.length; i++) x[i] *= Math.max(0, 1 - (i - p) / o, 1 - (q - i) / n); } return ch; }
+export function renderMusic({ bpm = 104, kit = 'soft', lead = 'keys', mood = 'bright' } = {}, dur, cuts = [], { stops = [], loop = false } = {}) {
   seed = 11; const L = new Float32Array(Math.ceil(dur * SR)), R = new Float32Array(L.length), put = (b, t, g, pan = 0) => { const a = Math.round(t * SR), l = g * Math.cos(((pan + 1) * Math.PI) / 4) * 1.2, r = g * Math.sin(((pan + 1) * Math.PI) / 4) * 1.2; for (let i = 0; i < b.length && a + i < L.length; i++) if (a + i >= 0) { L[a + i] += b[i] * l; R[a + i] += b[i] * r; } };
   const beat = 60 / bpm, bar = beat * 4, st = beat / 4, pr = PROG[mood] || PROG.bright, K = KIT[kit] || {}, d = {}; for (const k in DR) d[k] = normPeak(DR[k]()); const inst = LEAD[lead] || LEAD.keys, memo = {}, note = (m, s) => (memo[`${m}:${s}`] ||= normPeak(inst(N(m), s))), bars = Math.ceil(dur / bar), last = cuts.at(-1) ?? dur * 0.8, first = cuts[1] ?? bar;
   for (let b = 0; b < bars; b++) {
@@ -63,5 +65,5 @@ export function renderMusic({ bpm = 104, kit = 'soft', lead = 'keys', mood = 'br
     const arp = kit === 'none' ? [[0, 0], [6, 2], [10, 1]] : [[0, 0], [3, 2], [6, 1], [8, 3], [11, 2], [14, 1]]; for (const [q, n] of arp) if (!(b % 4 === 3 && q > 11)) put(note(ch[n] + 12, Math.min(1.4, beat * 2)), t0 + q * st, (q % 8 ? 0.13 : 0.18) * lvl, n % 2 ? 0.35 : -0.35);
     if (b >= (dur < 14 ? 0 : 1)) for (const [k, pat] of Object.entries(K)) for (let q = 0; q < 16; q++) if (pat[q] === 'x' && !(lvl < 0.8 && t0 > last && (k === 'clap' || k === 'hat'))) put(d[k], t0 + q * st + (q % 2 ? st * 0.08 : 0), { kick: 0.42, snare: 0.24, clap: 0.17, hat: 0.1, shaker: 0.055, rim: 0.12, dhB: 0.42, dhT: 0.2 }[k] * lvl * (k === 'shaker' && q % 4 ? 0.7 : 1), { hat: 0.3, shaker: -0.3, dhT: 0.2, rim: 0.25 }[k] || 0);
   }
-  const f = Math.round(0.7 * SR); for (let i = 0; i < f && i < L.length; i++) { const k = i / f; L[L.length - 1 - i] *= k; R[R.length - 1 - i] *= k; } return [L, R];
+  hush([L, R], stops); const f = Math.round((loop ? 0.04 : 0.7) * SR); for (let i = 0; i < f && i < L.length; i++) { const k = i / f; L[L.length - 1 - i] *= k; R[R.length - 1 - i] *= k; } return [L, R];
 }

@@ -1,7 +1,7 @@
 {
   "name": "reelfactory-studio",
   "version": "1.0.0",
-  "description": "Local-first reel factory: idea to finished, checked, captioned vertical video. 30 styles, faceless, presenter and face modes.",
+  "description": "Local-first reel factory: idea to finished, checked, captioned vertical video. 34 styles, faceless, presenter and face modes.",
   "type": "module",
   "private": true,
   "engines": {
@@ -31,7 +31,10 @@
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/noto-sans-devanagari": "^5.3.2",
     "@fontsource/noto-sans-kannada": "^5.3.1",
+    "@fontsource/noto-sans-tamil": "^5.3.1",
+    "@fontsource/noto-sans-telugu": "^5.3.1",
     "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/tiro-devanagari-sanskrit": "^5.3.1",
     "@fontsource/vt323": "^5.3.1",
     "@mediapipe/selfie_segmentation": "^0.1.1675465747",
     "lucide-static": "^1.95.0",

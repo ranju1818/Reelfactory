@@ -1,9 +1,11 @@
 // The scene kit. Every scene gets a ctx: space, palette, words, timeline, sound and style-aware building blocks.
 import { rgb, contrast } from './brand.js';
-import { h, path, icon, fmt, alpha, mix, fitText, hasIcon } from './dom.js';
+import { h, path, icon, fmt, alpha, mix, fitText, hasIcon, starred } from './dom.js';
 import { Timeline, clamp, lerp, seg, hash, noise, ease, apply } from './time.js';
 import { findCue, norm } from './cues.js';
 
+// The tones of a drawn app window. They belong to the screen being shown, so they stay the same in every style.
+export const UI = { dots: ['#ff5f57', '#febc2e', '#28c840'], light: { bg: '#f7f7f5', bar: '#efefec', field: '#ffffff', ink: '#17181b', mute: '#6d6f76', line: '#e2e2de' }, dark: { bg: '#17181b', bar: '#222328', field: '#26272c', ink: '#f1f1ee', mute: '#9a9ca4', line: '#3a3b42' } };
 // Entrances. Styles choose one by name; a scene can force another.
 export const ENTER = {
   blur: (c, el, t, d) => c.tl.to(el, { o: [0, 1], blur: [16, 0], y: [22, 0] }, t, d, 'out'),
@@ -24,6 +26,7 @@ export const ENTER = {
   puff: (c, el, t, d) => c.tl.to(el, { o: [0, 1] }, t, 0.08).to(el, { sx: [0.4, 1], sy: [0.1, 1], y: [120, 0] }, t, d, 'wobble'),
   cutout: (c, el, t, d) => c.tl.to(el, { o: [0, 1] }, t, 0.02).to(el, { y: [-340, 0], r: [24 * (hash(t * 7) - 0.5) + 14, 0], s: [1.2, 1] }, t, d, 'back'),
   fade: (c, el, t, d) => c.tl.to(el, { o: [0, 1] }, t, d),
+  settle: (c, el, t, d) => c.tl.to(el, { o: [0, 1] }, t, Math.min(0.12, d * 0.25)).to(el, { y: [26, 0], s: [0.94, 1] }, t, d, 'outQuart'),
 };
 
 export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, index, total, media, reel, project, sfxBus, format }) {
@@ -64,7 +67,7 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
     // --- blocks ---
     card: (style = {}, ...kids) => h('div.card', { style: { padding: 34, ...style } }, ...kids),
     label: (t, style) => h('div.label', { style }, t),
-    big: (t, size = 160, style) => h('div.big', { style: { fontSize: size, ...style } }, t),
+    big: (t, size = 160, style) => h('div.big', { style: { fontSize: size, ...style } }, typeof t === 'string' ? starred(t, P.accent) : t), starred: (t, color = P.accent) => starred(t, color),
     pill: (t, style) => h('div.pill', { style }, t),
     badge(name, size = 110, o = {}) { return h('div.center', { style: { width: size, height: size, borderRadius: S.id === 'swiss' || S.id === 'kinetic' ? 0 : ['glass', 'clay', 'launch3d', 'minimal', 'storybook'].includes(S.id) ? size * 0.3 : size / 2, background: o.bg || P.accent, color: o.color || P.accentInk, flex: 'none', border: ['storybook', 'popbold'].includes(S.id) ? `6px solid ${P.line}` : 'none', boxShadow: S.id === 'clay' ? `inset 0 -10px 16px -6px rgba(0,0,0,.25),inset 0 10px 14px -6px rgba(255,255,255,.6)` : 'none' } }, icon(name, size * 0.54, 'currentColor', 2.2)); },
     // rolling digits
@@ -95,15 +98,15 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
       el.screen = screen; el.k = k; el.hgt = hgt; return el;
     },
     window(kids, { title = '', url, w = W, hgt = 560, dark = false } = {}) {
-      const bar = dark ? '#1b1f28' : mix(P.card, P.ink, 0.06);
-      const el = h('div.card', { style: { width: w, height: hgt, overflow: 'hidden', padding: 0, background: dark ? '#0d1016' : '#ffffff', color: dark ? '#e8edf4' : '#14161a', ...(S.id === 'minimal' ? { boxShadow: `0 0 0 3px ${alpha(P.ink, 0.1)},0 40px 70px -40px rgba(20,40,90,.4)` } : {}) } }, h('div.row', { style: { height: 70, padding: '0 26px', gap: 12, background: dark ? '#1b1f28' : '#eceef2' } }, ['#ff5f57', '#febc2e', '#28c840'].map((c) => h('div', { style: { width: 20, height: 20, borderRadius: 20, background: c } })), h('div', { style: { flex: 1, marginLeft: 16, height: 44, borderRadius: 12, background: url ? (dark ? '#0d1016' : '#fff') : 'transparent', display: 'flex', alignItems: 'center', justifyContent: url ? 'flex-start' : 'center', padding: '0 20px', fontSize: 25, color: dark ? '#9aa4b4' : '#5b6270', fontFamily: "'Inter Variable'", whiteSpace: 'nowrap', overflow: 'hidden' } }, url || title)), h('div', { style: { position: 'relative', height: hgt - 70 } }, kids));
-      void bar; return el;
+      const T = S.ui ? UI[dark ? 'dark' : 'light'] : dark ? { bg: '#0d1016', bar: '#1b1f28', field: '#0d1016', ink: '#e8edf4', mute: '#9aa4b4' } : { bg: '#ffffff', bar: '#eceef2', field: '#ffffff', ink: '#14161a', mute: '#5b6270' };
+      const el = h('div.card', { style: { width: w, height: hgt, overflow: 'hidden', padding: 0, background: dark || !S.ui ? T.bg : T.field, color: T.ink, ...(S.ui ? { boxShadow: '0 44px 80px -40px rgba(0,0,0,.62),0 10px 26px -14px rgba(0,0,0,.4)' } : S.id === 'minimal' ? { boxShadow: `0 0 0 3px ${alpha(P.ink, 0.1)},0 40px 70px -40px rgba(20,40,90,.4)` } : {}) } }, h('div.row', { style: { position: 'relative', height: 70, padding: '0 26px', gap: 12, background: T.bar } }, UI.dots.map((c) => h('div', { style: { width: 20, height: 20, borderRadius: 20, background: c } })), h('div', { style: { ...(url ? { flex: 1, marginLeft: 16, background: T.field } : { position: 'absolute', left: 130, right: 130, top: 13 }), height: 44, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: url ? 'flex-start' : 'center', padding: '0 20px', fontSize: 25, fontWeight: url ? 450 : 600, color: T.mute, fontFamily: "'Inter Variable'", whiteSpace: 'nowrap', overflow: 'hidden' } }, url || title)), h('div', { style: { position: 'relative', height: hgt - 70 } }, kids));
+      return el;
     },
-    cursor(t0, from, to, clickAt) {
+    cursor(t0, from, to, clickAt, leave = S.ui) {
       const el = h('svg.abs', { viewBox: '0 0 32 32', width: 76, style: { left: 0, top: 0, zIndex: 40, filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.35))' } }, path('M6 3l19 13-9 1.6L11.5 26z', { fill: '#fff', stroke: '#111', 'stroke-width': 1.8 }));
       const ring = h('div.abs', { style: { width: 120, height: 120, borderRadius: 120, border: `8px solid ${P.accent}`, left: -46, top: -50, zIndex: 39 } });
       root.append(el, h('div.abs', { style: { left: to[0], top: to[1], zIndex: 39 } }, ring));
-      ups.push((t) => { const k = ease.inOut(clamp((t - t0) / Math.max(0.2, clickAt - t0))), c = clamp(1 - Math.abs(t - clickAt - 0.05) / 0.1); apply(el, { x: lerp(from[0], to[0], k), y: lerp(from[1], to[1], k) - Math.sin(k * Math.PI) * 40, s: 1 - 0.2 * c, o: clamp((t - t0 + 0.1) / 0.15) }); const q = clamp((t - clickAt) / 0.5); apply(ring, { s: 0.2 + 1.3 * ease.out(q), o: q > 0 && q < 1 ? 1 - q : 0 }); });
+      ups.push((t) => { const k = ease.inOut(clamp((t - t0) / Math.max(0.2, clickAt - t0))), c = clamp(1 - Math.abs(t - clickAt - 0.05) / 0.1); apply(el, { x: lerp(from[0], to[0], k), y: lerp(from[1], to[1], k) - Math.sin(k * Math.PI) * 40, s: 1 - 0.2 * c, o: clamp((t - t0 + 0.1) / 0.15) * (leave ? 1 - clamp((t - clickAt - 0.45) / 0.2) : 1) }); const q = clamp((t - clickAt) / 0.5); apply(ring, { s: 0.2 + 1.3 * ease.out(q), o: q > 0 && q < 1 ? 1 - q : 0 }); });
       ctx.sfx('click', clickAt, 1); return el;
     },
     stamp(text, t, { size = 96, r = -8, color = P.accent, fill = true } = {}) {

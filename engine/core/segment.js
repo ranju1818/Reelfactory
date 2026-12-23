@@ -24,4 +24,17 @@ export async function head(src) {
   const h = Math.min(H - top, Math.max(m * 1.2, Math.min(end ? end - top : m * 1.3, m * 1.4))), use = rows.slice(top, Math.round(top + h)).filter(([n]) => n); // a head is always taller than it is wide
   return { x: use.reduce((a, q) => a + q[1], 0) / use.length / W, top: top / H, h: h / H };
 }
+// What a frame is made of: how much of it is a person, where the head is, and a straight edge right across it with the person all on one side.
+// fresh: how much of the picture around the person is new since the frame before.
+let cells0 = null;
+export async function layoutIn(src, first) {
+  const { W, H, d } = await look(src, 180), c = canvas('in', W, H).getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, on = new Array(H).fill(0); let sum = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d.data[(y * W + x) * 4 + 3] > 140) { on[y]++; sum++; }
+  const share = sum / (W * H), N = 20, bw = Math.floor(W / N), mean = (y, b) => { const o = [0, 0, 0]; for (let x = b * bw; x < (b + 1) * bw; x++) for (let k = 0; k < 3; k++) o[k] += c[(y * W + x) * 4 + k]; return o.map((v) => v / bw); };
+  let seam = null, best = 0; for (let y = Math.round(H * 0.2); y < H * 0.82; y++) { let hit = 0; for (let b = 0; b < N; b++) { const p = mean(y - 2, b), q = mean(y + 2, b); if (Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) > 26) hit++; } if (hit > best) { best = hit; seam = y; } }
+  const above = seam ? on.slice(0, seam).reduce((a, b) => a + b, 0) / Math.max(1, sum) : 0, side = best >= N * 0.8 && share > 0.02 ? (above < 0.1 ? 'below' : above > 0.9 ? 'above' : null) : null, hd = share > 0.02 ? await head(src) : null;
+  const nx = 18, ny = 32, cells = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x0 = Math.floor((i * W) / nx), x1 = Math.floor(((i + 1) * W) / nx), y0 = Math.floor((j * H) / ny), y1 = Math.floor(((j + 1) * H) / ny); let r = 0, g = 0, b = 0, me = 0, n = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const k = (y * W + x) * 4; r += c[k]; g += c[k + 1]; b += c[k + 2]; if (d.data[k + 3] > 60) me++; n++; } cells.push(me > n * 0.1 ? null : [r / n, g / n, b / n]); }
+  let both = 0, moved = 0; if (!first && cells0) cells.forEach((q, i) => { const o = cells0[i]; if (!q || !o) return; both++; if (Math.hypot(q[0] - o[0], q[1] - o[1], q[2] - o[2]) > 40) moved++; }); const fresh = first || !cells0 ? null : +(moved / Math.max(1, both)).toFixed(3); cells0 = cells;
+  return { share: +share.toFixed(3), fresh, seam: side ? +(seam / H).toFixed(3) : null, side, head: hd };
+}
 export const middle = (L) => { if (L.length < 2) return null; const o = {}; for (const k of ['x', 'top', 'h']) o[k] = +L.map((q) => q[k]).sort((a, b) => a - b)[L.length >> 1].toFixed(3); return o; };

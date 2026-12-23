@@ -1,4 +1,4 @@
-// 31 style packs. A style is: palette + type + surface CSS + caption behaviour + motion personality + transition + background + sound.
+// 34 style packs. A style is: palette + type + surface CSS + caption behaviour + motion personality + transition + background + sound.
 // Scenes never hard-code a look: they use the classes (.card .big .label .body .pill .stamp) and ctx.enter(), and the style decides.
 import { BACKGROUNDS } from './backgrounds.js';
 
@@ -197,20 +197,39 @@ export const STYLES = [
     palettes: { main: p('#f3e7cb', '#e6d3a8', '#1b2038', '#6d6a66', '#fbf4e2', '#1b2038', '#1b2038', '#b8311d', '#ffffff', '#1f4e86'), invert: p('#1f3f70', '#17315c', '#f7efd9', '#b4c4d6', '#fbf4e2', '#1b2038', '#1b2038', '#ffb27d', '#2a1020', '#f7efd9') },
     caption: cap({ weight: 700, rest: 700, dim: false, serif: true, size: 92 }), motion: mo({ enter: 'draw', dur: 0.7, ease: 'inOut' }), transition: 'wipe', bg: 'none', world: 'backdrop', back: { id: 'woodblock', n: 48, fps: 12, veil: 0.42, mid: 1 },
     css: HALO + '.card{border-width:5px;border-radius:2px;box-shadow:12px 12px 0 #d8432c,0 0 0 5px #fbf4e2}.big{font-weight:400;letter-spacing:-.02em}.pill{border-radius:3px}', music: { bpm: 76, kit: 'soft', lead: 'string', mood: 'focus' }, sfx: { enter: 'paper', big: 'boom' } },
+
+  // Three looks drawn for a kind of content: folk tales, quiet practice, and one product feature at a time.
+  { id: 'shadow', name: 'Shadow Theatre', from: 'Drawn here, after Andhra leather puppets', good: 'Folk tales, mythology, festivals, animated stories', line: 'A lamp behind a cotton screen. Leather figures walk in on rods and act.',
+    fonts: { display: F.frau, body: F.fig, accent: F.frau, label: F.fig },
+    palettes: { main: p('#f1b765', '#cf7f2e', '#2a0f07', '#6b3513', '#ffe9c2', '#2a0f07', '#2a0f07', '#96200f', '#fff1d6', '#0f5c52', '#1f6b3a', '#96200f'), invert: p('#2a100c', '#170706', '#ffe2b0', '#c79a66', '#ffe9c2', '#2a0f07', '#e79a3f', '#f3a53c', '#2a0f07', '#7fc4ae') },
+    caption: cap({ weight: 700, rest: 700, dim: false, size: 72, enter: 'rise' }), motion: mo({ enter: 'rise', dur: 0.75, ease: 'outQuart', float: 5 }), transition: 'dissolve', bg: 'cloth',
+    css: '.card{border-width:5px;border-radius:10px;box-shadow:0 26px 34px -16px rgba(60,20,0,.55)}.big{font-weight:700;letter-spacing:-.03em}.pill{border-radius:10px}', music: { bpm: 84, kit: 'dhol', lead: 'santoor', mood: 'dark' }, sfx: { enter: 'air', big: 'boom' } },
+
+  { id: 'dawn', name: 'First Light', from: 'Drawn here', good: 'Yoga, breath, prayer, sleep, slow advice', line: 'One long sunrise over water. Nothing hurries.',
+    fonts: { display: F.serif, body: F.fig, accent: F.serif, label: F.fig },
+    palettes: { main: p('#e9d9cf', '#f0b993', '#33211f', '#7a5a52', '#fff8f1', '#33211f', 'transparent', '#a33f22', '#fff8f1', '#4d6a5b'), invert: p('#22283f', '#4b4163', '#fbeee2', '#b9b2cb', '#fff3e8', '#2a2437', 'transparent', '#ffb98a', '#33190f', '#a9cdbd') },
+    caption: cap({ weight: 560, rest: 560, dim: false, size: 66, emph: 'serif', enter: 'blur' }), motion: mo({ enter: 'develop', dur: 1.1, ease: 'out', float: 5, push: 0.02 }), transition: 'dissolve', bg: 'sunrise', handle: 'top',
+    css: '.card{border-radius:40px;box-shadow:0 40px 70px -34px rgba(110,50,30,.45)}.big{font-weight:400;letter-spacing:-.02em;line-height:1}.label{letter-spacing:.03em;text-transform:none;font-size:34px}.pill{font-weight:600}', music: { bpm: 60, kit: 'none', lead: 'string', mood: 'focus' }, sfx: { enter: 'air', big: 'air' } },
+
+  { id: 'showcase', name: 'Showcase', from: 'Drawn here', good: 'One feature at a time, app launches, how it works', line: 'Your product on a clean set, lit from one side. One feature, one move.',
+    fonts: { display: F.fig, body: F.fig, accent: F.fig, label: F.fig },
+    palettes: { main: p('#d3dfe5', '#aebfc9', '#0e1c23', '#4a5f6a', '#ffffff', '#0e1c23', 'transparent', '#b93c14', '#ffffff', '#0d6464'), invert: p('#b93c14', '#8f2b0c', '#ffffff', '#ffd9cb', '#ffffff', '#0e1c23', 'transparent', '#fff0d2', '#5a1a05', '#ffffff') },
+    caption: cap({ weight: 760, rest: 520, size: 66 }), motion: mo({ enter: 'rise', dur: 0.65, ease: 'outQuart', float: 4, push: 0.045 }), transition: 'pan', bg: 'sidelight',
+    css: '.card{border-radius:28px;box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 50px 70px -34px rgba(14,28,35,.45),0 8px 16px -8px rgba(14,28,35,.18)}.big{font-weight:800;letter-spacing:-.05em}.pill{border-radius:18px}', music: { bpm: 106, kit: 'soft', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'air', big: 'thud' } },
 ];
 for (const s of STYLES) s.background = BACKGROUNDS[s.bg];
 export const styleById = (id) => STYLES.find((s) => s.id === id) || STYLES[0];
 
 export const BASE_CSS = `
 .rf,.rf *{box-sizing:border-box;margin:0}
-.rf{position:absolute;left:0;top:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--f-body),'Noto Sans Devanagari','Noto Sans Kannada',sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;font-optical-sizing:auto}
+.rf{position:absolute;left:0;top:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--f-body),'Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Tamil','Noto Sans Telugu',sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;font-optical-sizing:auto}
 .layer{position:absolute;inset:0}.scene{position:absolute;inset:0;will-change:transform,opacity}
 .stage{position:absolute;perspective:1900px}.world{position:absolute;inset:0;transform-style:preserve-3d}
 .abs{position:absolute}.center{display:flex;align-items:center;justify-content:center}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}
 .card,.pill,.phone{text-shadow:none}
 .card{position:relative;background:var(--card);color:var(--card-ink);border:0 solid var(--line)}
-.big{word-spacing:.09em;font-family:var(--f-display),'Noto Sans Devanagari','Noto Sans Kannada',sans-serif;line-height:.95}
-.label{font-family:var(--f-label),'Noto Sans Kannada','Noto Sans Devanagari',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-size:28px;line-height:1.2;color:var(--mute)}
+.big{word-spacing:.09em;font-family:var(--f-display),'Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Tamil','Noto Sans Telugu',sans-serif;line-height:.95}
+.label{font-family:var(--f-label),'Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Tamil','Noto Sans Telugu',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-size:28px;line-height:1.2;color:var(--mute)}
 .card .label{color:color-mix(in srgb,var(--card-ink) 58%,transparent)}
 .body{font-size:40px;line-height:1.22}
 .pill{display:inline-flex;align-items:center;gap:14px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:14px 30px;font-weight:700;font-size:34px;white-space:nowrap;line-height:1.1}

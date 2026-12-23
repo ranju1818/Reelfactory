@@ -22,7 +22,8 @@ projects/<brand>/
   playbook.md     what results have shown
   ideas.json
   media/          photos, clips, screens, logo, songs
-  references/     videos taken apart
+  references/     videos taken apart, marked good or bad
+  rulebook.json   the rules those videos and your answers add up to, also as rulebook.md
   reels/<reel>/
     reel.json     the whole reel
     scenes/*.js   custom scenes, if any
@@ -33,13 +34,18 @@ projects/<brand>/
 ## Limits worth knowing
 
 - Presenters are drawn. There is no photoreal avatar and no voice cloning built in. A cloned voice works through ElevenLabs.
-- Face mode does not cut "um"s or bad takes out of your video. Trim it first.
+- Cutting a recording tight finds pauses over half a second, ums, and a line said again straight after. It doesn't judge a take: a line you said well once and badly ten seconds later is yours to choose.
 - The interface text in scenes covers Latin, Hindi and Kannada scripts. Others need a font added in `lib/web.js`.
 - Generated music is simple. For a real track, put a file you have rights to in `media/` and set `"music": {"file": "song.mp3"}`.
 - Instagram needs a professional account and a token from your own Meta app. Meta reviews apps that post for other people's accounts.
 
 ## The parts behind the dashboard
 
+- **Kinds of reel** (`lib/types.js`). Each has beats with seconds, openings, looks, and where the silence goes. The writer gets the shape, `shape()` puts the pause and the loop in, and an example of each (`lib/type-samples.js`) plays on the Styles page. Lines that still hold the example's words are pointed out before you render.
+- **Looks** (`engine/ready.js`, `engine/styles/mix.js`, `lib/looks.js`). A look names a style for the whole reel and, if it likes, another for the opening, the showing, the proof and the ask. A mix borrows one part of a style: type, colours, motion, captions, background or scene change. Putting a look on copies it into `reel.json`, so changing the look later never changes a reel you already made.
+- **The playground** (`studio/web/play.js`). The player takes new looks while it runs (`wear`), so nothing reloads and both players stay in step.
+- **Series** (`series` in `project.json`). Name, kind, look, length and rhythm. The next part takes the next number.
+- **Films** (`engine/core/film.js`, `engine/world/backdrop.js`). `film.js` decides whether the film or the content is the picture, and keeps words above the subject. The subject's own outline is a mask per frame in `engine/backdrops/<film>/m/`, made by `scripts/mattes.mjs`.
 - **Drafts** (`drafts` in `lib/brain.js`). One idea, three openings with different angles and looks. The first look is the project's own, the rest follow the taste order.
 - **Taste** (`lib/taste.js`). Each pick moves a score for the style and for what it is made of: light or dark, calm or fast, flat or 3D. The writer gets one line about it.
 - **Filming** (`studio/web/film.js`, `engine/stage.js`, `engine/core/takes.js`, `lib/takes.js`). The player gets the camera as its video and waits at the end of each line until you have said it. Each line is its own take, trimmed to the voice. The server re-times the takes to 30 frames a second and joins them, and the known line times are used when there is no listener.
@@ -47,4 +53,6 @@ projects/<brand>/
 - **Make my video** (`lib/make.js`, `lib/versions.js`, `studio/web/video.js`). One job from takes or script to file, with one progress number. The finished file is always `out/reel.mp4`, and the one before it becomes `version-1.mp4`. Stopping or failing leaves the last one in place.
 - **On the wifi** (`lib/phone.js`). `rf phone` runs the normal studio on `localhost` and the same one over https on this computer's wifi address, always with a password. The printed code signs a phone in for ten minutes after it appears.
 - **Pointing** (`engine/point.js`, `lib/tell.js`). The player finds which field of `reel.json` drew the thing under your finger. Plain requests are handled by rules; the rest goes to the writer, one scene at a time, and is thrown away if the scene would break.
+- **Cutting it tight** (`lib/tight.js`, `studio/web/tight.js`). A listener that hears a whole file tidies up as it writes, so false starts vanish from its text. This one plays each phrase to it alone, sets what it heard against how loud each hundredth of a second is, and lists what it would take out. Close matches are listed, not ticked. The cut lands on whole frames for picture and sound together, in a new file. The joins go into `reel.json` as `face.cuts`, and the player sits a little closer on every other piece, so a jump reads as a cut.
+- **The rule book** (`lib/references.js`, `lib/rulebook.js`, `studio/web/rules.js`). Every video you mark is measured the same way. A rule is written only where most of the loved ones agree, an answer of yours beats a measurement, and a rule you wrote or removed stays that way when the book is made again. The writer reads it before every script, and the checks name the rule a reel breaks.
 - **Typing** (`line=` in `lib/play.js`). New reel lays out what you type while you type it. Nothing is saved.

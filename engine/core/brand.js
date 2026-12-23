@@ -6,12 +6,12 @@ export const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.m
 // moves a colour towards black or white until it reads on the background
 export function readable(c, bg, min = 3) { const to = lum(bg) > 0.35 ? [0, 0, 0] : [255, 255, 255]; let k = 0, x = c; while (contrast(x, bg) < min && k < 1) { k += 0.05; x = c.map((v, i) => v + (to[i] - v) * k); } return x; }
 // cardAccent: the accent, nudged until it reads on a card
-export const withCardAccent = (ps) => Object.fromEntries(Object.entries(ps).map(([k, p]) => { const a = rgb(p.accent), c = rgb(p.card) || rgb(p.bg); return [k, { ...p, cardAccent: a && c ? hex(readable(a, c, 3)) : p.accent }]; }));
+export const withCardAccent = (ps) => Object.fromEntries(Object.entries(ps).map(([k, p]) => { const a = rgb(p.brand || p.accent), c = rgb(p.card) || rgb(p.bg); return [k, { ...p, cardAccent: a && c ? hex(readable(a, c, 3)) : p.accent }]; }));
 export function brandPalettes(S, colors) {
-  const acc = rgb(colors?.accent), old = S.palettes.main.accent; if (!acc) return S.palettes;
+  const acc = rgb(colors?.accent), old = S.brand || S.palettes.main.accent; if (!acc) return S.palettes;
   const out = {};
   for (const [k, p] of Object.entries(S.palettes)) {
-    const q = { ...p }, bgWas = p.bg.toLowerCase() === old.toLowerCase();
+    const q = { ...p, ...(p.brand ? { brand: hex(acc) } : {}) }, bgWas = p.bg.toLowerCase() === old.toLowerCase();
     if (bgWas) { q.bg = hex(acc); q.bg2 = hex(acc.map((v) => v * 0.86)); const ink = contrast([255, 255, 255], acc) >= 3 ? [255, 255, 255] : [17, 17, 17]; q.ink = hex(ink); q.mute = hex(ink.map((v, i) => v * 0.82 + acc[i] * 0.18)); if (contrast(rgb(p.accent) || [0, 0, 0], acc) < 2.6) { q.accent = hex(ink); q.accentInk = hex(acc); } }
     else { const bg = rgb(p.bg), a = readable(acc, bg, 3); q.accent = hex(a); q.accentInk = contrast([255, 255, 255], a) >= 3 ? '#ffffff' : '#111111'; if (p.accent2.toLowerCase() === old.toLowerCase()) q.accent2 = q.accent; }
     out[k] = q;

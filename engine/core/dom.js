@@ -20,7 +20,9 @@ export const path = (d, a = {}) => h('path', { d, pathLength: 1, fill: 'none', '
 
 let ICONS = {};
 export async function loadIcons() { if (!Object.keys(ICONS).length) ICONS = await (await fetch('/vendor/lucide/icon-nodes.json')).json(); return ICONS; }
-const ALIAS = { person: 'user', people: 'users', money: 'indian-rupee', dollar: 'dollar-sign', rupee: 'indian-rupee', shop: 'store', time: 'clock', idea: 'lightbulb', script: 'file-text', video: 'clapperboard', chart: 'trending-up', post: 'send', food: 'utensils', phone: 'smartphone', ai: 'sparkles', love: 'heart', order: 'shopping-bag', table: 'armchair', kitchen: 'chef-hat', tick: 'check', cross: 'x', stock: 'package', bill: 'receipt', view: 'eye', comment: 'message-circle', music: 'headphones', sound: 'volume-2', home: 'house', edit: 'pen' };
+const ALIAS = { person: 'user', people: 'users', money: 'indian-rupee', dollar: 'dollar-sign', rupee: 'indian-rupee', shop: 'store', time: 'clock', idea: 'lightbulb', script: 'file-text', video: 'clapperboard', chart: 'trending-up', post: 'send', food: 'utensils', phone: 'smartphone', ai: 'sparkles', love: 'heart', order: 'shopping-bag', table: 'armchair', kitchen: 'chef-hat', tick: 'check', cross: 'x', stock: 'package', bill: 'receipt', view: 'eye', comment: 'message-circle', music: 'headphones', sound: 'volume-2', home: 'house', edit: 'pen', smile: 'face-slightly-smiling', laugh: 'face-grinning', frown: 'face-slightly-frowning', sad: 'face-slightly-frowning', meh: 'face-neutral', angry: 'face-angry', filter: 'funnel' };
+// "Truth *alone* wins": the starred words take the accent colour, whole phrases included
+export const starred = (s, color) => String(s).split(/(\*[^*]+\*)/).filter(Boolean).map((q) => (/^\*[^*]+\*$/.test(q) ? h('span', { style: { color } }, q.slice(1, -1)) : q));
 export const hasIcon = (n) => !!(ICONS[n] || ICONS[ALIAS[n]]);
 export function icon(name, size = 48, color = 'currentColor', stroke = 2, fill = 'none') {
   const node = ICONS[name] || ICONS[ALIAS[name]] || ICONS.sparkles || [];

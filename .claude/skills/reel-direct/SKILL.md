@@ -12,10 +12,11 @@ For each line ask: **what would the viewer see if they were standing there?** Dr
 - One scene, one thought, 2 to 5 seconds. Something moves in the first 0.4 seconds.
 - Never the same kind twice running. Four or more kinds in a reel of six scenes.
 - The picture adds to the caption. It never repeats the sentence. Labels are 1 to 4 words.
+- Product: `phone` and `browser` for real screens, `feature` for one part of a screen lifted out, `swap` for before and after, `stack` for what they stop using. Yoga and spirit: `pose`, `breath`, `verse`. Stories: `tale` for a drawn stage with characters, `chapter` for a part number.
 - Lists and flows appear as their words are spoken. To force a moment, set `"on"` to a word in that scene's `say`, or to `"40%"` or `"1.2s"`.
 - Use the brand's own media when it exists. Real screens beat drawn ones. Recapture old screenshots.
 - `invert` on one scene: the turn. Leave `transition` alone unless there is a reason, because each style has its own.
-- `hold` adds a beat of silence after a scene. Use it once, after the strongest line.
+- `hold` adds a silence after a scene, and the music stops with it. Use it once, just before the line that matters. The kind of reel usually sets it for you.
 - End on `cta` or `logo` and let it sit for two seconds.
 
 **Presenter mode:** the stage is shorter. Prefer wide pictures (flow, versus, number, browser) to tall ones.

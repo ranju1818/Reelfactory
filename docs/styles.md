@@ -1,4 +1,4 @@
-# Where the 31 styles come from
+# Where the 34 styles come from
 
 reelfactory.dev names four styles on its public pages: Minimalistic, Blueprint, Bouncy and Tech. I found no public list of 19, so this set was put together from several places. Nearly all of it is drawn by code written for this repository; the exception is the MIT code named under the table. No code, art, footage or audio was taken from that site.
 
@@ -10,6 +10,7 @@ reelfactory.dev names four styles on its public pages: Minimalistic, Blueprint, 
 | Launch Film, Tile Wall, Neon Tunnel | the three reference films supplied with the brief |
 | Swiss Grid, Terminal, Clay, Paper Collage | made for this factory |
 | Cut & Paste | the pace and structure of a creator's reel supplied by the owner. The artwork, words and sounds are new |
+| Shadow Theatre, First Light, Showcase | made for this factory: leather puppets behind a lit cloth, a drawn dawn, and a stage for a product |
 | Cartoon World | the pace and structure of a second creator's reel supplied by the owner. The six places are new drawings |
 | Clockwork Macro, Claymation, Tiny World, Pop-Up Book, Blown Glass, Knitted World | the six Blender styles of [code-animation-skill](https://github.com/krisuuu2/code-animation-skill) (MIT) |
 | Folk Art, Living Oil Paint, Light Painting, Living Woodblock | its four browser styles |

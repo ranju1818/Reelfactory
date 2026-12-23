@@ -1,7 +1,7 @@
 // Scenes for talking-head edits: a fan of reels, a channel card, a tier list. Numbers in them are the maker's own, never invented here.
 const film = /\.(mp4|mov|webm|m4v)$/i;
 // one upright screen: footage that plays, a picture, or a drawn stand-in
-function screen(c, x, w, i) {
+export function screen(c, x, w, i) {
   const { h, P } = c, src = x.src || x.image, hgt = w * 1.72, tones = [[P.accent, P.accentInk], [P.card, P.cardInk], [P.ink, P.bg]], [bg, fg] = tones[i % 3]; let inner;
   if (src && film.test(src)) { inner = h('img', { style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }, 'data-clip': src, 'data-from': x.from || 0 }); c.clips.push(inner); }
   else if (src) inner = h('img', { src: c.src(src), style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } });

@@ -1,0 +1,285 @@
+{
+  "made": "2026-12-23",
+  "good": [
+    {
+      "id": "coffee-tip-talking",
+      "name": "Coffee tip, talking"
+    }
+  ],
+  "bad": [
+    {
+      "id": "coffee-tip-pop-bold",
+      "name": "Coffee tip, Pop Bold"
+    }
+  ],
+  "answers": {},
+  "rules": [
+    {
+      "n": 1,
+      "id": "length",
+      "text": "Aim for about 22 seconds.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "22 s"
+        }
+      ],
+      "check": {
+        "is": "seconds",
+        "min": 16,
+        "max": 27
+      }
+    },
+    {
+      "n": 2,
+      "id": "hook",
+      "text": "Open with two things set against each other.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "two things set against each other"
+        }
+      ],
+      "check": {
+        "is": "hook",
+        "type": "contrast"
+      }
+    },
+    {
+      "n": 3,
+      "id": "first-line",
+      "text": "Keep the first sentence to about 13 words. The ones you marked bad: 8 words.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "13 words"
+        }
+      ],
+      "against": [
+        {
+          "id": "coffee-tip-pop-bold",
+          "name": "Coffee tip, Pop Bold",
+          "value": "8 words"
+        }
+      ],
+      "check": {
+        "is": "hookWords",
+        "max": 18
+      }
+    },
+    {
+      "n": 4,
+      "id": "start",
+      "text": "Start speaking in the first second. No intro, no logo.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "0 s"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "id": "pace",
+      "text": "Speak at about 3.2 words a second.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "3.2 words a second"
+        }
+      ],
+      "check": {
+        "is": "pace",
+        "at": 3.2
+      }
+    },
+    {
+      "n": 6,
+      "id": "shots",
+      "text": "Show something new about every 2 seconds: a cut, a layout change, or a graphic. The ones you marked bad take 2.6.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "2 s"
+        }
+      ],
+      "against": [
+        {
+          "id": "coffee-tip-pop-bold",
+          "name": "Coffee tip, Pop Bold",
+          "value": "2.6 s"
+        }
+      ],
+      "check": {
+        "is": "shot",
+        "max": 3.8
+      }
+    },
+    {
+      "n": 7,
+      "id": "moving",
+      "text": "Something is always moving, even while the shot stays.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "still for 0 s"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "id": "layout",
+      "text": "Share the time like this: 73% with you filling the frame, 27% in a split. The ones you marked bad: graphics alone 100%.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "person full frame 73%, split 27%"
+        }
+      ],
+      "against": [
+        {
+          "id": "coffee-tip-pop-bold",
+          "name": "Coffee tip, Pop Bold",
+          "value": "graphics alone 100%"
+        }
+      ],
+      "check": {
+        "is": "layout",
+        "want": {
+          "full": 0.73,
+          "split": 0.27,
+          "small": 0,
+          "graphic": 0
+        }
+      }
+    },
+    {
+      "n": 9,
+      "id": "switch",
+      "text": "Swap between those layouts about 16 times a minute.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "16.4 a minute"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "id": "seam",
+      "text": "In a split, put the line in the middle, with you below it.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "49%"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "id": "face",
+      "text": "Full screen, your face sits 54% of the way down and your head is 31% of the height.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "54% down"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "id": "under",
+      "text": "Keep the music about 24 dB under the voice.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "24 dB"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "id": "ask",
+      "text": "End by asking for one thing.",
+      "by": "measured",
+      "from": [
+        {
+          "id": "coffee-tip-talking",
+          "name": "Coffee tip, talking",
+          "value": "asks at 18.9 s"
+        }
+      ],
+      "check": {
+        "is": "ask"
+      }
+    }
+  ],
+  "off": [],
+  "nearest": {
+    "mode": "face",
+    "edits": [
+      {
+        "id": "show-and-tell",
+        "name": "Show and Tell",
+        "apart": 0.13
+      },
+      {
+        "id": "above-head",
+        "name": "Reels Above Head",
+        "apart": 0.27
+      },
+      {
+        "id": "behind-head",
+        "name": "Behind the Head",
+        "apart": 0.27
+      }
+    ],
+    "styles": [
+      {
+        "id": "dawn",
+        "name": "First Light"
+      },
+      {
+        "id": "clay",
+        "name": "Clay"
+      },
+      {
+        "id": "clockwork",
+        "name": "Clockwork Macro"
+      }
+    ]
+  },
+  "use": {
+    "mode": "face",
+    "edit": "show-and-tell",
+    "style": "minimal",
+    "mix": {},
+    "colour": null,
+    "seconds": 22,
+    "music": null
+  }
+}

@@ -5,6 +5,8 @@ description: Reverse engineer a reel or video someone admires: cuts, pace, hook,
 
 # Take a reference apart
 
+One video to learn a structure from. For three or four videos they love, use `reel-taste`.
+
 1. Get the file from the person. Don't download from Instagram or YouTube for them.
 2. `rf reverse <file> --name "<short name>" --views <n> --usual <creator's usual views>`. Views matter: a video at 4x the creator's normal has something to teach, a big account's average one may not.
 3. Open the contact sheet and `report.md`, then write down what the machine can't see:

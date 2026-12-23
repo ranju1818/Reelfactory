@@ -1,15 +1,28 @@
 // A small film that loops behind the scenes. The frames were rendered ahead of time (films/backdrops, scripts/backdrops.mjs), so any style, however heavy, plays at full speed.
+// In front it is sharp and its subject is clear, with a cut-out of the subject laid over the words so they stand behind it. Behind content it falls out of focus.
 import { h, alpha, mix } from '../core/dom.js';
-import { clamp, ease } from '../core/time.js';
+import { clamp, ease, lerp } from '../core/time.js';
+import { filmBox, shotOf } from '../core/film.js'; import { FILMS } from '../backdrops/films.js';
 const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(`backdrop picture missing: ${src}`)); i.src = src; });
-export async function make({ host, W, H, S, scenes, cover }) {
-  const B = S.back, name = (i) => new URL(`../backdrops/${B.id}/${String(i).padStart(2, '0')}.webp`, import.meta.url).href, first = await load(name(0)), F = [first, ...(await Promise.all(Array.from({ length: B.n - 1 }, (_, i) => load(name(i + 1)))))];
-  const c = h('canvas', { width: W, height: H, style: { position: 'absolute', inset: 0 } }), g = c.getContext('2d'), veil = h('div.layer'); host.append(c, veil); g.imageSmoothingQuality = 'high';
-  const cuts = scenes.map((s) => s.start), inv = scenes.map((s) => (s.s.invert ? 1 : 0)); let last = '';
-  return { paint(t, cur) {
-    const i = Math.floor(t * B.fps + 1e-4) % B.n, from = Math.max(0, cur - 1), k = cur ? ease.inOut(clamp((t - cuts[cur] + 0.2) / 0.5)) : 1; // pushes in a little on every cut, then drifts back
-    const z = 1.03 + 0.035 * (cur ? Math.exp(-2.2 * Math.max(0, t - cuts[cur])) * k : 0) + (cover ? 0.02 : 0), im = F[i], s = Math.max(W / im.width, H / im.height) * z, w = im.width * s, hh = im.height * s; g.drawImage(im, (W - w) / 2, (H - hh) * (H > W * 1.5 ? 0.6 : B.y ?? 0.8), w, hh);
-    const v = B.veil * (1 - (inv[from] + (inv[cur] - inv[from]) * k)) + 0.8 * (inv[from] + (inv[cur] - inv[from]) * k), dark = inv[from] + (inv[cur] - inv[from]) * k, col = mix(scenes[from].P.bg, scenes[cur].P.bg, k), css = `linear-gradient(180deg,${alpha(col, v)} 0%,${alpha(col, v)} ${B.to ?? 34}%,${alpha(col, v * (B.mid ?? 0.75) + 0.05 * dark)} 62%,${alpha(col, dark * 0.5)} 78%,${alpha(col, dark * 0.45)} 100%)`;
+const sheet = (w, hh) => { const c = document.createElement('canvas'); c.width = w; c.height = hh; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; return [c, g]; };
+export async function make({ host, front, W, H, S, scenes, mine = () => true, cover, loop }) {
+  const B = S.back, url = (i, d = '') => new URL(`../backdrops/${B.id}/${d}${String(i).padStart(2, '0')}.webp`, import.meta.url).href, all = (d) => Promise.all(Array.from({ length: B.n }, (_, i) => load(url(i, d))));
+  const lead = scenes.map((s, i) => mine(i) && !!s.lead), F = await all(''), M = front && FILMS[B.id]?.cut && lead.some(Boolean) ? await all('m/').catch(() => null) : null;
+  const canvas = () => { const c = h('canvas', { width: W, height: H, style: { position: 'absolute', inset: 0 } }), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; return [c, g]; }, [c, g] = canvas(), veil = h('div.layer'); host.append(c, veil); const [mc, mg] = M ? canvas() : []; if (mc) front.append(mc);
+  // out of focus: shrink step by step, grow step by step. Smooth, and the same in every browser.
+  const steps = [2, 5, 12, 26].map((d) => sheet(Math.round(W / d), Math.round(H / d))), soften = (box, im) => { let src = im, first = true; for (const [q, k] of steps) { const s = q.width / W; if (first) k.drawImage(im, box.x * s, box.y * s, box.w * s, box.h * s); else k.drawImage(src, 0, 0, q.width, q.height); first = false; src = q; } for (const [q, k] of [...steps].reverse().slice(1)) { k.drawImage(src, 0, 0, q.width, q.height); src = q; } return src; };
+  // values change with the scenes: each one eases into the next around its cut
+  const cuts = scenes.map((s) => s.start), hold = (f) => { let last = null; const v = scenes.map((s, i) => (mine(i) ? (last = f(s, i)) : last)); const nx = v.find((x) => x != null); return v.map((x) => x ?? nx); }, at = (v, t) => { let x = v[0]; for (let i = 1; i < v.length; i++) x = lerp(x, v[i], ease.inOut(clamp((t - cuts[i] + 0.32) / 0.72))); return x; };
+  const shot = scenes.map((s, i) => s.lay.shot || shotOf(B, i)), Z = hold((s, i) => shot[i].z), X = hold((s, i) => shot[i].x), soft = hold((s, i) => (lead[i] ? 0 : 1)), tone = hold((s) => s.P.bg); let last = '', page = null;
+  const len = Math.max(...scenes.map((s) => s.end)), turns = Math.max(1, Math.round((len * B.fps) / B.n)), film = (t) => Math.floor((loop ? (t / len) * turns * B.n : t * B.fps) + 1e-4) % B.n;
+  return { stop() {}, paint(t, cur, tr) {
+    // a reel that loops ends where it began: the film comes round and the camera goes home
+    const home = tr && tr.i === 0 ? ease.inOut(tr.k) : 0, val = (v) => lerp(at(v, t), v[0], home), im = F[film(t)], away = val(soft), drift = 0.012 * Math.sin(t * 0.42), sh = { z: val(Z) + drift * (1 - home) + (cover ? 0.02 : 0), x: val(X) }, box = filmBox(B, W, H, sh), far = filmBox(B, W, H, sh, 1);
+    if (box.wide) { g.globalAlpha = 1; g.drawImage(soften(far, im), 0, 0, W, H); if (away < 1) { const f = box.bw * 0.34; const [q, k] = page || (page = sheet(W, H)), s = 1; k.globalCompositeOperation = 'source-over'; k.clearRect(0, 0, W, H); k.drawImage(im, box.x * s, box.y * s, box.w * s, box.h * s); k.globalCompositeOperation = 'destination-in'; const e = k.createLinearGradient((box.x0 - 40) * s, 0, (box.x0 + f) * s, 0); e.addColorStop(0, 'rgba(0,0,0,0)'); e.addColorStop(1, '#000'); k.fillStyle = e; k.fillRect(0, 0, q.width, q.height); k.globalCompositeOperation = 'source-over'; g.globalAlpha = 1 - away; g.drawImage(q, 0, 0, W, H); } g.globalAlpha = 1; } else {
+      g.globalAlpha = 1; if (away < 1) g.drawImage(im, box.x, box.y, box.w, box.h); if (away > 0) { g.globalAlpha = away; g.drawImage(soften(away < 1 ? box : far, im), 0, 0, W, H); g.globalAlpha = 1; } }
+    if (mc) { const o = clamp(1 - away * 2.4); mc.style.opacity = o; if (o > 0 && !box.wide) { const m = M[film(t)]; mg.globalCompositeOperation = 'source-over'; mg.clearRect(0, 0, W, H); mg.drawImage(m, box.x, box.y, box.w, box.h); mg.globalCompositeOperation = 'source-in'; mg.drawImage(im, box.x, box.y, box.w, box.h); mg.globalCompositeOperation = 'destination-out'; const e = mg.createLinearGradient(0, box.sky - 16, 0, box.sky - 2); e.addColorStop(0, '#000'); e.addColorStop(1, 'rgba(0,0,0,0)'); mg.fillStyle = e; mg.fillRect(0, 0, W, box.sky); } else if (box.wide) mg.clearRect(0, 0, W, H); }
+    // the sky is calmed for the words; behind content the whole film is
+    const b = cur + 1 < cuts.length && t > cuts[cur + 1] - 0.32 ? cur + 1 : cur, k = b ? ease.inOut(clamp((t - cuts[b] + 0.32) / 0.72)) : 1, col = mix(tone[Math.max(0, b - 1)], tone[b], k), sky = (box.sky / H) * 100, v = B.veil * (1 - away), w = 0.6 * away, css = box.wide ? `linear-gradient(90deg,${alpha(col, Math.max(v, 0.35 * (1 - away)) + w)} 0%,${alpha(col, v * 0.8 + w)} 44%,${alpha(col, w)} 66%)` : `linear-gradient(180deg,${alpha(col, v + w)} 0%,${alpha(col, v * 0.9 + w)} ${(sky * 0.62).toFixed(1)}%,${alpha(col, w)} ${sky.toFixed(1)}%)`;
     if (css !== last) veil.style.background = last = css;
   } };
 }
