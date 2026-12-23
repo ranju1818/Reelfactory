@@ -54,7 +54,7 @@ export const makeKinds = (X) => {
   const use = (l) => { sessionStorage.rfLook = l.id; go(`/${pid()}/create`); };
 
   // ---- the Styles page
-  const TABS = [['looks', 'Looks'], ['every', 'Every style'], ['kinds', 'Kinds of reel'], ['edits', 'Edits of you talking'], ['pieces', 'Cards and endings']], OLD = { short: 'edits', long: 'edits', moves: 'pieces', ctas: 'pieces', posts: 'pieces', favs: 'looks', yours: 'looks', all: 'edits' };
+  const TABS = [['looks', 'Looks'], ['every', 'Every style'], ['kinds', 'Kinds of reel'], ['edits', 'Edits of you talking'], ['pieces', 'Cards and endings'], ['pictures', 'Pictures']], OLD = { short: 'edits', long: 'edits', moves: 'pieces', ctas: 'pieces', posts: 'pieces', favs: 'looks', yours: 'looks', all: 'edits' };
   const SHELVES = { edits: [['short', 'Short videos', 'Full edits for you talking to camera, in reel shape. Pick one and add a raw clip.', 'edit'], ['long', 'Long videos', 'Wide edits for YouTube, lessons and interviews.', 'edit']], pieces: [['moves', 'Cards and moves', 'The pictures a scene can show, and the ways to get from one to the next.', 'item'], ['ctas', 'Endings', 'Ways to end, one for each thing you can ask a viewer to do.', 'ending'], ['posts', 'Posts and ads', 'The same reel in other shapes and as still slides.', 'item']] };
   const favs = () => { try { return new Set(JSON.parse(localStorage.rfFavs || '[]')); } catch { return new Set(); } }, count = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   async function styles(first) {
@@ -93,7 +93,7 @@ export const makeKinds = (X) => {
       part?.stop(); part = null; quiet(); turn++;
       if (find) { const K = X.ST.types.filter((t) => `${t.name} ${t.line} ${t.id}`.toLowerCase().includes(find)), L = [...looks((l) => `${l.name} ${l.line || ''} ${stylesOf(l).map(styleName).join(' ')}`.toLowerCase().includes(find)), ...[['looks', 'Styles', '', 'style'], ...SHELVES.edits, ...SHELVES.pieces].map((s) => shelf([s[0], s[1], '', s[3]], hit))].filter(Boolean); put(K.length || L.length ? [K.length ? h('section.shelf', h('h2', 'Kinds of reel'), h('div.sugg', K.map((t) => h('a.btn', { href: to(`styles/${t.id}`) }, t.name)))) : null, ...L] : [h('div.empty', h('h2', 'Nothing by that name'), h('p', 'Try a shorter word, like chat, price or breath.'))]); return watch(); }
       if (tab === 'looks') return put(looks(() => true));
-      if (tab === 'kinds') return put([kinds()]);
+      if (tab === 'kinds') return put([kinds()]); if (tab === 'pictures') return put([X.pictures.shelf()]);
       if (tab === 'every') { const w = X.wall(), t = X.taste.panel(); part = { stop: () => { w.stop(); t.stop(); } }; return put([h('p.soft', 'One story in every style, all on the same second. Pause or drag the player and every video follows.'), w.el, t.el]); }
       put([kept(SHELVES[tab].map((s) => s[0])), ...SHELVES[tab].map((s) => shelf(s))]); watch();
     };

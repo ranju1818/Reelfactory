@@ -33,11 +33,11 @@ export const PATTERNS = {
 };
 export const patternId = (s) => { const m = /^art:([a-z]+)(?::(\d{1,6}))?$/.exec(String(s || '')); return m && PATTERNS[m[1]] ? { name: m[1], seed: +(m[2] || 1) } : null; };
 // strong: 0 to 1, how much of the drawing shows in the middle of the frame. The edges show it in full, and the lines where captions and the brand name sit are always quiet.
-export function pattern(l, { P, W, H }, name, seed = 1, i = 0, strong = 0.42) {
+export function pattern(l, { P, W, H }, name, seed = 1, i = 0, strong = 0.3) {
   const D = PATTERNS[name], bg = rgb(P.bg) || rgb(P.bg2) || [20, 20, 22], to = (v, d) => rgb(v) || d, ink = to(P.ink, lum(bg) > 0.4 ? [20, 20, 22] : [245, 245, 240]), a = to(P.accent, ink), b = to(P.accent2, a), soft = (x) => (k) => hex(bg.map((v, q) => v + (x[q] - v) * clamp(k))), c = { bg: hex(bg), i: soft(ink), a: soft(a), b: soft(b) };
   const n = seed * 7.31 + i * 1.7; let z = 0; const r = () => hash(++z * 1.13, n), r0 = [hash(1, n), hash(2, n), hash(3, n)], still = !D.live, x = still ? 1.12 : 1, cw = Math.round(W * x), ch = Math.round(H * x), el = h('canvas.abs', { width: still ? cw : Math.round(W / 1.5), height: still ? ch : Math.round(H / 1.5), style: { width: cw, height: ch, left: (W - cw) / 2, top: (H - ch) / 2 } }), g = el.getContext('2d'), k = { W: still ? cw : W, H: still ? ch : H, c, r, r0, n, u: Math.min(W, H) / 1080 };
   const veil = (k, size, at) => `radial-gradient(${size} at ${at},${c.bg}${Math.round(k * 235).toString(16).padStart(2, '0')} 34%,${c.bg}00 100%)`;
-  l.append(h('div.layer', { style: { background: c.bg } }), el, h('div.layer', { style: { background: H > W * 1.5 ? `${veil(0.72, '64% 9%', '50% 22%')},${veil(0.7, '30% 4%', '50% 87.5%')},${veil(1 - strong, '72% 40%', '50% 50%')}` : veil(1 - strong, '72% 46%', '50% 47%') } }));
+  l.append(h('div.layer', { style: { background: c.bg } }), el, h('div.layer', { style: { background: H > W * 1.5 ? `${veil(0.72, '64% 9%', '50% 22%')},${veil(0.5, '46% 5%', '50% 87.5%')},${veil(1 - strong, '72% 40%', '50% 50%')}` : veil(1 - strong, '72% 46%', '50% 47%') } }));
   if (still) { D.draw(g, k); const dx = (hash(9, n) - 0.5) * 2, dy = hash(8, n) < 0.5 ? 1 : -1; return (t) => { const q = Math.min(1, t / 14); el.style.transform = `translate(${(dx * W * 0.045 * q).toFixed(2)}px,${(dy * H * 0.045 * q).toFixed(2)}px)`; }; }
   g.scale(el.width / W, el.height / H); return (t) => { g.clearRect(0, 0, W, H); D.live(g, k, t); };
 }

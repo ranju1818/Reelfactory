@@ -27,7 +27,7 @@ export function makeCaptions({ put, words, W, scenes, face, off, sfx = () => {} 
         const d = { position: 'absolute', zIndex: -1 };
         if (face) { deco = h('div', { style: { ...d, inset: '-4px -14px', background: P.accent, borderRadius: 14 } }); el.style.color = P.accentInk; }
         else if (c.emph === 'marker') deco = h('div', { style: { ...d, inset: '6px -10px 2px', background: P.accent2, borderRadius: 6 } });
-        else if (c.emph === 'box') { deco = h('div', { style: { ...d, inset: '0 -12px', border: `5px solid ${as === 'popbold' ? '#111' : P.accent}`, background: as === 'popbold' || one ? P.accent : alpha(P.accent, 0.16), borderRadius: as === 'popbold' ? 14 : 6 } }); if (as === 'popbold' || one) el.style.color = P.accentInk; }
+        else if (c.emph === 'box') { deco = h('div', { style: { ...d, inset: '0 -12px -.06em', border: `5px solid ${as === 'popbold' ? '#111' : P.accent}`, background: as === 'popbold' || one ? P.accent : alpha(P.accent, 0.16), borderRadius: as === 'popbold' ? 14 : 6 } }); if (as === 'popbold' || one) el.style.color = P.accentInk; }
         else if (c.emph === 'underline') deco = h('div', { style: { ...d, left: 0, right: 0, bottom: -4, height: 7, background: P.accent } });
         else if (c.emph === 'invert' || c.emph === 'paper') { deco = h('div', { style: { ...d, inset: '0 -12px', background: P.accent, transform: c.emph === 'paper' ? 'rotate(-1.4deg)' : 'none' } }); el.style.color = P.accentInk; }
         else if (c.emph === 'glow') { el.style.color = P.accent2; el.style.textShadow = `0 0 34px ${P.accent}`; }
