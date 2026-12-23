@@ -14,16 +14,28 @@ test('with a password, nothing is readable without it', async () => {
     for (const u of ['/api/state', `/api/p/${pr.id}`, `/p/${pr.id}/media/a.jpg`, '/api/play?sample=minimal', '/api/jobs/stream']) assert.equal((await raw(p, { path: u })).code, 401, u); assert.equal((await raw(p, { path: '/api/login', method: 'POST', headers: J }, '{"password":"nope"}')).code, 401);
     const r = await raw(p, { path: '/api/login', method: 'POST', headers: J }, '{"password":"correct horse battery"}'), c = r.head['set-cookie'][0]; assert.match(c, /HttpOnly; SameSite=Strict/); assert.equal((await raw(p, { path: '/api/state', headers: { cookie: c.split(';')[0] } })).code, 200); assert.equal((await raw(p, { path: '/api/state', headers: { cookie: 'rf=99999999999999.forged' } })).code, 401);
     let last; for (let i = 0; i < 9; i++) last = await raw(p, { path: '/api/login', method: 'POST', headers: J }, '{"password":"x"}'); assert.equal(last.code, 429);
+    // behind a proxy, one visitor guessing does not lock out the next; without it the header changes nothing
+    const tryAs = (from, pw) => raw(p, { path: '/api/login', method: 'POST', headers: { ...J, 'x-forwarded-for': from } }, JSON.stringify({ password: pw })); assert.equal((await tryAs('9.9.9.9', 'x')).code, 429);
+    process.env.RF_PROXY = '1'; try { for (let i = 0; i < 9; i++) last = await tryAs('1.1.1.1', 'x'); assert.equal(last.code, 429); assert.equal((await tryAs(`2.2.2.2, 1.1.1.1`, 'x')).code, 429, 'a made-up address in front does not help'); assert.equal((await tryAs('3.3.3.3', 'correct horse battery')).code, 200); } finally { delete process.env.RF_PROXY; }
   } finally { await end(s); }
 });
 test('a person can write, edit, preview and plan a reel in the browser', async () => {
   const s = makeStudio(), port = await listen(s), b = await launch(), errs = []; try {
     const pg = await b.newPage({ viewport: { width: 1280, height: 900 } }); pg.on('pageerror', (e) => errs.push(e.message)); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text())); await pg.goto(`http://localhost:${port}/#/${pr.id}/make`);
-    await pg.getByText('I already have a script').click(); await pg.getByLabel('Script').fill('Your bill is wrong.\nThree items were charged twice.\nCheck it before you pay.\nFollow for more.'); await pg.getByRole('radio', { name: 'Swiss Grid' }).check({ force: true }); await pg.getByRole('button', { name: 'Write the script' }).click(); await pg.waitForURL(/reels\//);
+    await pg.getByText('I already have a script').click(); await pg.getByLabel('Script').fill('Your bill is wrong.\nThree items were charged twice.\nCheck it before you pay.\nFollow for more.'); await pg.getByRole('button', { name: /^Show all \d+ styles$/ }).click(); await pg.getByRole('radio', { name: 'Swiss Grid' }).check({ force: true }); await pg.getByRole('button', { name: 'Write the script' }).click(); await pg.waitForURL(/reels\//);
     const id = pg.url().split('/').at(-1), saved = () => S.getReel(pr.id, id); assert.equal(saved().style, 'swiss'); await pg.waitForFunction(() => !/ 1\.0$/.test(document.querySelector('.ctl .num')?.textContent || ' 1.0'));
     await pg.locator('.scene summary').first().click(); await pg.getByLabel(/Spoken line/).first().fill('Your bill is *wrong* today.'); await pg.getByText('Saved', { exact: true }).waitFor(); await pg.waitForFunction(() => document.querySelector('.head .small.soft + *') && document.querySelector('.head')?.textContent.includes('Saved')); await pg.waitForTimeout(1300); assert.equal(saved().scenes[0].say, 'Your bill is *wrong* today.');
     await pg.getByRole('tab', { name: 'Look' }).click(); await pg.getByRole('radio', { name: 'Kinetic Type' }).first().check({ force: true }); await pg.waitForTimeout(1500); assert.equal(saved().style, 'kinetic');
     await pg.getByRole('button', { name: 'Play' }).click(); await pg.waitForTimeout(900); const t = await pg.locator('.ctl .num').textContent(); assert.ok(parseFloat(t) > 0.3, `moved to ${t}`);
     await pg.getByRole('tab', { name: 'Files and posting' }).click(); await pg.getByLabel('Date on the calendar').fill('2030-01-15T18:30'); await pg.getByRole('button', { name: 'Save date' }).click(); await pg.waitForTimeout(400); assert.ok(saved().schedule.at.startsWith('2030-01-15')); assert.deepEqual(errs, []);
+  } finally { await b.close(); await end(s); }
+});
+test('brand facts save by themselves, even if you leave straight away', async () => {
+  const s = makeStudio(), port = await listen(s), b = await launch(), errs = []; try {
+    const pg = await b.newPage({ viewport: { width: 390, height: 844 } }); pg.on('pageerror', (e) => errs.push(e.message)); await pg.goto(`http://localhost:${port}/#/${pr.id}/brand`);
+    const n = S.getProject(pr.id).facts.length; await pg.getByRole('button', { name: 'Add a fact' }).click(); await pg.getByLabel(`Fact ${n + 1}`, { exact: true }).fill('Open since 2011'); await pg.getByLabel(`Where fact ${n + 1} is from`).fill('owner');
+    await pg.goto(`http://localhost:${port}/#/${pr.id}/ideas`); await pg.getByRole('heading', { name: 'Ideas' }).waitFor(); await pg.waitForTimeout(500); assert.deepEqual(S.getProject(pr.id).facts.at(-1), { text: 'Open since 2011', source: 'owner' });
+    await pg.goto(`http://localhost:${port}/#/${pr.id}/brand`); await pg.getByRole('button', { name: `Remove fact ${n + 1}` }).click(); await pg.waitForTimeout(1400); assert.equal(S.getProject(pr.id).facts.length, n); assert.equal(S.getProject(pr.id).facts.some((f) => f.text === 'Open since 2011'), false);
+    await pg.goto(`http://localhost:${port}/#/new`); await pg.getByRole('heading', { name: 'Start a project' }).waitFor(); assert.doesNotMatch(await pg.locator('#app').innerText(), /\bnull\b/); assert.deepEqual(errs, []);
   } finally { await b.close(); await end(s); }
 });

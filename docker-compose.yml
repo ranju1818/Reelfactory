@@ -7,6 +7,8 @@ services:
     ports: ["127.0.0.1:4600:4600"]
     environment:
       RF_PASSWORD: ${RF_PASSWORD:?set RF_PASSWORD to 10 characters or more}
+      RF_PROXY: ${RF_PROXY:-0}
+      RF_WORKERS: ${RF_WORKERS:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
       RF_AUTOPUBLISH: ${RF_AUTOPUBLISH:-0}
