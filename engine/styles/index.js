@@ -1,11 +1,14 @@
-// 19 style packs. A style is: palette + type + surface CSS + caption behaviour + motion personality + transition + background + sound.
+// 30 style packs. A style is: palette + type + surface CSS + caption behaviour + motion personality + transition + background + sound.
 // Scenes never hard-code a look: they use the classes (.card .big .label .body .pill .stamp) and ctx.enter(), and the style decides.
 import { BACKGROUNDS } from './backgrounds.js';
 
-const F = { inter: "'Inter Variable'", fig: "'Figtree Variable'", mono: "'JetBrains Mono Variable'", brico: "'Bricolage Grotesque Variable'", space: "'Space Grotesk Variable'", arch: "'Archivo Variable'", serif: "'Instrument Serif'", black: "'Archivo Black'", vt: "'VT323'", brush: "'Caveat Brush'", marker: "'Permanent Marker'", fred: "'Fredoka Variable'", frau: "'Fraunces Variable'" };
-const p = (bg, bg2, ink, mute, card, cardInk, line, accent, accentInk, accent2, good = '#23a55a', bad = '#e0344f') => ({ bg, bg2, ink, mute, card, cardInk, line, accent, accentInk, accent2, good, bad });
+export const F = { inter: "'Inter Variable'", fig: "'Figtree Variable'", mono: "'JetBrains Mono Variable'", brico: "'Bricolage Grotesque Variable'", space: "'Space Grotesk Variable'", arch: "'Archivo Variable'", serif: "'Instrument Serif'", black: "'Archivo Black'", vt: "'VT323'", brush: "'Caveat Brush'", marker: "'Permanent Marker'", fred: "'Fredoka Variable'", frau: "'Fraunces Variable'" };
+export const p = (bg, bg2, ink, mute, card, cardInk, line, accent, accentInk, accent2, good = '#23a55a', bad = '#e0344f') => ({ bg, bg2, ink, mute, card, cardInk, line, accent, accentInk, accent2, good, bad });
 const cap = (o) => ({ size: 68, weight: 700, rest: 400, upper: false, mode: 'phrase', emph: 'color', enter: 'blur', dim: true, ...o });
 const mo = (o) => ({ enter: 'rise', dur: 0.55, ease: 'out', stagger: 0.09, push: 0.03, float: 0, ...o });
+
+// a soft edge in the background colour, so loose words stay readable on a moving picture
+const HALO = '.big,.label,.body,.capw{text-shadow:0 0 26px var(--bg),0 0 9px var(--bg)}.card .big,.card .label,.card .body,.card,.pill,.phone *,.center.big{text-shadow:none}.label{color:var(--ink)}.card .label{color:color-mix(in srgb,var(--card-ink) 66%,transparent)}';
 
 export const STYLES = [
   { id: 'minimal', name: 'Minimalistic', from: 'ReelFactory published style', good: 'Explaining a service, tips, news', line: 'White space, one blue, an italic serif on the word that matters.',
@@ -121,6 +124,73 @@ export const STYLES = [
     palettes: { main: p('#d9c7a5', '#c8b38b', '#201a14', '#6e5f47', '#fbf6ea', '#201a14', 'transparent', '#bb2f1f', '#fff9ec', '#1f6f78'), invert: p('#1f6f78', '#175860', '#fff5df', '#a8d3d3', '#fbf6ea', '#201a14', 'transparent', '#ffcf4a', '#201a14', '#ff7a59') },
     caption: cap({ size: 72, weight: 400, rest: 400, dim: false, enter: 'cut', brush: true, emph: 'paper' }), motion: mo({ enter: 'cutout', dur: 0.5, ease: 'back' }), transition: 'tear', bg: 'kraft', overlay: 'grain', fps: 12,
     css: ".card{border-width:0;border-radius:3px;box-shadow:0 14px 16px -8px rgba(40,25,5,.5);clip-path:polygon(0 1%,3% 0,9% 1.4%,18% .2%,31% 1.2%,44% 0,58% 1.3%,71% .2%,86% 1.4%,97% .1%,100% 2%,99.2% 18%,100% 37%,99% 55%,100% 74%,99.3% 90%,100% 99%,90% 98.7%,77% 100%,61% 98.8%,47% 100%,30% 98.9%,14% 100%,3% 99%,0 100%,.9% 82%,0 63%,.8% 41%,0 22%)}.big{letter-spacing:-.02em;font-weight:400}.label{text-transform:none;letter-spacing:0;font-size:40px!important}", music: { bpm: 100, kit: 'folk', lead: 'string', mood: 'bright' }, sfx: { enter: 'paper', big: 'stamp' } },
+
+  { id: 'cutpaste', name: 'Cut & Paste', from: 'After a creator reel, redrawn', good: 'Tips, tools, opinions, anything you explain with things on a table', line: 'White paper, printed dots, die-cut stickers and label-maker tape. One big word at a time, and every object sounds real.',
+    fonts: { display: F.inter, body: F.inter, accent: F.serif, label: F.vt },
+    palettes: { main: p('#f3f1ec', '#e7e3da', '#15151a', '#67666c', '#ffffff', '#15151a', 'transparent', '#1f4bff', '#ffffff', '#ff5a36'), invert: p('#1f4bff', '#1a40dd', '#ffffff', '#cfd9ff', '#ffffff', '#15151a', 'transparent', '#ffd84a', '#15151a', '#ff5a36'), colour: p('#ffd84a', '#f7c92c', '#15151a', '#5f5320', '#ffffff', '#15151a', 'transparent', '#1f4bff', '#ffffff', '#ff5a36') },
+    caption: cap({ one: true, size: 138, weight: 850, rest: 850, dim: false, enter: 'pop', emph: 'box' }), motion: mo({ enter: 'cutout', dur: 0.42, ease: 'back' }), transition: 'drop', bg: 'halftone', fps: 12,
+    css: '.card{border-radius:26px;box-shadow:0 26px 40px -22px rgba(20,18,14,.42),0 0 0 1px rgba(20,18,14,.05)}.big{letter-spacing:-.055em;font-weight:820}.label{letter-spacing:.02em;text-transform:none;font-size:38px!important}', music: { bpm: 98, kit: 'folk', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'slap', big: 'stamp' } },
+
+  // Ten looks after krisuuu2/code-animation-skill (MIT). Each one plays an original looping film behind the scenes: see films/ and engine/world/backdrop.js.
+  { id: 'clockwork', name: 'Clockwork Macro', from: 'Code animation skill, Blender', good: 'Precision, process, craft, watches and tools', line: 'Inside a watch: brass wheels, blue screws and rubies, turning on every word.',
+    fonts: { display: F.arch, body: F.inter, accent: F.arch, label: F.mono },
+    palettes: { main: p('#0b0a0b', '#1d1815', '#f8efe2', '#b9a690', '#1b1613', '#f8efe2', '#8a6642', '#f0a468', '#1b0f06', '#7fa4ff'), invert: p('#efe4d4', '#dccbb4', '#1c1410', '#78634e', '#fffaf2', '#1c1410', '#b98a5c', '#9c4f1e', '#ffffff', '#2c4aa0') },
+    caption: cap({ weight: 720, rest: 720, dim: false }), motion: mo({ enter: 'clip', dur: 0.5, ease: 'inOut' }), transition: 'iris', bg: 'none', world: 'backdrop', back: { id: 'clockwork', n: 36, fps: 15, veil: 0.35 },
+    css: HALO + '.card{border-width:2px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--card) 88%,#fff),var(--card) 46%);box-shadow:0 40px 70px -20px rgba(0,0,0,.8),inset 0 2px 0 rgba(255,220,180,.35)}.big{font-weight:780;letter-spacing:-.04em}.pill{border-radius:12px}', music: { bpm: 120, kit: 'pulse', lead: 'glass', mood: 'focus' }, sfx: { enter: 'tick', big: 'thud' } },
+
+  { id: 'claymation', name: 'Claymation', from: 'Code animation skill, Blender', good: 'Kids, food, friendly how-to, characters', line: 'A thumb-pressed clay set with its own small dragon, moved on twos.',
+    fonts: { display: F.fred, body: F.fred, accent: F.fred, label: F.fred },
+    palettes: { main: p('#a9d3d8', '#86bcc4', '#14323a', '#3c626a', '#fff3de', '#3b2418', 'transparent', '#c9401f', '#ffffff', '#1c7c78'), invert: p('#3f2350', '#57326b', '#fff2dc', '#cbb2d4', '#fff3de', '#3b2418', 'transparent', '#ffb03a', '#33180a', '#7fdccf') },
+    caption: cap({ weight: 700, rest: 700, dim: false, enter: 'pop', size: 70 }), motion: mo({ enter: 'puff', dur: 0.8, ease: 'wobble', float: 6 }), transition: 'squash', bg: 'none', fps: 12, world: 'backdrop', back: { id: 'claymation', n: 36, fps: 12, veil: 0.42 },
+    css: HALO + '.card{border-radius:54px 62px 50px 66px;box-shadow:0 30px 34px -16px rgba(20,40,40,.5),inset 0 -16px 22px -10px rgba(110,60,20,.28),inset 0 14px 18px -8px #fff}.big{font-weight:700;letter-spacing:-.02em}.pill{box-shadow:inset 0 -8px 12px -4px rgba(0,0,0,.25),inset 0 8px 10px -4px rgba(255,255,255,.5),0 14px 20px -10px rgba(0,0,0,.4)}', music: { bpm: 112, kit: 'folk', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'pop', big: 'pop' } },
+
+  { id: 'tinyworld', name: 'Tiny World', from: 'Code animation skill, Blender', good: 'Places, property, travel, logistics, seasons', line: 'A model railway block going through four seasons under your message.',
+    fonts: { display: F.fig, body: F.fig, accent: F.fig, label: F.fig },
+    palettes: { main: p('#c3d6db', '#a9c2c9', '#15252b', '#48626b', '#ffffff', '#15252b', 'transparent', '#b5461a', '#ffffff', '#2c6a3f'), invert: p('#16323a', '#1f4650', '#f4fbfb', '#a2bfc5', '#ffffff', '#15252b', 'transparent', '#ff9a4d', '#2a1204', '#9fe0a8') },
+    caption: cap({ weight: 760, rest: 560, size: 70 }), motion: mo({ enter: 'drop', dur: 0.75, ease: 'spring', float: 4 }), transition: 'pan', bg: 'none', world: 'backdrop', back: { id: 'tinyworld', n: 48, fps: 12, veil: 0.3 },
+    css: HALO + '.card{border-radius:30px;box-shadow:0 50px 60px -30px rgba(15,40,48,.6),0 4px 0 #d8d2c4,0 9px 0 #a9773f}.big{font-weight:820;letter-spacing:-.045em}.pill{border-radius:16px}', music: { bpm: 100, kit: 'soft', lead: 'marimba', mood: 'bright' }, sfx: { enter: 'pop', big: 'thud' } },
+
+  { id: 'popup', name: 'Pop-Up Book', from: 'Code animation skill, Blender', good: 'Stories, events, launches with a tale to tell', line: 'A paper castle town lit from inside. Pages fold up to make each point.',
+    fonts: { display: F.frau, body: F.fig, accent: F.frau, label: F.fig },
+    palettes: { main: p('#0c1a44', '#15286a', '#fff3da', '#aab4dc', '#f7e9cd', '#2a1a14', 'transparent', '#f5b544', '#2a1606', '#ff8d6b'), invert: p('#f4e4c4', '#e6d0a6', '#2b1a16', '#806850', '#fffaf0', '#2b1a16', 'transparent', '#a5281e', '#ffffff', '#1c5d6a') },
+    caption: cap({ weight: 700, rest: 700, dim: false, size: 70 }), motion: mo({ enter: 'grow', dur: 0.7, ease: 'back' }), transition: 'fold', bg: 'none', world: 'backdrop', back: { id: 'popup', n: 36, fps: 12, veil: 0.3 },
+    css: HALO + '.card{border-radius:8px;box-shadow:0 2px 0 #d9c49c,0 5px 0 #fff6e2,0 8px 0 #c9b288,0 34px 40px -14px rgba(0,0,10,.75)}.big{font-weight:680;letter-spacing:-.035em}.pill{border-radius:8px}', music: { bpm: 92, kit: 'soft', lead: 'santoor', mood: 'dark' }, sfx: { enter: 'paper', big: 'paper' } },
+
+  { id: 'blownglass', name: 'Blown Glass', from: 'Code animation skill, Blender', good: 'Beauty, wellness, perfume, slow luxury', line: 'Glass flowers with a line of furnace heat running through them.',
+    fonts: { display: F.serif, body: F.fig, accent: F.serif, label: F.fig },
+    palettes: { main: p('#f9d3a6', '#f2bd86', '#3a1410', '#7d4a34', 'rgba(255,248,238,.93)', '#3a1410', 'rgba(255,255,255,.85)', '#b3202c', '#ffffff', '#2a3f9c'), invert: p('#2a0f2c', '#431a40', '#ffeedd', '#cfa9b8', 'rgba(255,248,238,.93)', '#3a1410', 'rgba(255,255,255,.7)', '#ff9a56', '#2c0d06', '#9db4ff') },
+    caption: cap({ weight: 620, rest: 620, dim: false, size: 70, emph: 'serif', enter: 'blur' }), motion: mo({ enter: 'focus', dur: 0.85, ease: 'outQuart', float: 6 }), transition: 'dissolve', bg: 'none', world: 'backdrop', back: { id: 'glass', n: 36, fps: 12, veil: 0.3 },
+    css: HALO + '.card{border-width:2px;border-radius:44px;box-shadow:0 40px 60px -26px rgba(120,40,10,.5),inset 0 0 44px rgba(255,170,90,.32),inset 0 3px 0 #fff}.big{font-weight:400;letter-spacing:-.025em}.label{letter-spacing:.06em;text-transform:none;font-size:32px}', music: { bpm: 80, kit: 'none', lead: 'glass', mood: 'bright' }, sfx: { enter: 'air', big: 'air' } },
+
+  { id: 'knitted', name: 'Knitted World', from: 'Code animation skill, Blender', good: 'Winter, gifts, small brands, comfort', line: 'A knitted fox in falling wool snow, with stitched labels for your words.',
+    fonts: { display: F.fred, body: F.fig, accent: F.fred, label: F.fig },
+    palettes: { main: p('#17356b', '#21468a', '#fff5e6', '#b3c3e6', '#fbf0de', '#2b1c1c', '#c8372b', '#ffc35a', '#3a1408', '#ff9a86'), invert: p('#b8281f', '#d0392d', '#fff5e6', '#ffd0c4', '#fbf0de', '#2b1c1c', '#17356b', '#ffd27a', '#3a1408', '#fff5e6') },
+    caption: cap({ weight: 720, rest: 720, dim: false, enter: 'pop' }), motion: mo({ enter: 'swipe', dur: 0.65, ease: 'outQuart', float: 4 }), transition: 'slide', bg: 'none', world: 'backdrop', back: { id: 'knitted', n: 36, fps: 12, veil: 0.45 },
+    css: HALO + '.card{border-radius:26px;outline:5px dashed var(--line);outline-offset:-20px;box-shadow:0 26px 36px -14px rgba(4,12,34,.7),inset 0 0 0 3px rgba(120,80,50,.16)}.big{font-weight:680;letter-spacing:-.02em}', music: { bpm: 108, kit: 'folk', lead: 'santoor', mood: 'bright' }, sfx: { enter: 'paper', big: 'pop' } },
+
+  { id: 'folkart', name: 'Folk Art', from: 'Code animation skill, browser', good: 'Festivals, food, craft, heritage', line: 'One loaded brush: a painted rooster in a night garden that sways.',
+    fonts: { display: F.brico, body: F.fig, accent: F.brush, label: F.fig },
+    palettes: { main: p('#1a1024', '#3a1430', '#fff1d6', '#c9a9b8', '#fff0d0', '#3a0f22', '#d62b3c', '#ffb028', '#33100a', '#3fd0c0'), invert: p('#c22033', '#a01528', '#fff3d9', '#ffc4b4', '#fff0d0', '#3a0f22', '#1a1024', '#ffd057', '#3a0f12', '#fff3d9') },
+    caption: cap({ weight: 700, brush: true, size: 84, rest: 700, dim: false, enter: 'pop' }), motion: mo({ enter: 'sketch', dur: 0.6, ease: 'inOut' }), transition: 'page', bg: 'none', world: 'backdrop', back: { id: 'folkart', n: 36, fps: 12, veil: 0.2 },
+    css: HALO + '.card{border-width:7px;border-radius:34px;box-shadow:0 0 0 9px #ffb028,0 0 0 15px #12606a,0 36px 50px -10px rgba(0,0,0,.7)}.big{font-weight:800;letter-spacing:-.035em}', music: { bpm: 116, kit: 'dhol', lead: 'santoor', mood: 'bright' }, sfx: { enter: 'swipe', big: 'boom' } },
+
+  { id: 'oilpaint', name: 'Living Oil Paint', from: 'Code animation skill, browser', good: 'Travel, art, wine and food, slow stories', line: 'Thick paint that never dries: a hill village, cypresses and moving poppies.',
+    fonts: { display: F.frau, body: F.inter, accent: F.frau, label: F.inter },
+    palettes: { main: p('#0f4a5e', '#1a6a7c', '#fff6df', '#c3dcd6', '#fbf1da', '#22302c', '#c89b4a', '#ffc94d', '#2b1a05', '#ff8a5c'), invert: p('#f6e3b8', '#ecd091', '#1f2f33', '#6d6a48', '#fffaf0', '#1f2f33', '#c89b4a', '#a82a1a', '#ffffff', '#1d6a7a') },
+    caption: cap({ weight: 740, rest: 740, dim: false, emph: 'underline' }), motion: mo({ enter: 'develop', dur: 0.95, ease: 'out', push: 0.06 }), transition: 'dissolve', bg: 'none', world: 'backdrop', back: { id: 'oilpaint', n: 36, fps: 12, veil: 0.55, q: 55, width: 720 },
+    css: HALO + '.card{border-width:12px;border-style:ridge;border-radius:4px;box-shadow:0 34px 50px -14px rgba(0,20,30,.7)}.big{font-weight:620;letter-spacing:-.035em}.pill{border-radius:6px}', music: { bpm: 88, kit: 'soft', lead: 'string', mood: 'bright' }, sfx: { enter: 'swipe', big: 'thud' } },
+
+  { id: 'lightpaint', name: 'Light Painting', from: 'Code animation skill, browser', good: 'Tech with feeling, science, night, music', line: 'Jellyfish drawn with threads of light in deep, dark water.',
+    fonts: { display: F.space, body: F.inter, accent: F.space, label: F.mono },
+    palettes: { main: p('#02090d', '#07222a', '#fff4ec', '#8fb4b8', 'rgba(4,22,28,.9)', '#fff4ec', 'rgba(255,150,130,.75)', '#ff8f7d', '#2a0808', '#ffc66b'), invert: p('#04252c', '#07404a', '#eafffc', '#93c7c6', 'rgba(2,14,20,.92)', '#eafffc', 'rgba(110,235,220,.7)', '#6eebdc', '#03201f', '#ffc66b') },
+    caption: cap({ weight: 660, rest: 660, dim: false, emph: 'glow', enter: 'blur' }), motion: mo({ enter: 'fade', dur: 0.7, ease: 'out', float: 12 }), transition: 'blur', bg: 'none', world: 'backdrop', back: { id: 'lightpainting', n: 60, fps: 15, veil: 0.1, width: 864 },
+    css: HALO + '.card{border-width:2px;border-radius:32px;box-shadow:0 0 46px -4px var(--line),inset 0 0 34px -14px var(--line)}.big{font-weight:640;letter-spacing:-.05em}', music: { bpm: 84, kit: 'none', lead: 'glass', mood: 'dark' }, sfx: { enter: 'air', big: 'boom' } },
+
+  { id: 'woodblock', name: 'Living Woodblock', from: 'Code animation skill, browser', good: 'History, sea, tea, craft, calm authority', line: 'A printed sea that rolls: flat inks on washi, slightly out of register.',
+    fonts: { display: F.serif, body: F.fig, accent: F.serif, label: F.fig },
+    palettes: { main: p('#f3e7cb', '#e6d3a8', '#1b2038', '#6d6a66', '#fbf4e2', '#1b2038', '#1b2038', '#b8311d', '#ffffff', '#1f4e86'), invert: p('#1f3f70', '#17315c', '#f7efd9', '#b4c4d6', '#fbf4e2', '#1b2038', '#1b2038', '#ffb27d', '#2a1020', '#f7efd9') },
+    caption: cap({ weight: 700, rest: 700, dim: false, serif: true, size: 92 }), motion: mo({ enter: 'draw', dur: 0.7, ease: 'inOut' }), transition: 'wipe', bg: 'none', world: 'backdrop', back: { id: 'woodblock', n: 48, fps: 12, veil: 0.42, mid: 1 },
+    css: HALO + '.card{border-width:5px;border-radius:2px;box-shadow:12px 12px 0 #d8432c,0 0 0 5px #fbf4e2}.big{font-weight:400;letter-spacing:-.02em}.pill{border-radius:3px}', music: { bpm: 76, kit: 'soft', lead: 'string', mood: 'focus' }, sfx: { enter: 'paper', big: 'boom' } },
 ];
 for (const s of STYLES) s.background = BACKGROUNDS[s.bg];
 export const styleById = (id) => STYLES.find((s) => s.id === id) || STYLES[0];
@@ -131,6 +201,7 @@ export const BASE_CSS = `
 .layer{position:absolute;inset:0}.scene{position:absolute;inset:0;will-change:transform,opacity}
 .stage{position:absolute;perspective:1900px}.world{position:absolute;inset:0;transform-style:preserve-3d}
 .abs{position:absolute}.center{display:flex;align-items:center;justify-content:center}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}
+.card,.pill,.phone{text-shadow:none}
 .card{position:relative;background:var(--card);color:var(--card-ink);border:0 solid var(--line)}
 .big{word-spacing:.09em;font-family:var(--f-display),'Noto Sans Devanagari','Noto Sans Kannada',sans-serif;line-height:.95}
 .label{font-family:var(--f-label),'Noto Sans Kannada','Noto Sans Devanagari',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-size:28px;line-height:1.2;color:var(--mute)}

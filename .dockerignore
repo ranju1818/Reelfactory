@@ -1,5 +1,9 @@
 node_modules
 projects
 .env
+.env.*
 .git
 tests
+dist
+.cache
+.blender

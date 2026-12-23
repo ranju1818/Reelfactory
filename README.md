@@ -32,7 +32,17 @@ Three ways to drive it:
 | `face` | Your own video. It listens to what you said, then adds captions, graphics and layout changes |
 | `silent` | Motion graphics with music |
 
-19 styles, 26 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles` and `rf kinds` list them.
+30 styles, 15 ways to edit a talking video, 36 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf edits` and `rf kinds` list them, and the **Styles** page in the dashboard is a menu of all of it: every item has a looping clip, a heart, and a prompt to paste into Claude.
+
+## Films made of code
+
+`rf film new harbour --starter folk` starts a five-second film in which code draws every frame: a hand-painted garden, thick oil paint, threads of light, a printed sea, or a real Blender scene in clay, wool, glass, paper or brass. `rf film still` gives you pictures to judge, `rf film make` puts the video in `media/` for a `clip` scene. The `code-animation` skill runs the whole job, recipes included ([films/recipes.md](films/recipes.md)). It comes from [krisuuu2/code-animation-skill](https://github.com/krisuuu2/code-animation-skill), MIT.
+
+Ten of the 30 styles already have such a film playing behind the words. They need nothing installed. Making new Blender films needs Blender, or `pip install bpy` into `.blender/`.
+
+## Editing your own video
+
+`rf new --face me.mp4 --edit behind-head` listens to what you said and edits it that way: graphics behind your head, you in a tall frame, a tier list, a diagram under your face, a corner window, and more. `rf edit <reel> <name>` changes it later. The factory finds your head and frames every shot on it. Cutting you out of the room runs on your own machine, with [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0). `rf carousel <reel>` turns any reel into slides.
 
 ## How it improves
 
@@ -50,7 +60,20 @@ Nothing is ever posted unless you ask. `rf publish <reel>` is a dry run; `--real
 
 ## On a server
 
-`docker compose up -d --build` with `RF_PASSWORD` set, behind HTTPS. Projects live in the `projects` volume. Plan on 4 cores and 8 GB of memory. The writer inside the container needs `OPENAI_API_KEY`, because your Claude Code sign-in stays on your own machine.
+`docker compose up -d --build` with `RF_PASSWORD` set, behind HTTPS. Projects live in the `projects` volume. Plan on 4 cores and 8 GB of memory. The writer inside the container needs `OPENAI_API_KEY`, because your Claude Code sign-in stays on your own machine. Behind a proxy such as Coolify, Traefik or Caddy, set `RF_PROXY=1` so wrong passwords are counted for each visitor and one person guessing can't lock you out. On a server shared with other apps, cap the container's processors and set `RF_WORKERS=2`.
+
+## The dashboard
+
+**Today** shows the next reel to post and what it still needs. Under it:
+
+- **The box.** Type a thought, paste a link or a script, talk, or drop in a recording. Three drafts come back and play side by side. Pick one and the others are kept. With a writer connected you get three different openings. Without one you get your own words in three looks.
+- **Which would you post?** One opening in two looks. After six picks your styles are put in order, and new drafts start from the top of that list. It is kept in `taste.json` in the project.
+
+**Film it**, on any script, opens the filming room. Your camera sits inside the finished edit while you read one line at a time: captions, cards and cut-out included. It moves on when you stop talking, and you can say any line again. Your lines are then cut together with the pauses taken out. The camera needs `localhost` or an https address. The picture stays in your browser until you press "Cut it together", and then goes only to your own copy of the factory.
+
+**Point to change**, under the player, lets you press a word, icon or photo in the picture and edit it, or say what should change ("make it a list", "Clay style", "change free to half price"). Undo brings it back.
+
+The Styles page plays one story in every style at the same second. Pause or drag the player and all of them follow. `node scripts/style-videos.mjs [style ...]` renders those videos again after you change a style (about a minute each). The rules the interface follows are in [DESIGN.md](DESIGN.md).
 
 ## Hosted preview
 

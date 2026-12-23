@@ -9,7 +9,7 @@ One pass from idea to checked mp4. The person approves once, at the script.
 
 1. **Pick the project.** `node bin/rf.mjs projects`. If theirs is missing, use the `reel-setup` skill. Pass `-p <id>` on every command.
 2. **Read before writing:** `projects/<id>/project.json` (facts, colours, ask), `notes.md` (binding rules), `playbook.md` (what worked), and the last few `reels/*/reel.json` so you don't repeat an opening.
-3. **Choose the mode.** `faceless`, `presenter` (drawn person), `face` (their own video, already filmed), `silent`. Choose a style from `rf styles` that suits the topic. Use the project default unless the topic argues against it, and avoid the style of the last two reels if they matched.
+3. **Choose the mode.** `faceless`, `presenter` (drawn person), `face` (their own video, already filmed), `silent`. For `face`, pick an edit too and follow `reel-edit`. Choose a style from `rf styles` that suits the topic. Use the project default unless the topic argues against it, and avoid the style of the last two reels if they matched.
 4. **Write it** with `reel-script`, then **direct it** with `reel-direct`. Save to `projects/<id>/reels/<slug>/reel.json`. Or let the factory do both: `rf new "<topic>" -p <id> --style <s> --mode <m> --length 30`.
 5. `rf check <reel> -p <id>`. Fix what it lists.
 6. **Show the script, scene by scene, and stop for a yes.** Say which facts it uses and where they came from. This is the only approval. Skip it only if they said to go straight through.

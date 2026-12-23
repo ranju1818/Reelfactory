@@ -2,8 +2,8 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 const S = await import('../../lib/store.js'), { validateReel } = await import('../../lib/schema.js'), { STYLES } = await import('../../lib/styles.js'), { KINDS } = await import('../../lib/catalog.js'), { sampleReel } = await import('../../lib/samples.js'), { alignWords, parseSay } = await import('../../engine/core/cues.js'), { buildClock } = await import('../../engine/core/timing.js'), { scriptChecks } = await import('../../lib/qa.js'), { layoutScript, whyOf } = await import('../../lib/brain.js'), { contrast, rgb } = await import('../../engine/core/brand.js');
 const pr = S.createProject({ name: 'Acme Cafe', colors: { accent: '#e93725' } });
 
-test('19 different styles, each with a valid sample', () => {
-  assert.equal(new Set(STYLES.map((s) => s.id)).size, 19);
+test('30 different styles, each with a valid sample', () => {
+  assert.equal(new Set(STYLES.map((s) => s.id)).size, 30);
   for (const s of STYLES) { assert.deepEqual(validateReel(sampleReel(s.id)).errors, [], s.id); for (const k of ['main', 'invert']) { const p = s.palettes[k]; assert.ok(contrast(rgb(p.ink), rgb(p.bg)) >= 4.5, `${s.id} ${k} ink on background`); } }
 });
 test('every scene kind has a valid example', () => { for (const [k, v] of Object.entries(KINDS)) if (!v.hidden) assert.deepEqual(validateReel(reel({ scenes: [{ say: 'Say it.', kind: k, data: structuredClone(v.ex) }] })).errors, [], k); });
@@ -19,3 +19,18 @@ test('a script becomes a valid reel without any AI, word for word', () => { cons
 test('face mode without a writer keeps the face alone first', () => { const r = layoutScript(pr, 'Hello there everyone. This is the second thing. And this is the third thing.', { mode: 'face', face: { video: 'me.mp4' } }); assert.equal(r.scenes[0].layout, 'full'); assert.ok(r.scenes.slice(1).every((s) => s.layout && s.layout !== 'full')); });
 test('ideas read as sentences', () => assert.equal(whyOf({ hook: 'Is it?', why: 'It is.', style: 'x' }), 'Opens: Is it? It is. Style: x.'));
 test('saving keeps the file whole and leaves no scraps', () => { const id = S.newReelId(pr.id, 'Hello World'); S.saveReel(pr.id, { id, ...reel() }); assert.equal(S.newReelId(pr.id, 'Hello World'), 'hello-world-2'); assert.deepEqual(fs.readdirSync(path.join(HOME, pr.id, 'reels', id)), ['reel.json']); });
+test('every edit lays out any script, in every shape, and running it twice changes nothing', async () => {
+  const { EDITS, applyEdit, fitsLayout } = await import('../../engine/edits.js'), { layoutFor, FORMATS } = await import('../../engine/core/layout.js'), { LAYOUTS } = await import('../../lib/catalog.js'); assert.equal(EDITS.length, 15);
+  for (const e of EDITS) { const r = layoutScript(pr, 'Pour over is an S. Instant coffee is a D. Your grind is too fine for it. Water pulls out too much. Go one step coarser. Follow for more.', { edit: e.id, mode: 'face', style: e.style, format: e.format, face: { video: 'me.mp4' } }); assert.equal(r.edit, e.id); assert.deepEqual(validateReel(structuredClone(r)).errors, [], e.id); assert.deepEqual(applyEdit(r), r, e.id); for (const s of r.scenes) { assert.ok(e.allow.includes(s.layout), `${e.id} ${s.layout}`); assert.ok(s.layout === 'full' || fitsLayout(s.layout, s.kind), `${e.id} ${s.layout} ${s.kind}`); } }
+  for (const f of Object.keys(FORMATS)) for (const l of LAYOUTS) { const L = layoutFor(f, 'face', l), F = FORMATS[f]; for (const b of [L.face, L.stage].filter(Boolean)) { assert.ok(b.every(Number.isFinite), `${f} ${l}`); assert.ok(b[2] > 100 && b[3] > 100 && b[0] >= 0 && b[1] >= 0 && b[0] + b[2] <= F.w + 1 && b[1] + b[3] <= F.h + 1, `${f} ${l} ${b}`); } assert.ok(L.cap > 0 && L.cap < F.h, `${f} ${l} captions`); }
+});
+test('every item on the style menu has a clip, a poster and a prompt that names a real skill', async () => {
+  const { menu } = await import('../../lib/menu.js'), { ROOT } = await import('../../lib/util.js'), all = menu(), web = path.join(ROOT, 'studio/web'); assert.equal(new Set(all.map((m) => m.id)).size, all.length);
+  for (const m of all) { const at = m.clip ? path.join(web, m.clip.replace('/studio/', '')) : path.join(web, 'menu', m.id); assert.ok(fs.existsSync(`${at}${m.clip ? '-s' : ''}.mp4`) && fs.existsSync(`${at}.jpg`), m.id); assert.ok(fs.existsSync(path.join(ROOT, '.claude/skills', m.skill, 'SKILL.md')), m.skill); assert.ok(m.prompt.includes(m.skill) && m.name && m.line, m.id); }
+  const { readdirSync } = fs, ids = new Set(all.map((m) => m.id)); for (const f of readdirSync(path.join(web, 'menu'))) assert.ok(ids.has(f.replace(/\.\w+$/, '')), `${f} belongs to nothing`);
+});
+test('a finished reel is marked changed once its picture is edited, and not for a new caption', () => {
+  const id = 'stale-check', put = (x) => S.saveReel(pr.id, { ...S.getReel(pr.id, id), ...x }), mark = () => S.listReels(pr.id).find((r) => r.id === id).qa.stale;
+  const r = S.saveReel(pr.id, { ...reel(), id }); fs.writeFileSync(path.join(S.rdir(pr.id, id), 'qa.json'), JSON.stringify({ ready: true })); put({ renderedFrom: S.stamp(r) });
+  assert.equal(mark(), undefined); put({ caption: 'A new caption' }); assert.equal(mark(), undefined); put({ style: 'tech' }); assert.equal(mark(), true);
+});

@@ -69,7 +69,7 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
     badge(name, size = 110, o = {}) { return h('div.center', { style: { width: size, height: size, borderRadius: S.id === 'swiss' || S.id === 'kinetic' ? 0 : ['glass', 'clay', 'launch3d', 'minimal', 'storybook'].includes(S.id) ? size * 0.3 : size / 2, background: o.bg || P.accent, color: o.color || P.accentInk, flex: 'none', border: ['storybook', 'popbold'].includes(S.id) ? `6px solid ${P.line}` : 'none', boxShadow: S.id === 'clay' ? `inset 0 -10px 16px -6px rgba(0,0,0,.25),inset 0 10px 14px -6px rgba(255,255,255,.6)` : 'none' } }, icon(name, size * 0.54, 'currentColor', 2.2)); },
     // rolling digits
     odometer(value, { from = 0, size = 220, dec = 0, prefix = '', suffix = '', color, at = 0.1, dur: d = 1.1, locale } = {}) {
-      const fin = fmt(value, dec, locale), el = h('div.big.row', { style: { fontSize: size, color, alignItems: 'baseline', whiteSpace: 'nowrap' } });
+      const fin = fmt(value, dec, locale), el = h('div.big.row', { 'data-v': value, style: { fontSize: size, color, alignItems: 'baseline', whiteSpace: 'nowrap' } });
       const cols = [], wd = h('span', { style: { visibility: 'hidden', position: 'absolute' } }, '0'); el.append(wd);
       if (prefix) el.append(h('span', { style: { marginRight: '.04em' } }, prefix));
       const digits = [...fin].filter((c) => /\d/.test(c)).length; let k = 0;
@@ -87,7 +87,7 @@ export function makeCtx({ root, W, H, P, S, palettes, scene, start, dur, words, 
       for (let i = 0; i < 7; i++) ctx.sfx('tick', at + d * (i / 7) ** 1.6, 0.35);
       ctx.fits.push(el); return el;
     },
-    fits: [], late: [],
+    fits: [], late: [], clips: [],
     phone(kids, { w = 420, time = '9:41', dark = false } = {}) {
       const hgt = w * 2.05, k = w / 420, bg = dark ? '#0d0f14' : '#ffffff', fg = dark ? '#fff' : '#111';
       const screen = h('div.abs', { style: { inset: 13 * k, borderRadius: 50 * k, overflow: 'hidden', background: bg, color: fg } }, h('div.row.abs', { style: { left: 34 * k, right: 34 * k, top: 14 * k, justifyContent: 'space-between', fontSize: 19 * k, fontWeight: 650, zIndex: 5, fontFamily: "'Inter Variable'" } }, time, h('div.row', { style: { gap: 6 * k } }, icon('signal', 20 * k), icon('wifi', 20 * k), icon('battery-full', 24 * k))), h('div.abs', { style: { left: '50%', top: 12 * k, width: 112 * k, height: 32 * k, marginLeft: -56 * k, borderRadius: 40, background: '#000', zIndex: 6 } }), h('div.abs', { style: { inset: 0, paddingTop: 60 * k } }, kids));
