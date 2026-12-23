@@ -1,12 +1,10 @@
 // Word-timed captions. Words appear as they are spoken; the line re-centres as it grows; spoken words step back.
 import { h, alpha } from './dom.js';
-import { phrases, norm } from './cues.js';
+import { phrases, norm, LIGHT as SMALLW } from './cues.js';
 import { clamp, lerp, ease, apply, hash } from './time.js';
 import { rgb, contrast } from './brand.js';
 const onPlate = (P) => [P.accent, P.accent2, P.bg].find((c) => contrast(rgb(c) || [0, 0, 0], rgb(P.ink) || [0, 0, 0]) >= 3) || P.bg;
 
-// words that carry no weight, set lighter than the rest
-const SMALLW = new Set('a an the of to in on at by for from with as is are was were be been am it its this that these those and or but so if then than i you he she we they me him her us them my your his our their do does did have has had will would can could just very too also not no up out into over about there here what when how who which'.split(' '));
 // a hand-drawn ring says right or wrong. A starred word gets one by itself when it plainly is one of these
 const BAD = new Set('mistake mistakes wrong never stop waste wasted wasting lose losing lost broken fail fails failed bad worst problem error errors slow'.split(' ')), GOOD = new Set('right correct correctly fix fixed fixes solution solved better best perfect perfectly instead done easy works'.split(' '));
 export const ringOf = (w, scene) => { const n = norm(w.w), own = Object.entries(scene.ring || {}).find(([k]) => norm(k) === n); return own ? own[1] : scene.ring === false || !w.em ? null : BAD.has(n) ? 'bad' : GOOD.has(n) ? 'good' : null; };

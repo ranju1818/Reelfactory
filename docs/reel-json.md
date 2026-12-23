@@ -26,6 +26,7 @@
 | `mix` | parts borrowed from other styles: `{"type": "swiss", "colours": "brand", "motion": "clay", "captions": "kinetic", "background": "glass", "transition": "iris"}` |
 | `look` | the ready or saved look it wears. For the record: the style and mix are already copied in |
 | `series` | `{"id": "one-button", "n": 3}`, which part of which series |
+| `room` | Words in the Room only: `{"light": "lamp", "seed": 3}`. `light` is `mine`, `lamp`, `night`, `dusk` or `studio`. Another `seed` deals the words out another way |
 | `loop` | `true` runs the last frame back into the first |
 | `mode` | `faceless`, `presenter`, `face`, `silent` |
 | `format` | `9x16`, `4x5`, `1x1`, `16x9` |
@@ -56,6 +57,7 @@
 | `layout` | face mode only: where you are and where the picture is. See below |
 | `captions` | `false` hides them for this scene |
 | `tag` | `board` and `cutout` only: 2 to 4 words above you, the last one *starred* |
+| `show` | Words in the Room only: `{"word": "caption", "how": "behind"}`, or a list of them. `how` is `behind`, `serif`, `stack`, `glow` or `quiet`. `size` is 0.5 to 1.8, `y` moves it by a share of the height, `color` is `accent`, `second`, `white`, `many` or a hex colour, `late` is seconds |
 | `ring` | Show and Tell only: `{"mistake": "bad"}` or `"good"`, a hand-drawn ring round that caption word. A starred word like *wrong* or *fixed* gets one by itself, `false` stops that |
 | `place` | Cartoon World only: `space`, `city`, `stage`, `sky`, `sea` or `works`. Left out, the words pick one |
 | `sounds` | your own effects: `[{"name": "stamp", "on": "word", "gain": 1}]` |
@@ -66,6 +68,7 @@
 | `layout` | you | the picture |
 |---|---|---|
 | `full` | full screen | none |
+| `room` | full screen, cut out | the words you say, standing in the room behind and beside you |
 | `overlay` | full screen | small, above your head |
 | `above` | cut out, room unchanged | behind your head |
 | `behind` | cut out, room dark and blurred | behind your head |

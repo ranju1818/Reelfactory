@@ -49,12 +49,13 @@ export function findCue(words, phrase, from = 0) {
   return null;
 }
 // Caption phrases: short, never across a sentence end.
-export function phrases(words, maxChars = 26, maxWords = 5) {
+// breath: a comma always ends the group, even after one word
+export function phrases(words, maxChars = 26, maxWords = 5, breath = false) {
   const out = []; let cur = [];
   const len = (a) => a.reduce((n, x) => n + x.w.length + 1, 0);
   words.forEach((w, i) => {
     cur.push(w);
-    const nx = words[i + 1], stop = /[.?!:]["')]*$/.test(w.w), soft = /[,;]$/.test(w.w) && cur.length >= 2;
+    const nx = words[i + 1], stop = /[.?!:]["')]*$/.test(w.w), soft = /[,;]$/.test(w.w) && (breath || cur.length >= 2);
     if (!nx || stop || soft || nx.scene !== w.scene || nx.s - w.e > 0.55 || cur.length >= maxWords || len(cur) + nx.w.length > maxChars) { out.push(cur); cur = []; }
   });
   for (let i = 1; i < out.length; i++) { // no orphan words: pull one back from the previous phrase
@@ -63,3 +64,5 @@ export function phrases(words, maxChars = 26, maxWords = 5) {
   }
   return out.filter((p) => p.length);
 }
+// words that carry no weight, set lighter than the rest
+export const LIGHT = new Set('a an the of to in on at by for from with as is are was were be been am it its this that these those and or but so if then than i you he she we they me him her us them my your his our their do does did have has had will would can could just very too also not no up out into over about there here what when how who which'.split(' '));
