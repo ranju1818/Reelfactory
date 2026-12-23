@@ -45,6 +45,7 @@ Grow
 
 See
   rf studio [--port 4600]                   the dashboard
+  rf phone [--port 4643]                    the dashboard on your phone, to film yourself (same wifi)
   rf styles | rf edits | rf kinds           what you can use
 
 Add --project <id> (or -p <id>) to any command.`;
@@ -97,6 +98,7 @@ const C = {
   async edit() { const p = proj(), id = reelId(p, a[0]), r = S.getReel(p.id, id), { setEdit } = await import('../lib/brain.js'), { editById, EDITS } = await import('../engine/edits.js'), e = editById(a[1] || o.edit); if (!e) throw new U.UserError(`Say which edit: ${EDITS.map((x) => x.id).join(', ')}`); if (!r.face?.video) throw new U.UserError('Edits need a talking video. Start with: rf new --face me.mp4 --edit ' + e.id); S.saveReel(p.id, { ...setEdit(r, e.id, { fresh: true }), style: o.style || e.style, format: o.format || e.format }); log(`${r.title} now has the ${e.name} edit. See it: rf still ${id}`); },
   async carousel() { const p = proj(), id = reelId(p, a[0]), { carousel } = await import('../lib/render.js'), r = await carousel(p.id, id, { ...(o.style && { style: o.style }), format: o.format || '4x5' }); log(`${r.files.length} slides: ${path.relative(process.cwd(), r.dir)}`); },
   async kinds() { const { KINDS } = await import('../lib/catalog.js'); log(Object.entries(KINDS).filter(([, k]) => !k.hidden).map(([n, k]) => `${n.padEnd(10)} ${k.for}\n           ${dim(JSON.stringify(k.ex))}`).join('\n')); },
+  async phone() { const { startPhone } = await import('../studio/server.js'); await startPhone({ port: +(o.port || 4643) }); await new Promise(() => {}); },
   async studio() { const { startStudio } = await import('../studio/server.js'); await startStudio({ port: +(o.port || process.env.PORT || 4600), host: o.host || process.env.RF_HOST || '127.0.0.1' }); await new Promise(() => {}); },
 };
 try { if (!C[cmd]) throw new U.UserError(`"${cmd}" is not a command. Run: rf help`); await C[cmd](); } catch (e) { console.error(e instanceof U.UserError ? `${c(31, 'Stopped:')} ${e.message}` : e.stack || e); process.exit(1); }

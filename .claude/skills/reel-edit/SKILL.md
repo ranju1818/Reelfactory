@@ -16,6 +16,8 @@ An edit decides where the person is and where the graphic is, scene by scene. Th
 5. `rf still <reel>` and open the sheet. Look for: a graphic hidden by the head, a caption on the mouth, a face cropped at the chin, a headline too long to read.
 6. **Show the scenes and stop for a yes**, then `rf make <reel>`.
 
+**No video yet?** They can film it on a phone: `rf phone` prints a code to scan, then New reel, Film myself. Or `rf studio` on the computer and Film it.
+
 ## The framing
 
 The factory finds the head by itself and centres every crop on it. If it gets one wrong, set `"face": { "video": "...", "focus": "50% 30%" }`.

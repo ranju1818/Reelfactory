@@ -69,6 +69,22 @@ Nothing is ever posted unless you ask. `rf publish <reel>` is a dry run; `--real
 
 `docker compose up -d --build` with `RF_PASSWORD` set, behind HTTPS. Projects live in the `projects` volume. Plan on 4 cores and 8 GB of memory. The writer inside the container needs `OPENAI_API_KEY`, because your Claude Code sign-in stays on your own machine. Behind a proxy such as Coolify, Traefik or Caddy, set `RF_PROXY=1` so wrong passwords are counted for each visitor and one person guessing can't lock you out. On a server shared with other apps, cap the container's processors and set `RF_WORKERS=2`.
 
+## Film it on your phone
+
+```bash
+node bin/rf.mjs phone
+```
+
+Scan the code it prints, with the phone on the same wifi. The phone warns once about the certificate, because your computer made it: phone browsers only allow the camera on https. A server with its own address and certificate avoids the warning.
+
+1. **New reel, Film myself.** Type the idea or paste a script. You get it back in short scenes, and you can change any line.
+2. **Record.** The line sits at the top, your face goes in the clear band, one red button at the bottom. Tap to start, tap to stop, and the next scene comes up. The arrows go back. Each take is saved to your own studio as you finish it, so a reload loses nothing.
+3. **Review.** The quiet at both ends is already cut. Drag the ends, play a part, record one again, pick the look, and set your voice against the music. **Rough cut** plays the edit round you before anything is rendered.
+4. **Make my video.** One number from 0 to 100, and Cancel. You can leave the page.
+5. **The result.** Save or share it, make another version in another look, or delete one. **Clean up** removes the raw takes.
+
+No camera? The same page makes a reel from the idea alone, with a voice and moving graphics, a talking cartoon character, or only music. Or upload a video you already have.
+
 ## The dashboard
 
 **Today** shows the next reel to post and what it still needs. Under it:
@@ -76,7 +92,7 @@ Nothing is ever posted unless you ask. `rf publish <reel>` is a dry run; `--real
 - **The box.** Type a thought, paste a link or a script, talk, or drop in a recording. Three drafts come back and play side by side. Pick one and the others are kept. With a writer connected you get three different openings. Without one you get your own words in three looks.
 - **Which would you post?** One opening in two looks. After six picks your styles are put in order, and new drafts start from the top of that list. It is kept in `taste.json` in the project.
 
-**Film it**, on any script, opens the filming room. Your camera sits inside the finished edit while you read one line at a time: captions, cards and cut-out included. It moves on when you stop talking, and you can say any line again. Your lines are then cut together with the pauses taken out. The camera needs `localhost` or an https address. The picture stays in your browser until you press "Cut it together", and then goes only to your own copy of the factory.
+**Film it**, on any script, opens the phone recorder on a small screen and the filming room on a large one. In the filming room your camera sits inside the finished edit while you read one line at a time: captions, cards and cut-out included. It moves on when you stop talking, and you can say any line again. Your lines are then cut together with the pauses taken out. The camera needs `localhost` or an https address. The picture stays in your browser until you press "Cut it together", and then goes only to your own copy of the factory.
 
 **Point to change**, under the player, lets you press a word, icon or photo in the picture and edit it, or say what should change ("make it a list", "Clay style", "change free to half price"). Undo brings it back.
 

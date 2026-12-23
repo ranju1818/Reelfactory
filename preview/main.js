@@ -8,6 +8,7 @@ const here = 'This is the preview, so it has no', NO = [
   [/\/voices\/install$/, 'The voices are installed in your own copy of the factory.'],
   [/\/render$/, `${here} renderer. The player here draws the same frames. To get an MP4, run the factory on your computer or server.`], [/\/reels\/[^/]+\/voice$|\/voice\/[^/]+$/, `${here} voice. Recording works when you run the factory yourself.`],
   [/\/takes\/|\/film$/, 'Filming works here, and nothing you filmed left this tab. Cutting it into a video needs your own copy of the factory.'],
+  [/\/reels\/[^/]+\/make$/, 'The script, the camera and the look all work here. Making the finished video needs your own copy of the factory, on a computer or a server.'],
   [/\/carousel$/, `${here} renderer. Slides are drawn when you run the factory yourself.`],
   [/\/publish$/, 'Posting is off in the preview.'], [/\/pull$/, 'Instagram is not connected in the preview.'], [/\/images$|\/ideas\/make$/, `${here} AI behind it. This works when you run the factory yourself.`], [/\/(media|references)$/, 'Uploads are off in the preview. Your files stay on your computer.'],
 ];
