@@ -23,8 +23,13 @@ export async function loadIcons() { if (!Object.keys(ICONS).length) ICONS = awai
 const ALIAS = { person: 'user', people: 'users', money: 'indian-rupee', dollar: 'dollar-sign', rupee: 'indian-rupee', shop: 'store', time: 'clock', idea: 'lightbulb', script: 'file-text', video: 'clapperboard', chart: 'trending-up', post: 'send', food: 'utensils', phone: 'smartphone', ai: 'sparkles', love: 'heart', order: 'shopping-bag', table: 'armchair', kitchen: 'chef-hat', tick: 'check', cross: 'x', stock: 'package', bill: 'receipt', view: 'eye', comment: 'message-circle', music: 'headphones', sound: 'volume-2', home: 'house', edit: 'pen', smile: 'face-slightly-smiling', laugh: 'face-grinning', frown: 'face-slightly-frowning', sad: 'face-slightly-frowning', meh: 'face-neutral', angry: 'face-angry', filter: 'funnel' };
 // "Truth *alone* wins": the starred words take the accent colour, whole phrases included
 export const starred = (s, color) => String(s).split(/(\*[^*]+\*)/).filter(Boolean).map((q) => (/^\*[^*]+\*$/.test(q) ? h('span', { style: { color } }, q.slice(1, -1)) : q));
-export const hasIcon = (n) => !!(ICONS[n] || ICONS[ALIAS[n]]);
+export const hasIcon = (n) => !!(picOf(n) || ICONS[n] || ICONS[ALIAS[n]]);
+// a picture from a pack, wherever it is asked for: art:emoji/hot-beverage. Ours come in the reel's own colours.
+export const artUrl = (id, P) => `/art/${id.slice(4).split('/').map(encodeURIComponent).join('/')}.svg${P && id.startsWith('art:ours/') ? `?${new URLSearchParams({ bg: P.bg, ink: P.ink, a: P.accent, b: P.accent2 })}` : ''}`;
+// a reel can ask for colour pictures in place of line icons: { "coffee": "art:emoji/hot-beverage" }
+let PICS = {}; export const usePictures = (m) => { PICS = m && typeof m === 'object' ? m : {}; }; export const picOf = (n) => (/^art:/.test(n || '') ? n : PICS[n] || null);
 export function icon(name, size = 48, color = 'currentColor', stroke = 2, fill = 'none') {
+  const pic = size >= 34 && picOf(name); if (pic) return h('img', { class: 'ic pic', 'data-ic': name, src: artUrl(pic), width: size, height: size, style: { width: size, height: size, display: 'block', flex: 'none', objectFit: 'contain' } });
   const node = ICONS[name] || ICONS[ALIAS[name]] || ICONS.sparkles || [];
   return h('svg.ic', { 'data-ic': name, viewBox: '0 0 24 24', width: size, height: size, fill, stroke: color, 'stroke-width': stroke, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: { display: 'block', flex: 'none' } }, node.map(([t, a]) => h(t, { ...a, pathLength: 1 })));
 }

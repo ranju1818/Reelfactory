@@ -28,6 +28,8 @@ function faceLayout(f, L, tall) {
   if (L === 'overlay') set({ over: true, face: [0, 0, w, h], stage: [90, tall ? 190 : 60, w - 180, tall ? 430 : 300], cap: tall ? 1270 : h - 270 });
   if (L === 'above') set({ over: true, cut: true, face: [0, 0, w, h], stage: wide ? [160, 60, w - 320, 520] : box(40, 170, 1000, 760), cap: wide ? h - 230 : y(1290) });
   if (L === 'behind') set({ over: true, cut: true, dim: true, face: [0, 0, w, h], stage: wide ? [80, 60, w - 160, 780] : box(40, 170, 1000, 980), cap: wide ? h - 230 : y(1290) });
+  // room: the words are the picture. They stand in your room with you, some behind your head (engine/core/room.js)
+  if (L === 'room') set({ over: true, cut: true, room: true, stageHidden: true, face: [0, 0, w, h], stage: wide ? [160, 60, w - 320, 520] : box(60, 190, 960, 420), cap: wide ? h - 230 : y(1290) });
   if (L === 'low') set({ over: true, hole: true, face: wide ? [0, 0, w - 960, h] : box(0, 0, w, 960), stage: wide ? [w - 920, 90, 880, h - 180] : box(40, 1000, 1000, 610), cap: wide ? h - 230 : y(790), ...(wide ? { capX: [60, w - 980] } : {}) });
   if (L === 'split') set(wide ? { face: [w / 2, 0, w / 2, h], stage: [90, 110, w / 2 - 180, h - 380], cap: h - 220, capX: half } : { face: [0, h * 0.52, w, h * 0.48], stage: [60, tall ? 180 : 50, w - 120, h * 0.52 - (tall ? 340 : 200)], cap: h * 0.52 - (tall ? 140 : 130) });
   // half: exactly half and half, captions on the line between. sheet: you full screen, something rising over your lower half. capMid: captions are centred on that height, not started from it

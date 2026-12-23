@@ -1,16 +1,16 @@
 ---
 name: reel-edit
-description: Edit someone's own talking video in a named edit from the style menu - Show and Tell, Box Frame, Reels Above Head, Behind the Head, Business, Explainer, Split, Ranking, SaaS, Word Cards, Paper Desk, Cut & Paste, Cartoon World, or wide Side by Side, Corner Cam, Chapters, Studio Frame. Use for "edit this video as...", "put the graphics behind my head", "tier list edit", "add graphics to my talking head", or when they paste a prompt from the style menu. Also makes carousel slides from a reel.
+description: Edit someone's own talking video in a named edit from the style menu - Words in the Room, Show and Tell, Box Frame, Reels Above Head, Behind the Head, Business, Explainer, Split, Ranking, SaaS, Word Cards, Paper Desk, Cut & Paste, Cartoon World, or wide Side by Side, Corner Cam, Chapters, Studio Frame. Use for "edit this video as...", "put a word behind my head", "put the graphics behind my head", "tier list edit", "add graphics to my talking head", or when they paste a prompt from the style menu. Also makes carousel slides from a reel.
 ---
 
 # Edit a talking video
 
 An edit decides where the person is and where the graphic is, scene by scene. The words are theirs and never change.
 
-`rf edits` lists all 17 with what each needs. The studio's **Styles** page shows them moving.
+`rf edits` lists all 18 with what each needs. The studio's **Styles** page shows them moving.
 
 1. **Get the video in.** If the message has a file, use its path. Otherwise ask for it. `rf projects` for the brand; without one, use `reel-setup`.
-2. **Pick the edit.** Use the one they named. If they named none: a list they rank is `ranking`, steps are `explainer`, a product is `saas`, numbers are `business` or `split`, something that happens on a screen or can be acted out is `show-and-tell`, showing their own work is `above-head`, a story or opinion is `box-frame` or `word-cards`. Tips, tools and anything shown with objects is `cut-paste`. A story, or a video with no set behind them, is `cartoon-world`. A lesson on a screen is `corner-cam`.
+2. **Pick the edit.** Use the one they named. If they named none: 5 to 30 seconds to camera with space above the head, where the words are the picture, is `in-the-room`, a list they rank is `ranking`, steps are `explainer`, a product is `saas`, numbers are `business` or `split`, something that happens on a screen or can be acted out is `show-and-tell`, showing their own work is `above-head`, a story or opinion is `box-frame` or `word-cards`. Tips, tools and anything shown with objects is `cut-paste`. A story, or a video with no set behind them, is `cartoon-world`. A lesson on a screen is `corner-cam`.
 3. **Cut it tight.** `rf cut <video>` lists the long pauses, ums and lines said twice. Show them the list, then `rf cut <video> --go` with `--keep` for any they want left in. It writes `<name>-tight.mp4`, and that is the file to edit. Skip this if they already cut it.
 4. `rf new --face <video> --edit <edit> -p <id>`. It listens to the video, cuts it into scenes at sentence ends, and picks a graphic for each.
 5. **Fix the graphics.** Read `reel.json` against the edit's `ask` in `engine/edits.js`: it says which kinds fit which layout. `rf check` warns about any that don't. Every number and name on screen must be one they say, or one in `project.json`. In a tier list, the tier is always the one they say. If they don't say one, ask.
@@ -28,6 +28,19 @@ The factory finds the head by itself and centres every crop on it. If it gets on
 ## Changing it later
 
 `rf edit <reel> <edit>` lays every scene out again and keeps the words. To move one scene, set its `layout` (listed in `docs/reel-json.md`). Each edit is drawn for one style. Another style works, but some edits lose their own background or type.
+
+## Words in the Room
+
+The spoken words are the only graphic. One big word in capitals stands behind the head, others are a serif word, a stack or a word that lights the room, and the rest are small captions of up to three words. Best on 5 to 30 seconds with one person and space above the head.
+
+1. Ask for the brand and product names they say, and put them in the project's `names`. Then show what was heard in one line and ask which words are wrong. A corrected word keeps its moment.
+2. Ask which word goes behind the head, or star the strongest one per line yourself and say which. Leave one line in three without a star.
+3. `"room": {"light": "lamp"}` changes the light: `mine`, `lamp`, `night`, `dusk`, `studio`. It is colour, shade and a lit edge on the person. It is not a new room.
+4. Per scene, `"show": {"word": "caption", "how": "behind"}`. `how` is `behind`, `serif`, `stack`, `glow` or `quiet`. Also `size` 0.5 to 1.8, `y`, `color` and `late` in seconds. A list of these gives one line more than one.
+5. The first run fetches a 26 MB cut-out model and works at about 0.4 seconds a frame. Say so before you start. `RF_CUTOUT=quick` uses the rougher outline.
+6. Afterwards `out/reel-still.png` holds a frame with the big word, for a post or a thumbnail.
+
+Changes come as notes on a moment, in the studio beside the finished video or with `rf fix <reel> 0:03.2 "make it blue"`. Change only what the note says. If they liked a change, offer to keep it as a rule.
 
 ## Show and Tell
 
