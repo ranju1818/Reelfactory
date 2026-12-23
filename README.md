@@ -18,9 +18,10 @@ node bin/rf.mjs connect yoursite.com
 npm start                     # http://localhost:4600
 ```
 
-Three ways to drive it:
+Four ways to drive it:
 
 - **Dashboard:** `npm start`
+- **The AI app you already pay for:** Claude, ChatGPT, Codex, Muse Code, Cursor or Gemini CLI, over MCP. **Connections, AI apps** has the lines to paste.
 - **Claude Code, in this folder:** `/reel why your second round of orders never happens`
 - **Command line:** `rf new "topic"`, read the script, then `rf make`. (`npm link` gives you the short `rf`.)
 
@@ -35,7 +36,11 @@ Three ways to drive it:
 
 Start from what you're making. There are 18 kinds of reel in five groups: products and business, teaching, opinion and people, yoga and spirituality, stories. Each has its beats, its pause, openings that suit it and three or four looks. `rf types` lists them. The shapes come from what worked on 19 channels, most of them Indian: [what we found, and how far to trust it](docs/patterns.md).
 
-Underneath are 34 styles, 25 ready looks that mix them, 17 ways to edit a talking video, 49 kinds of scene, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf looks`, `rf edits` and `rf kinds` list them.
+Underneath are 34 styles, 25 ready looks that mix them, 18 ways to edit a talking video, 51 kinds of scene, a library of over 4,000 pictures, and custom scenes written in code when none of those fit. Shapes: 9:16, 4:5, 1:1, 16:9. `rf styles`, `rf looks`, `rf edits` and `rf kinds` list them.
+
+## Same brand, never the same reel twice
+
+Each new reel is compared with the brand's last twelve and dressed so it doesn't repeat them: another look, a backdrop drawn for that reel, another way to compose the opening, other pictures, another band. Your colours, typeface and words stay. **Another direction** on a reel, or `rf ways <reel>`, plays three more. How it chooses, and where every picture comes from, is in [docs/pictures.md](docs/pictures.md).
 
 ## The voice
 
@@ -51,7 +56,7 @@ Ten of the 34 styles already have such a film. When a scene is a few words, the 
 
 ## Editing your own video
 
-Raw footage first gets cut tight. `rf cut me.mp4` lists the long pauses, the ums and the lines you said twice. `--go` takes them out into a new file, and `--keep 2,5` leaves some in. In the dashboard the same list sits under **New reel, I have a video**, on a strip of your sound, and you can hear each one before you cut it.
+Raw footage first gets cut tight. `rf cut me.mp4` lists the long pauses, the ums and the lines you said twice. `--go` takes them out into a new file, and `--keep 2,5` leaves some in. In the dashboard the same list comes up when you add a recording under **Create**, on a strip of your sound, and you can hear each one before you cut it.
 
 `rf new --face me.mp4 --edit behind-head` listens to what you said and edits it that way: graphics behind your head, you in a tall frame, a tier list, a diagram under your face, a corner window, and more. `rf edit <reel> <name>` changes it later. The factory finds your head and frames every shot on it. Cutting you out of the room runs on your own machine, with [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0). `rf carousel <reel>` turns any reel into slides.
 
@@ -59,15 +64,17 @@ Raw footage first gets cut tight. `rf cut me.mp4` lists the long pauses, the ums
 
 Type in a reel's numbers, or connect Instagram and pull them. `rf learn` compares openings, styles, lengths and endings, and writes `playbook.md`, which the writer reads before every script. It makes no rule until there are at least three reels on each side of a comparison. You can add your own rules, and they are never overwritten.
 
-`rf reverse video.mp4` takes a reference apart: cuts, pace, palette, words, sound. New reels can follow its structure. Mark three or four as loved and one as hated, answer a few questions, and `rf rules make` writes your rule book, which every later edit follows. The dashboard has it under **Styles, Rule book**.
+`rf reverse video.mp4` takes a reference apart: cuts, pace, palette, words, sound. New reels can follow its structure. Mark three or four as loved and one as hated, answer a few questions, and `rf rules make` writes your rule book, which every later edit follows. The dashboard has it under **Brand, Rules**.
 
 ## Checks
 
 A finished file is measured before it is called ready: size, frame rate, loudness (-14 LUFS), true peak, frozen or black stretches, text outside the safe area or under Instagram's buttons, tiny text, captions over graphics, pace, hook length, and numbers that aren't in your facts. It measures sound, but listen once before you post.
 
-## Posting
+## Accounts and posting
 
-Nothing is ever posted unless you ask. `rf publish <reel>` is a dry run; `--really` posts it. Scheduled reels go out by themselves only with `RF_AUTOPUBLISH=1` and the dashboard running.
+**Connections** takes a [Buffer](https://buffer.com) key, which brings in every account you have there (Instagram, YouTube, TikTok, LinkedIn and the rest), or an Instagram token of your own. Each account belongs to a brand, so a brand can only post to its own. **Calendar** and **Results** cover one brand or all of them. Accounts that were signed out show up on Home with what to do about it.
+
+Nothing is ever posted unless you ask. The Post step shows exactly what goes where and waits for a yes. On the command line `rf publish <reel>` is a dry run and `--really` posts it. Scheduled reels go out by themselves only with `RF_AUTOPUBLISH=1` and the dashboard running.
 
 ## On a server
 
@@ -91,27 +98,27 @@ No camera? The same page makes a reel from the idea alone, with a voice and movi
 
 ## The dashboard
 
-**Today** shows the next reel to post and what it still needs. Under it:
+One sidebar, one brand at a time or all of them together, and one big button: **Create**.
 
-- **The box.** Type a thought, paste a link or a script, talk, or drop in a recording. Three drafts come back and play side by side. Pick one and the others are kept. With a writer connected you get three different openings. Without one you get your own words in three looks.
-- **Which would you post?** One opening in two looks. After six picks your styles are put in order, and new drafts start from the top of that list. It is kept in `taste.json` in the project.
+- **Home.** What's waiting for you, the next seven days and the last thirty. The box takes an idea, a link, a whole script, your voice or a recording.
+- **Create.** The box again with everything beside it: the kind of reel, how it should look, how long. "Write three" brings three drafts that play side by side. With a writer connected you get three different openings. Without one you get your own words in three looks. **Search the web for styles** finds reels, Shorts and TikToks in the spirit of your idea and turns one into a new look: its pace, type and structure, never its footage.
+- **Reels.** Every reel goes through four steps: Idea, Script, Video, Post. Each page has one yellow button, the next thing to do.
+- **Edit** opens the reel scene by scene. Press a word, icon or photo in the picture and change that, or say what should change ("make it a list", "Clay style"). Undo brings it back.
+- **Calendar** and **Results** are described above.
+- **Styles** has looks, every style, 18 kinds of reel, edits for talking videos, cards and endings, and pictures. "Every style" plays one story in all of them at the same second.
+- **Playground**, from any reel or look, tries things on one video: a whole look, or only the type, colours, motion, captions, background or scene change of another. Nothing is saved until you press Use it.
+- **Series** gives every part the same name, look and shape, counts the parts and says when the next one is due.
+- **Brand** holds the facts scripts may state, colours, voice, rules and files.
+- **Team**, for whoever runs the studio: who is in, which brands they see and what they may do.
 
-**Film it**, on any script, opens the phone recorder on a small screen and the filming room on a large one. In the filming room your camera sits inside the finished edit while you read one line at a time: captions, cards and cut-out included. It moves on when you stop talking, and you can say any line again. Your lines are then cut together with the pauses taken out. The camera needs `localhost` or an https address. The picture stays in your browser until you press "Cut it together", and then goes only to your own copy of the factory.
+**Film it**, on any script, opens the phone recorder on a small screen and the filming room on a large one. In the filming room your camera sits inside the finished edit while you read one line at a time, and moves on when you stop talking. The camera needs `localhost` or an https address. The picture stays in your browser until you press "Cut it together", and then goes only to your own copy of the factory.
 
-**Styles** starts from what you're making. Pick a kind and watch it play, with its beats lit as they pass and its looks one press away. The styles, edits, scene kinds and everything you kept are the other tabs.
-
-**Playground** is for trying things on one video. Dress the whole reel or a single scene, take only the colours from one style and the captions from another, put two versions side by side in step, undo, or press Surprise me. Nothing is saved until you press Use it. A look you like can be kept by name and worn by any reel.
-
-**Series** gives every part the same name, look and shape, counts the parts and says when the next one is due. **Reels** groups by series and finds by kind, state or words.
-
-**Point to change**, under the player, lets you press a word, icon or photo in the picture and edit it, or say what should change ("make it a list", "Clay style", "change free to half price"). Undo brings it back.
-
-Under Styles, Every look plays one story in every style at the same second. Pause or drag the player and all of them follow. `node scripts/style-videos.mjs [style ...]` renders those videos again after you change a style (about a minute each). The rules the interface follows are in [DESIGN.md](DESIGN.md).
+`node scripts/style-videos.mjs [style ...]` renders the style videos again after you change a style (about a minute each). The rules the interface follows are in [DESIGN.md](DESIGN.md).
 
 ## Hosted preview
 
-`node scripts/preview.mjs` builds `dist/`, a static copy of the dashboard and player with an invented cafe, which is what Vercel deploys (`vercel.json`). It has no server, keys or real projects in it, and edits stay in the visitor's tab. It can't render, record voice or post: that needs Chromium, ffmpeg and a disk, so run the factory on your computer or with Docker.
+`node scripts/preview.mjs` builds `dist/`, a static copy of the dashboard and player with two invented brands, which is what Vercel deploys (`vercel.json`). It has no server, keys or real projects in it, and edits stay in the visitor's tab. It can't render, record voice or post: that needs Chromium, ffmpeg and a disk, so run the factory on your computer or with Docker.
 
 ## More
 
-[How it works](docs/how-it-works.md) · [reel.json format](docs/reel-json.md) · [What works, and the evidence](docs/patterns.md) · [Where the styles come from](docs/styles.md)
+[How it works](docs/how-it-works.md) · [Pictures](docs/pictures.md) · [For a team](docs/server.md) · [reel.json format](docs/reel-json.md) · [What works, and the evidence](docs/patterns.md) · [Where the styles come from](docs/styles.md)

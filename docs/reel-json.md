@@ -23,7 +23,8 @@
 |---|---|
 | `type` | the kind of reel, see `rf types`. Gives it its beats, pauses and ending |
 | `style` | one of 34, see `rf styles` |
-| `mix` | parts borrowed from other styles: `{"type": "swiss", "colours": "brand", "motion": "clay", "captions": "kinetic", "background": "glass", "transition": "iris"}` |
+| `mix` | parts borrowed from other styles: `{"type": "swiss", "colours": "brand", "motion": "clay", "captions": "kinetic", "background": "glass", "transition": "iris"}`. `background` also takes a drawn backdrop, `art:kolam:41` (see [pictures.md](pictures.md)) |
+| `seed` | a number behind everything drawn by chance: backdrop, posters, tune. Change it for another version of the same look |
 | `look` | the ready or saved look it wears. For the record: the style and mix are already copied in |
 | `series` | `{"id": "one-button", "n": 3}`, which part of which series |
 | `room` | Words in the Room only: `{"light": "lamp", "seed": 3}`. `light` is `mine`, `lamp`, `night`, `dusk` or `studio`. Another `seed` deals the words out another way |
@@ -48,6 +49,7 @@
 | `speak` | how to pronounce it, when that differs from the caption |
 | `kind`, `data` | the picture, see `rf kinds`, or `custom` with a file in `scenes/` |
 | `chip` | a small tag above the picture |
+| `data.src`, `data.icon` | a file in `media/`, or a picture that ships with the studio: `art:ours/rocket`, `art:emoji/hot-beverage`, `art:logos/figma`, `art:flags/in` |
 | `style`, `mix` | this scene in another style, or with borrowed parts |
 | `film` | in the styles with a film behind them: `front` keeps the film sharp and the words in its sky, `back` puts it out of focus behind the content. Left out, the kind of scene decides |
 | `invert` | the style's opposite palette. Use it once, on the turn |

@@ -13,6 +13,8 @@ Start with the kind of reel (`rf types`): each one names three or four looks tha
 
 **More than one look in a reel.** `rf look <reel> <look>` dresses it. A scene can have its own `"style"`, and `"mix"` borrows single parts: `{"type": "swiss", "captions": "kinetic", "colours": "brand"}`. Two looks in one reel is a turn. Four is noise. `rf look <reel> --save "<name>"` keeps the result for later reels.
 
+**Different every time.** A new reel is dressed to differ from the last twelve. `rf ways <reel>` says how, and offers three more. Don't undo that by hand-picking the same style again unless they asked for it.
+
 **Brand colour:** the accent comes from `project.json`. Set `"brandColors": false` on a reel to see the style's own palette.
 
 **Adding one:** a style is an entry in `engine/styles/index.js`: fonts, two palettes (`main`, `invert`), caption behaviour, motion, transition, background, `css`, music and effects. Copy the nearest one and change at least palette, type, entrance and music, or it's a recolour. Then:

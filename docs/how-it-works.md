@@ -21,7 +21,7 @@ projects/<brand>/
   notes.md        your rules, read before every script
   playbook.md     what results have shown
   ideas.json
-  media/          photos, clips, screens, logo, songs
+  media/          photos, clips, screens, logo, songs, drawings, and credits.json for what came from a museum or stock site
   references/     videos taken apart, marked good or bad
   rulebook.json   the rules those videos and your answers add up to, also as rulebook.md
   reels/<reel>/
@@ -44,6 +44,12 @@ projects/<brand>/
 - **Kinds of reel** (`lib/types.js`). Each has beats with seconds, openings, looks, and where the silence goes. The writer gets the shape, `shape()` puts the pause and the loop in, and an example of each (`lib/type-samples.js`) plays on the Styles page. Lines that still hold the example's words are pointed out before you render.
 - **Looks** (`engine/ready.js`, `engine/styles/mix.js`, `lib/looks.js`). A look names a style for the whole reel and, if it likes, another for the opening, the showing, the proof and the ask. A mix borrows one part of a style: type, colours, motion, captions, background or scene change. Putting a look on copies it into `reel.json`, so changing the look later never changes a reel you already made.
 - **The playground** (`studio/web/play.js`). The player takes new looks while it runs (`wear`), so nothing reloads and both players stay in step.
+- **Its own direction** (`lib/direction.js`, last step of `finish` in `lib/looks.js`). A new reel is compared with the last twelve. Look, backdrop, the way the opening is composed, the kind of pictures, the band and its beat are chosen so that as many as possible haven't been used lately. Colours, typeface and words are never touched. The same reel always gets the same choices, because they come from its seed.
+- **Pictures** (`lib/art.js`, `lib/archive.js`, `lib/draw.js`, `engine/core/svg.js`, `engine/styles/patterns.js`). See [pictures.md](pictures.md).
+- **Style finder** (`lib/scout.js`, `studio/web/scout.js`). Searches the web for reels near an idea, describes the ones worth learning from, and turns one into a look made of the factory's own parts. Nothing is downloaded from Instagram, YouTube or TikTok.
+- **Accounts** (`lib/accounts.js`, `lib/post.js`). Accounts come from Buffer or an Instagram token and each belongs to one brand. `send` first says exactly what would go where. Only a second call with a yes posts. The state of every post is read back, so a sign-out shows up on Home.
+- **AI apps** (`lib/mcp.js`, `lib/door.js`). 21 tools over MCP: on this computer through `rf mcp`, on a server at `/mcp` with sign-in. Making a video needs the script to have been approved, and posting needs a one-time code that comes from showing the person what would go out.
+- **Team** (`lib/team.js`). Four levels, each person's own brands, checked on every request. See [server.md](server.md).
 - **Series** (`series` in `project.json`). Name, kind, look, length and rhythm. The next part takes the next number.
 - **Films** (`engine/core/film.js`, `engine/world/backdrop.js`). `film.js` decides whether the film or the content is the picture, and keeps words above the subject. The subject's own outline is a mask per frame in `engine/backdrops/<film>/m/`, made by `scripts/mattes.mjs`.
 - **Drafts** (`drafts` in `lib/brain.js`). One idea, three openings with different angles and looks. The first look is the project's own, the rest follow the taste order.
@@ -58,4 +64,4 @@ projects/<brand>/
 - **Notes on a moment** (`lib/notes.js`, `studio/web/notes.js`). A note holds a time and your words. Applying it finds the word on screen at that time and changes only that. What the rules can't read goes to `lib/tell.js`. A note you keep joins the brand's notes, and a light you keep becomes the brand's light.
 - **The words it heard** (`studio/web/heard.js`, `doubts` in `lib/notes.js`). Names from the brand's `names` are compared by sound with what was heard. A corrected word keeps its time.
 - **The rule book** (`lib/references.js`, `lib/rulebook.js`, `studio/web/rules.js`). Every video you mark is measured the same way. A rule is written only where most of the loved ones agree, an answer of yours beats a measurement, and a rule you wrote or removed stays that way when the book is made again. The writer reads it before every script, and the checks name the rule a reel breaks.
-- **Typing** (`line=` in `lib/play.js`). New reel lays out what you type while you type it. Nothing is saved.
+- **Typing** (`line=` in `lib/play.js`). Create lays out what you type while you type it. Nothing is saved.
