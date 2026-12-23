@@ -67,6 +67,14 @@ See
   rf scout "<idea>" [--link <url>]           your looks for an idea, and new ones found on the web
   rf accounts                               the social accounts that are connected
 
+Agents (one run from an idea to a post, with one stop for your yes)
+  rf crew                                   where the run is
+  rf crew start ["<topic>"] [--script f]    start one; with no topic the agents find it
+  rf crew go                                carry on with the work
+  rf crew task | rf crew done <agent> <f>   for an AI doing the thinking: read the task, hand in the answer as JSON
+  rf crew yes [--link <url>] [--really]     your yes. --link if you posted it yourself, --really sends it to the brand's accounts
+  rf crew again | rf crew stop              make it again after a change | drop the run
+
 Add --project <id> (or -p <id>) to any command.`;
 const [, , cmd, ...argv] = process.argv, O = (n) => ({ type: 'string', ...n }), B = { type: 'boolean' };
 let o, a; try { ({ values: o, positionals: a } = parseArgs({ args: argv, allowPositionals: true, options: { project: O({ short: 'p' }), ...Object.fromEntries('id edit name url accent handle audience offer description style styles mode length format language reference face script title at theme add rule source views reach likes comments saved shares avgWatch skipRate follows usual port host workers presenter make quality starter seconds fps samples type look series part save of every line colour captions motion sound layout keep also link wear more pack n from take'.split(' ').map((k) => [k, O()])), draft: B, force: B, pull: B, really: B, go: B, json: B, 'no-words': B, 'no-qa': B, good: B, bad: B, film: B, help: { ...B, short: 'h' } } })); } catch (e) { console.error(`${e.message.split('. ')[0]}. Run: rf help`); process.exit(1); }
@@ -149,6 +157,20 @@ const C = {
   async phone() { const { startPhone } = await import('../studio/server.js'); await startPhone({ port: +(o.port || 4643) }); await new Promise(() => {}); },
   // AI apps talk to this over stdin and stdout, so nothing else may print there
   async mcp() { console.log = console.error; const { serveStdio } = await import('@modelcontextprotocol/server/stdio'), { makeMcp } = await import('../lib/mcp.js'); serveStdio(() => makeMcp()); await new Promise((k) => process.stdin.once('close', k)); process.exit(0); },
+  async crew() {
+    const p = proj(), C = await import('../lib/crew.js'), sub = a[0] || 'status', cur = () => { const r = C.current(p.id); if (!r) throw new U.UserError('No run is going. Start one: rf crew start'); return r; }, mark = { done: 'x', working: '>', asking: '?', waiting: '!', failed: '#', skipped: '-', later: '~', next: ' ' };
+    const show = (run) => { if (o.json) return log(JSON.stringify(C.view(run), null, 2)); log(`\n${p.name}: ${run.topic || 'finding the idea'}  (${run.state}${run.waits ? `, waits for ${run.waits === 'video' ? 'your yes' : run.waits}` : ''})`); for (const st of C.STEPS) { log(`\n${st.n}. ${st.name}`); for (const g of C.AGENTS.filter((x) => x.step === st.id)) { const s = run.steps.find((x) => x.id === g.id); log(`  [${mark[s.state] || ' '}] ${g.name.padEnd(22)} ${s.note || g.does}`); } } log(''); if (run.state === 'asking') log('An AI has to do this step. Read it: rf crew task'); else if (run.waits === 'video') log(`Watch it: ${path.relative(process.cwd(), path.join(S.rdir(p.id, run.reel), 'out', 'reel.mp4'))}\nThen: rf crew yes --link <url> (you posted it), rf crew yes --really (send it out), or rf crew again`); else if (run.waits === 'script') log(`Read the script: rf show ${run.reel}\nThen: rf crew yes`); else if (run.waits === 'fix') log(`Fix it: rf edit ${run.reel}, then rf crew again`); else if (run.waits === 'account') log('No account to send it to. Connect one in the studio, or: rf crew yes --link <url>'); else if (run.state === 'failed') log(`It stopped: ${run.error}\nTry again: rf crew go`); };
+    const go = async (id) => show(await C.work(p.id, id, { say: progress }));
+    if (sub === 'status') { const r = C.current(p.id) || C.list(p.id, 1)[0]; return r ? show(r) : log('No run yet. Start one: rf crew start'); }
+    if (sub === 'start') return go(C.start(p.id, { topic: a.slice(1).join(' '), script: o.script ? fs.readFileSync(o.script, 'utf8') : '' }).id);
+    if (sub === 'go') return go(cur().id);
+    if (sub === 'task') { const b = await C.brief(p.id, cur().id); return log(o.json ? JSON.stringify(b, null, 2) : b.waiting_for_you ? `${b.name}: ${b.does}${b.may_search_the_web ? ' (search the web for this)' : ''}\n\n${b.task}\n\nHand it in: rf crew done ${b.agent} <file.json>` : b.say); }
+    if (sub === 'done') { if (!a[1] || !a[2]) throw new U.UserError('Say which agent and give the file: rf crew done research topics.json'); let j; try { j = JSON.parse(fs.readFileSync(a[2], 'utf8')); } catch { throw new U.UserError('That file is not JSON.'); } const r = cur(); await C.handIn(p.id, r.id, a[1], j); return go(r.id); }
+    if (sub === 'yes') { const r = cur(); if (r.waits === 'script') C.decide(p.id, r.id, { yes: true }); else if (o.link) C.decide(p.id, r.id, { yes: true, hand: { service: o.of || 'instagram', link: o.link } }); else if (o.really) C.decide(p.id, r.id, { yes: true, at: o.at || null, accounts: (await import('../lib/accounts.js')).accounts(p.id).filter((x) => !x.off).map((x) => x.id) }); else throw new U.UserError('Nothing was sent. Add --link <url> if you posted it yourself, or --really to send it to this brand\'s accounts.'); return go(r.id); }
+    if (sub === 'again') { const r = cur(); C.decide(p.id, r.id, { again: true }); return go(r.id); }
+    if (sub === 'stop') return show(C.stop(p.id, cur().id));
+    throw new U.UserError('Use: rf crew [start|go|task|done|yes|again|stop]');
+  },
   async accounts() { const { accounts } = await import('../lib/accounts.js'), l = accounts(); if (!l.length) return log('No accounts yet. Open the studio, Connections.'); for (const a of l) log(`${a.network.padEnd(12)} ${a.name.padEnd(28)} ${a.brand || 'no brand yet'}${a.off ? `  ${a.off}` : ''}`); },
   async scout() { const p = proj(), { scout } = await import('../lib/scout.js'), r = await scout(p.id, a.join(' '), { link: o.link || '', type: o.type || '', log: say }); if (o.json) return log(JSON.stringify(r, null, 2)); log(`\nFrom your styles\n${r.ours.map((l) => `  ${l.name}: ${l.why}`).join('\n')}\n\nFrom the web`); for (const f of r.finds) log(`  ${f.look.name}${f.score != null ? `, ${f.score}/10 for this idea` : ''}\n    ${f.url}\n    ${f.takes.join('. ')}\n    Left behind: ${f.leaves}`); if (r.links.length) log(`\nCould not look at these. Open them, and drop the video in if one is right:\n${r.links.map((l) => `  ${l.url}`).join('\n')}`); if (r.best) log(`\n${r.best.from === 'web' ? 'Best for this idea: one from the web' : 'Best for this idea: your own look'}. ${r.best.why}`); },
   async studio() { const { startStudio } = await import('../studio/server.js'); await startStudio({ port: +(o.port || process.env.PORT || 4600), host: o.host || process.env.RF_HOST || '127.0.0.1' }); await new Promise(() => {}); },
