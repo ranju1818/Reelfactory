@@ -92,3 +92,39 @@
 `edit` on the reel names one from `rf edits` and sets these for you. A scene keeps its own layout if the edit allows it.
 
 **Timing inside `data`:** `"on"` takes a word from `say`, `"40%"`, or `"1.2s"`.
+
+## Layers
+
+`layers` is a list of things placed over the reel by hand, by the editor, or by Claude. A scene decides what the picture is. A layer sits on top of it (or behind the captions) for a stretch of time, wherever you put it.
+
+```json
+"layers": [
+  { "id": "tag1", "type": "text", "text": "New this *week*", "scene": "s1", "at": 0.3, "dur": 2, "x": 0.5, "y": 0.2, "size": 64, "bg": "accent", "enter": "pop", "sound": "pop" },
+  { "id": "zoom1", "type": "zoom", "scene": "s2", "at": 0.4, "dur": 1.2, "scale": 1.3, "x": 0.5, "y": 0.42 },
+  { "id": "shot1", "type": "clip", "src": "screen.mp4", "scene": "s3", "at": 0, "dur": 4, "w": 0.8, "fit": "contain" },
+  { "id": "s1", "type": "sound", "sound": "whoosh", "scene": "s2", "at": 0.1 }
+]
+```
+
+Every layer has an `id` of its own, a `type`, `at` (seconds) and `dur` (seconds, not for a sound). With `scene`, `at` counts from the start of that scene, so the layer stays with its line when the reel gets longer or shorter. Without it, `at` counts from the start of the reel.
+
+`x`, `y`, `w` and `h` are shares of the frame: `0.5, 0.5` is the middle, `w: 0.4` is 40% of the width. The same layer fits 9:16, 1:1 and 16:9.
+
+| `type` | what it is | its own keys |
+|---|---|---|
+| `text` | words anywhere | `text` (stars colour a word), `size` 12 to 420, `font` (`display`, `body`, `accent`, `label`, `mono`), `align`, `color`, `bg` for a label behind it |
+| `box` | a rectangle: a card, a bar, a highlight | `fill`, `stroke`, `line`, `radius` |
+| `ring` | a circle or an oval | `fill`, `stroke`, `line` |
+| `picture` | a file from `media/` or `art:` from the library | `src`, `fit` (`cover`, `contain`), `radius` |
+| `clip` | a video from `media/`, playing in a window | `src`, `from` (where it starts), `fit`, `radius` |
+| `motion` | a piece from the motion library | `piece`, `opts` |
+| `zoom` | pushes the picture in on a point and back out | `scale` 1.02 to 4, `x`, `y` (the point), `ramp` seconds, 0 for a hard cut |
+| `sound` | one sound effect at one moment | `sound` (a name from `rf sounds`), `gain` |
+
+Any layer you can see also takes `enter` and `exit` (`none`, `fade`, `pop`, `rise`, `drop`, `left`, `right`, `wipe`, `blur`, and `type` to enter), `move` while it stays (`float`, `pulse`, `sway`, `spin`), `rot` in degrees, `opacity`, `shadow`, `front: false` to sit behind the captions, `hidden`, a `name` for the list, and `sound` to play one as it lands.
+
+Colours are `ink`, `accent`, `second`, `bg`, `card`, `white`, `black`, `none`, or a hex like `#ffcc00`. The named ones follow the look of the scene the layer sits in, so a layer keeps matching when the look changes.
+
+A zoom scales the scene. Captions and layers keep their size and place, so nothing readable gets cropped. A screen recording goes in as a `clip` with `fit: "contain"`. To look closer at part of it, put a `zoom` over the same stretch instead of cropping the file.
+
+`rf check` reads layers too. At most 150.

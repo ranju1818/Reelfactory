@@ -1,5 +1,5 @@
 // The player: script + style in, a stage that can show any moment out. seek(t) is pure, so preview and render are the same picture.
-import { h, loadIcons, usePictures, fitText, alpha } from './dom.js';
+import { h, loadIcons, usePictures, fitText, alpha, artUrl } from './dom.js';
 import { clamp, ease, lerp, apply, hash } from './time.js';
 import { layoutFor } from './layout.js';
 import { buildClock } from './timing.js';
@@ -16,6 +16,7 @@ import { packFor } from './sounds.js';
 import { filmStage, filmLeads, saysIt } from './film.js';
 import { mixed, lettersCss } from '../styles/mix.js';
 import { makeRoom } from './room.js';
+import { buildLayers } from './layers.js';
 // scripts that need their own font, loaded only when the reel uses them
 const SCRIPTS = [[/[\u0900-\u097f]/, "700 40px 'Noto Sans Devanagari'", "400 40px 'Tiro Devanagari Sanskrit'"], [/[\u0c80-\u0cff]/, "700 40px 'Noto Sans Kannada'", "400 40px 'Noto Sans Kannada'"], [/[\u0b80-\u0bff]/, "700 40px 'Noto Sans Tamil'", "400 40px 'Noto Sans Tamil'"], [/[\u0c00-\u0c7f]/, "700 40px 'Noto Sans Telugu'", "400 40px 'Noto Sans Telugu'"]];
 
@@ -157,13 +158,23 @@ export async function mount(host, { reel, project = {}, heard = null, voiceDur =
   scenes.forEach((s) => { for (const c of [s.ctx.clipEl, ...s.ctx.clips].filter(Boolean)) { const src = c.dataset.clip; if (live) { const v = h('video', { src: `${base}${src}`, muted: '', playsinline: '', preload: 'auto', loop: '' }); v.muted = true; v.style.cssText = c.style.cssText; c.replaceWith(v); feed(v, src, +c.dataset.from || 0, s); } else feed(c, src, +c.dataset.from || 0, s); } });
   const feedAt = async (t, playing) => { for (const f of feeds) { const local = (f.box ? t - f.box.start : t) + f.from; if (f.box && (t < f.box.start - 0.5 || t > f.box.end + 0.5)) { if (live) f.el.pause(); continue; } if (cam && f.el === cam.el) { const i = at(t); cam.want(!!scenes[i].lay.cut || !!scenes[i + 1]?.lay.cut); cam.sync(t, playing, i, scenes[i].start); } else if (live) { if (Math.abs(f.el.currentTime - local) > (playing ? 0.18 : 0.03)) f.el.currentTime = Math.max(0, local); if (playing && f.el.paused) f.el.play().catch(() => {}); if (!playing && !f.el.paused) f.el.pause(); } else { const fr = frames[f.src]; if (!fr) continue; const n = clamp(Math.round(local * fr.fps) + 1, 1, fr.count); if (n !== f.last) { f.el.src = `${fr.url}/${String(n).padStart(5, '0')}.jpg`; f.last = n; await f.el.decode().catch(() => {}); } } if (f.person && scenes[at(t)].lay.cut | scenes[Math.min(scenes.length - 1, at(t) + 1)].lay.cut | scenes[Math.max(0, at(t) - 1)].lay.cut) { const fr = frames[f.src], s = scenes.find((q) => q.lay.cut && t >= q.start - 0.7 && t < q.end + 0.7); if (fr && s) await f.person.draw(clamp(Math.round(local * fr.fps) + 1, 1, fr.count), s.lay.paper && s.lay, s.lay.room && room && { L: room.light, lit: room.lit(t), back: room.back, plate: room.plate?.draw }); } } };
 
+  // free layers: over the picture and under the captions, unless one asks to be in front of them
+  const layBack = h('div.layer', { style: { zIndex: 5, pointerEvents: 'none' } }), layFront = h('div.layer', { style: { zIndex: 8, pointerEvents: 'none' } }); root.append(layBack, layFront); let layers = null, zoomed = false;
+  const dressLayers = async (list) => {
+    layers?.remove(); for (let i = feeds.length - 1; i >= 0; i--) if (feeds[i].layer) feeds.splice(i, 1); for (let i = errors.length - 1; i >= 0; i--) if (errors[i].layer) errors.splice(i, 1);
+    layers = await buildLayers({ list: cover || slides ? [] : list, W, H, duration: clock.duration, only: only != null, seed: R.seed || 1, starts: Object.fromEntries(R.scenes.map((s, i) => [s.id, scenes[i].start])), sceneAt: (t) => { const i = Math.max(0, scenes.findLastIndex((s) => t >= s.start)); return { P: scenes[i].P, index: i }; }, src: (s, P) => (/^art:[a-z]+\//.test(s) ? artUrl(s, P) : media[s] || `${media._base}${s}`),
+      put: (el, front, i) => { const L = scenes[i].look; (front ? layFront : layBack).append(h(`div.st-${L.S.id}${L.S.typeOf ? `.ty-${L.S.typeOf}` : ''}`, { style: { display: 'contents', ...L.vars } }, el)); } });
+    for (const c of layers.clips) { if (live) { const v = h('video', { src: `${base}${c.src}`, muted: '', playsinline: '', preload: 'auto', loop: '' }); v.muted = true; v.style.cssText = c.el.style.cssText; c.el.replaceWith(v); feed(v, c.src, c.from, c.box); } else feed(c.el, c.src, c.from, c.box); feeds.at(-1).layer = true; }
+    errors.push(...layers.errors.map((e) => ({ layer: e.layer || true, error: e.layer ? `layer "${e.layer}": ${e.error}` : e.error }))); if (layers.zooms.length) Object.assign(host.style, { width: `${W}px`, height: `${H}px`, overflow: 'hidden' });
+  };
+  await dressLayers(R.layers);
   const trans = scenes.map((s, i) => { if (!i) return null; const S = s.S, sq = s.lay.face && scenes[i - 1].lay.face; const [d, f] = TRANSITIONS[s.s.transition] || TRANSITIONS[sq ? 'blur' : S.transition] || TRANSITIONS.cut, room = Math.min(d, (s.end - s.start) * 0.6, (scenes[i - 1].end - scenes[i - 1].start) * 0.6); return { a: s.start - room * 0.55, d: room, f, fall: ['drop', 'toss'].includes(s.s.transition || S.transition) }; });
   // loop: the last scene changes back into the first, so the end and the start are the same picture
   const n0 = scenes.length, back1 = (i) => (i - 1 + n0) % n0, wrap = R.loop && n0 > 1 && !cover ? (() => { const S = scenes[0].S, [d, f] = TRANSITIONS[S.transition] || TRANSITIONS.cut, room = Math.min(d, 0.42); return { a: clock.duration - room, d: room, f, fall: ['drop', 'toss'].includes(S.transition) }; })() : null;
   const WH = { whip: 'whoosh', slide: 'whoosh', pan: 'whoosh', wipe: 'swipe', blur: 'air', dissolve: 'air', zoom: 'zoom', through: 'zoom', fold: 'paper', page: 'paper', tear: 'paper', squash: 'whoosh', iris: 'whoosh', blocks: 'swipe', glitch: 'glitch', cut: 'hit', drop: 'tear', toss: 'paper' };
   const same = (i) => scenes[i].s.transition === 'none' && scenes[i].lay.over && scenes[i - 1].lay.over; // the video simply goes on: nothing to hear
   trans.forEach((q, i) => { if (q && !scenes[i].poster && !same(i)) sfxBus.push({ name: WH[scenes[i].s.transition || scenes[i].S.transition] || 'air', t: q.a, gain: 0.8 }); });
-  sfxBus.sort((a, b) => a.t - b.t); const sfx = []; for (const x of sfxBus) { if (x.t < 0) x.t = 0; const near = sfx.filter((q) => x.t - q.t < 0.07); if (!x.own && (near.some((q) => q.name === x.name) || near.length > 2)) continue; if (x.t < clock.duration) sfx.push(x); }
+  const sfxNow = () => { const out = []; for (const x of [...sfxBus, ...layers.sounds].sort((a, b) => a.t - b.t)) { if (x.t < 0) x.t = 0; const near = out.filter((q) => x.t - q.t < 0.07); if (!x.own && (near.some((q) => q.name === x.name) || near.length > 2)) continue; if (x.t < clock.duration) out.push(x); } return out; }; let sfx = sfxNow();
 
   
   function paint(tRaw) {
@@ -192,8 +203,10 @@ export async function mount(host, { reel, project = {}, heard = null, voiceDur =
     const A = tr && scenes[pi], B = tr && scenes[ti], meet = tr && A.look !== B.look; for (const w of worlds) { const s = tr ? [A, B].find((q) => q.look === w.L) : scenes[cur].look === w.L && scenes[cur], show = s ? 'block' : 'none'; if (w.show !== show) { w.show = show; w.host.style.display = w.front.style.display = show; } if (!s) continue; const ride = meet ? s.el.style : null; for (const e of [w.host, w.front]) Object.assign(e.style, { transform: ride?.transform || 'none', opacity: ride?.opacity || 1, filter: ride?.filter || 'none', clipPath: ride?.clipPath || 'none', transformOrigin: ride?.transformOrigin || '' }); w.host.style.zIndex = meet && !face ? ride.zIndex : 0; w.front.style.zIndex = meet ? ride.zIndex : 3; w.on.paint(beat(w.L.S), cur, tr ? { k: clamp((tRaw - tr.a) / tr.d), i: ti } : null); }
     pres?.(t, cur); cap?.paint(t); for (const o of overs) { const on = scenes[cur].look === o.L; o.e.style.display = on ? 'block' : 'none'; if (on) o.u?.(t); }
     if (foot) { const up = (scenes[cur].lead || scenes[cur].S.handle === 'top') && H > W * 1.5; foot.style.top = `${up ? 176 : L0.foot}px`; foot.style.color = up ? scenes[cur].P.ink : scenes[cur].P.mute; foot.style.opacity = scenes[cur].ctx.bleed || ['cta', 'logo'].includes(scenes[cur].kind) ? 0 : 1; }
+    layers.paint(tRaw); const z = layers.zoomAt(tRaw); if (z || zoomed) { const o = z ? `${(z.x * W).toFixed(1)}px ${(z.y * H).toFixed(1)}px` : ''; zoomed = !!z; root.style.transformOrigin = o; root.style.transform = z ? `scale(${z.s.toFixed(5)})` : 'none'; for (const e of [caps, over, layBack, layFront]) { e.style.transformOrigin = o; e.style.transform = z ? `scale(${(1 / z.s).toFixed(6)})` : 'none'; } }
   }
   let q = Promise.resolve(); const seek = (t, playing) => (q = q.then(async () => { await feedAt(t, playing); paint(t); }));
+  const setLayers = (list) => (q = q.then(async () => { R.layers = list; await dressLayers(list); sfx = sfxNow(); }));
   if (cover) buildCover();
   function buildCover() {
     // a second headline under the cover's own only fights it, so pick a scene with a picture, or your face, or let the headline stand alone
@@ -221,5 +234,5 @@ export async function mount(host, { reel, project = {}, heard = null, voiceDur =
   await seek(cover ? R._coverT : 0);
   // how many words can be read at the moment it was last moved to
   function reads() { let n = 0; for (const e of root.querySelectorAll('.capw,.big,.label,.body,.pill,.mono')) { if (!e.textContent.trim() || e.closest('svg')) continue; let o = 1; for (let q = e; q && q !== root; q = q.parentElement) { const c = getComputedStyle(q); if (c.visibility === 'hidden' || c.display === 'none') { o = 0; break; } o *= +c.opacity; } if (o < 0.55) continue; const b = e.getBoundingClientRect(), r = root.getBoundingClientRect(); if (b.width && b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom) n += e.textContent.trim().split(/\s+/).length; } return n; }
-  return { root, W, H, fps, duration: clock.duration, clock, reads, scenes: scenes.map((s, i) => ({ start: s.start, end: s.end, kind: s.kind, cut: trans[i]?.a ?? s.start, land: trans[i] ? trans[i].a + trans[i].d : s.start })), parts: () => scenes, sfx, pack: packFor(R, S.id), seek, audit, errors, coverT: R._coverT, stop: () => worlds.forEach((w) => w.on.stop?.()), stops: clock.stops, big: room?.groups.filter((g) => g.role === 'big').map((g) => ({ at: g.hero.s, to: g.to, how: g.how, word: g.hero.w, scene: g.scene, fits: g.fits })) || [], loop: !!wrap, style: S.id, looks: scenes.map((s) => s.S.id), music: S.music, alpha };
+  return { root, W, H, fps, duration: clock.duration, clock, reads, scenes: scenes.map((s, i) => ({ start: s.start, end: s.end, kind: s.kind, cut: trans[i]?.a ?? s.start, land: trans[i] ? trans[i].a + trans[i].d : s.start })), parts: () => scenes, get sfx() { return sfx; }, setLayers, layers: () => layers.items.map((it) => ({ id: it.l.id, a: it.a, b: it.b })), lines: () => (cap?.list || []).map((c) => ({ from: Math.max(0, c.from), to: c.to, scene: c.scene, text: c.items.map((x) => x.w.w).join(' ') })), pack: packFor(R, S.id), seek, audit, errors, coverT: R._coverT, stop: () => worlds.forEach((w) => w.on.stop?.()), stops: clock.stops, big: room?.groups.filter((g) => g.role === 'big').map((g) => ({ at: g.hero.s, to: g.to, how: g.how, word: g.hero.w, scene: g.scene, fits: g.fits })) || [], loop: !!wrap, style: S.id, looks: scenes.map((s) => s.S.id), music: S.music, alpha };
 }
