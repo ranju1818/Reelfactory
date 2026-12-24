@@ -25,6 +25,21 @@ The factory finds the head by itself and centres every crop on it. If it gets on
 
 `behind` and `above` cut the person out of the room. It takes about 0.15 s a frame, once per video, all on this machine. It needs one person, chest up, facing the camera, with space above the head. When the head fills the frame, the factory moves the person back and blurs the room. Text there should be one or two words.
 
+## Finishing by hand, or by comment
+
+After the edit is laid out, the last tenth is done on the timeline: `rf studio`, the reel, **Edit**. Each kind of thing has its own row there (scenes, captions, graphics, motion, zooms, music, sounds), so one pass can be checked before the next.
+
+You can do the same passes in `reel.json` under `layers` (format in `docs/reel-json.md`, the screen in `docs/editor.md`):
+
+- **Zooms.** A `zoom` layer on the word a line turns on, 1.15 to 1.4, about a second. Not on every line: every other one at most.
+- **Cards.** A `text` layer with `bg` for a name, a number they say, or a label on what they point at. Only words they say or facts in `project.json`.
+- **Screen recordings.** A `clip` layer with `fit: "contain"`. Never crop the recording. To look closer, put a `zoom` over the same seconds.
+- **Sounds.** One `sound` layer per move, never two within a quarter of a second, none under a word that matters.
+
+Add to `layers`, never replace the list: the person may have placed things by hand. Then `rf check`, and `rf still <reel> --at <seconds>` on each moment you touched before `rf make`. The original video file is never written over.
+
+When they say what is wrong at a moment ("the tag at 0:07 is too big"), change that layer only.
+
 ## Changing it later
 
 `rf edit <reel> <edit>` lays every scene out again and keeps the words. To move one scene, set its `layout` (listed in `docs/reel-json.md`). Each edit is drawn for one style. Another style works, but some edits lose their own background or type.

@@ -40,6 +40,7 @@ Make
   rf voices [install]                       the free voices, or put them on this computer
   rf art "<word>" [--pack ours]             search the pictures that come with the studio
   rf motion [name]                          the moving pictures drawn in code, and how to put one in a reel
+  rf sounds                                 the sound effects by name, for a scene or a layer
   rf draw "<what>"                          have your AI draw one, in your colours, ready to animate
   rf archive "<what>" [--take 2 --film]      real photos, paintings and footage, with the credit kept
   rf image "<what>" [--style]               make a picture into media/
@@ -154,6 +155,7 @@ const C = {
   async edits() { const { EDITS } = await import('../engine/edits.js'); for (const [t, n] of [['short', 'Short videos'], ['long', 'Long videos, 16:9']]) log(`${c(1, n)}\n${EDITS.filter((e) => e.tab === t).map((e) => `  ${e.id.padEnd(13)} ${e.line}\n                ${dim(`Drawn for the ${e.style} style.${e.needs ? ` Needs ${e.needs}.` : ''}`)}`).join('\n')}`); },
   async edit() { const p = proj(), id = reelId(p, a[0]), r = S.getReel(p.id, id), { setEdit } = await import('../lib/brain.js'), { editById, EDITS } = await import('../engine/edits.js'), e = editById(a[1] || o.edit); if (!e) throw new U.UserError(`Say which edit: ${EDITS.map((x) => x.id).join(', ')}`); if (!r.face?.video) throw new U.UserError('Edits need a talking video. Start with: rf new --face me.mp4 --edit ' + e.id); S.saveReel(p.id, { ...setEdit(r, e.id, { fresh: true }), style: o.style || e.style, format: o.format || e.format }); log(`${r.title} now has the ${e.name} edit. See it: rf still ${id}`); },
   async carousel() { const p = proj(), id = reelId(p, a[0]), { carousel } = await import('../lib/render.js'), r = await carousel(p.id, id, { ...(o.style && { style: o.style }), format: o.format || '4x5' }); log(`${r.files.length} slides: ${path.relative(process.cwd(), r.dir)}`); },
+  async sounds() { const { SOUNDS } = await import('../engine/core/sounds.js'); log(Object.entries(SOUNDS).map(([id, line]) => `  ${id.padEnd(10)} ${dim(line)}`).join('\n')); log(`\n${dim('In a layer: {"id": "s1", "type": "sound", "sound": "pop", "scene": "s1", "at": 0.4}. One at a time.')}`); },
   async motion() {
     const { MOTIONS, GROUPS, WALLS } = await import('../engine/motion/index.js'), M = MOTIONS[a[0]]; if (a[0] && !M) throw new U.UserError(`"${a[0]}" is not a motion. Use one of: ${Object.keys(MOTIONS).join(', ')}`);
     if (!M) { for (const [g, [name, line]] of Object.entries(GROUPS)) log(`\n${c(1, name)}  ${dim(line)}\n${Object.entries(MOTIONS).filter(([, m]) => m.group === g).map(([id, m]) => `  ${id.padEnd(10)} ${m.name.padEnd(15)} ${dim(m.line)}`).join('\n')}`); return log(`\n${dim(`rf motion <name> shows what one takes. Behind a whole reel: "mix": {"background": "art:<name>:<number>"} with ${WALLS.join(', ')}.`)}`); }
